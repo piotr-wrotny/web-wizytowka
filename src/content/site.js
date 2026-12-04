@@ -83,7 +83,7 @@ export const site = {
     // od czego zacząć.'). The order of the path is told only on /konsultacja/; this screen links there.
     meeting: {
       title: 'Przychodzę do firmy. Porządkujemy to razem.',
-      text: 'Zespół mówi, jak dziś pracuje. Każda odpowiedź staje się zadaniem do sprawdzenia, na danych demonstracyjnych.',
+      text: 'Zespół mówi, jak dziś pracuje. Z każdej odpowiedzi wynika zastosowanie do sprawdzenia, na danych demonstracyjnych.',
       action: 'Zobacz, jak przebiega konsultacja',
       // What is said at the meeting (founder decision 2026-11-23: everyone speaks, and the work is done on the team's own use
       // cases). Each answer is written on the slide as a task, in the same order. Figures of the story: no client, no product
@@ -92,7 +92,10 @@ export const site = {
       talk: {
         ask: 'Jak dziś to robicie?',
         answers: ['Oferty piszemy ręcznie.', 'Mamy CRM, a notatki w mailach.', 'A co z danymi klientów?'],
-        tasks: ['Pisanie ofert', 'Notatki z rozmów', 'Dane klientów'],
+        // 2026-12-04, founder: the rows of the slide are general examples of use (wiring AI into a workflow with the tools
+        // already there, and the like), not the tasks of one particular client. DRAFT, the assistant's wording. Each row is
+        // still the kind of use its answer points to. Was: 'Pisanie ofert', 'Notatki z rozmów', 'Dane klientów'.
+        tasks: ['Szkice dokumentów', 'AI w przepływie pracy', 'Zasady dla danych'],
       },
     },
     ending: {
