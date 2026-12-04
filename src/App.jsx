@@ -38,7 +38,7 @@ export function getPageMeta(path) {
   if (path === compendiumPath) return { title: 'Przykładowe kompendium po konsultacji — dane syntetyczne', description: 'Jak wygląda dokument, który zostaje po konsultacji: moduły ogólne i rozdziały napisane dla jednej firmy. Przykład w całości syntetyczny.' };
   if (path === '/prywatnosc/') return { title: 'Prywatność prototypu — niezależny doradca AI', description: 'Jak działają demonstracyjne formularze i co wymaga uzupełnienia przed uruchomieniem obsługi zapytań.' };
   if (path === servicePath) return { title: `Konsultacje AI szyte na miarę — ${site.name}`, description: 'Jak przebiega konsultacja: rozmowa, rozpoznanie, spotkanie w firmie i kompendium z rekomendacją. Trzy formaty współpracy i bezpłatny przewodnik po AI i narzędziach.' };
-  return { title: `${site.name} — niezależny doradca AI`, description: 'Musisz coś zrobić z AI, ale nie wiesz, od czego zacząć? Konsultacje AI szyte na miarę: od pierwszej rozmowy do kompendium z rekomendacją. Doradzam, nie wdrażam.' };
+  return { title: `${site.name} — niezależny doradca AI`, description: 'Musisz coś zrobić z AI, ale nie wiesz, od czego zacząć? Konsultacje AI szyte na miarę: od pierwszej rozmowy do kompendium z rekomendacją. Prowadzę, wdrażam, wspieram.' };
 }
 
 /* ------------------------------------------------------------------
@@ -212,14 +212,14 @@ function FlowSheet({ sheet, index = 0, label, className = '' }) {
   let body;
   if (sheet.kind === 'card') {
     const { scale } = sheet;
-    body = <dl className="fs-card">
+    body = <dl className={`fs-card${sheet.next ? ' fs-next' : ''}`}>
       {sheet.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-      <div><dt>{scale.label}</dt><dd>
+      {scale && <div><dt>{scale.label}</dt><dd>
         <span className="fs-scale" role="img" aria-label={`Skala od „${scale.from}” do „${scale.to}”, przykładowe zaznaczenie: ${scale.at} z ${scale.steps}`}>
           {Array.from({ length: scale.steps }, (_, i) => <span key={i} className={i + 1 === scale.at ? 'is-at' : undefined}>{i + 1 === scale.at && <Mark kind="tick" />}</span>)}
         </span>
         <span className="fs-scale-ends" aria-hidden="true"><span>{scale.from}</span><span>{scale.to}</span></span>
-      </dd></div>
+      </dd></div>}
     </dl>;
   } else if (sheet.kind === 'slide') {
     body = <div className="fs-slide"><p className="fs-slide-title">{sheet.heading}</p><ol>{sheet.items.map(item => <li key={item}>{item}</li>)}</ol></div>;

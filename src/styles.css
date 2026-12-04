@@ -181,6 +181,9 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 .fs-card>div:last-child{border-bottom:0}
 .fs-card dt{font-size:var(--t-small);font-weight:600;font-stretch:94%;line-height:1.6}
 .fs-card dd{line-height:1.5}
+/* "Po kompendium" (stage 5): what he does next, one verb per row in the pencil's own hand; the last row is the way out. */
+.fs-next dt{font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;font-size:1.1875rem;line-height:1.3;color:var(--blue)}
+.fs-next>div:last-child dt{color:var(--ink-soft)}
 .fs-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:15rem}
 .fs-scale>span{display:grid;place-items:center;height:30px;border:1px solid var(--line);border-radius:2px;color:var(--blue)}
 .fs-scale>.is-at{border-color:var(--blue)}

@@ -13,7 +13,7 @@ export const site = {
   // DRAFT 2026-11-22: `lead` re-written by the assistant as one statement of the offer; the path itself follows on the next screens.
   hero: {
     lines: ['Konsultacje AI', 'szyte na miarę.'],
-    lead: 'Od pierwszej rozmowy do kompendium, które zostaje w firmie. Doradzam, nie wdrażam.',
+    lead: 'Od pierwszej rozmowy do kompendium, które zostaje w firmie. Prowadzę, wdrażam, wspieram.',
   },
   // DRAFT 2026-11-10: hero illustration written by the assistant from the synthetic note on the sample page.
   // It shows the method (check every statement against the source); it is not a model output and must stay labelled.
@@ -70,7 +70,8 @@ export const site = {
     turn: {
       title: 'Zacznij od swojej pracy, nie od rynku.',
       text: 'Konsultacja szyta na miarę zaczyna się od trzech pytań o Twoją firmę. Narzędzia przychodzą potem, jeśli w ogóle są potrzebne.',
-      value: 'Doradzam, nie wdrażam, więc nie doradzam wdrożeń na zapas.',
+      // 2026-12-04, founder: "Prowadzę, wdrażam, wspieram" is what he does (was 'Doradzam, nie wdrażam, więc nie doradzam wdrożeń na zapas.').
+      value: 'Prowadzę, wdrażam, wspieram.',
       sheetLabel: 'Trzy pytania',
       // What the little man says in the film when he has had enough.
       say: 'Muszę to uporządkować.',
@@ -180,11 +181,16 @@ export const site = {
         sheet: { kind: 'contents', title: 'Kompendium', items: ['Wspólne pojęcia', 'Mapa narzędzi', 'Wasze zastosowania', 'Wątki z dyskusji', 'Rekomendacja'] },
       },
       {
+        // DRAFT 2026-12-04, assistant, after the founder's words of that day: after a consultation he goes out with a proposal of
+        // value (trainings, implementations for concrete processes); what he does is "Prowadzę, wdrażam, wspieram". The three
+        // verbs are his; the line under each verb is the assistant's wording, and "Wspieram" in particular is a guess at the scope.
+        // Previous cut: 'Na kompendium można skończyć. Jeśli warto iść dalej, możliwa jest kolejna konsultacja, Standard dla zespołu
+        // albo wskazanie, co warto wdrożyć.' / 'Wdrożeń nie mam w ofercie, więc nie doradzam ich na zapas.' / list 'Możliwe dalsze kroki'.
         title: 'Dalej, jeśli warto',
-        text: 'Na kompendium można skończyć. Jeśli warto iść dalej, możliwa jest kolejna konsultacja, Standard dla zespołu albo wskazanie, co warto wdrożyć.',
-        value: 'Wdrożeń nie mam w ofercie, więc nie doradzam ich na zapas.',
+        text: 'Na kompendium można skończyć. Jeśli rekomendacja mówi, od czego zacząć, możemy zrobić to razem: prowadzę zespół, wdrażam w konkretnym procesie i wspieram po uruchomieniu.',
+        value: 'Propozycja wynika z Twojego kompendium, nie z cennika.',
         action: { label: 'Zobacz formaty współpracy', href: '#zakres' },
-        sheet: { kind: 'list', title: 'Możliwe dalsze kroki', items: ['Kolejna konsultacja', 'Standard dla zespołu', 'Wskazanie, co warto wdrożyć', 'Nic więcej: kompendium wystarcza'] },
+        sheet: { kind: 'card', next: true, title: 'Po kompendium', rows: [['Prowadzę', 'Szkolenie zespołu na zadaniach z rekomendacji.'], ['Wdrażam', 'Jedno zadanie w konkretnym procesie, od próby do przekazania.'], ['Wspieram', 'Po uruchomieniu: pytania, poprawki, kolejne kroki.'], ['Albo nic więcej', 'Kompendium wystarcza.']] },
       },
     ],
   },
