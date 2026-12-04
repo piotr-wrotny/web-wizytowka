@@ -3,6 +3,11 @@
 export const site = {
   name: 'Piotr Wrotny',
   descriptor: 'Niezależny doradca AI',
+  // DRAFT 2026-12-04: the line under the name in "O mnie". Both halves were already on the page (the descriptor and the job
+  // named in the bio); the wording as one line awaits the founder.
+  aboutRole: 'Niezależny doradca AI. Technical Product Manager.',
+  // The founder's portrait for "O mnie": a path under /public once he supplies one. Until then the sheet says it is missing.
+  portrait: null,
   // The head of the service page (/konsultacja/). Headline approved by the founder on 2026-11-10; since 2026-11-23 it names
   // the offer there, and the home page opens with the visitor's situation instead (`story.hero`).
   // DRAFT 2026-11-22: `lead` re-written by the assistant as one statement of the offer; the path itself follows on the next screens.
@@ -252,7 +257,6 @@ export const site = {
       setTag: 'Wygenerowany automatycznie, wyłącznie z komentarzy powyżej.',
       setPending: 'Pojawi się, gdy powstaną komentarze do zaznaczonych narzędzi.',
       mailTitle: 'Twoja analiza',
-      subject: 'Analiza Twoich narzędzi',
       addressNote: 'Adres służy do wysłania analizy. Bez newslettera.',
       rowLabel: 'Komentarz',
       updates: 'Chcę dostać wiadomość, gdy zaznaczone narzędzia istotnie się zmienią. To osobna zgoda; można ją wycofać.',

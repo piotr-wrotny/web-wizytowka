@@ -240,7 +240,7 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   for (const [a, b] of [[[752, 360], [724, 348]], [[751, 420], [718, 418]], [[752, 500], [722, 508]], [[752, 580], [726, 596]], [[780, 322], [770, 296]], [[832, 320], [834, 290]], [[884, 322], [896, 296]], [[908, 380], [934, 370]], [[908, 520], [936, 528]]]) stroke(rays, `M${a.join(' ')}L${b.join(' ')}`, C.glow, 3.6);
 
   // --- Acts III and IV. No furniture: people, what they hold, and a projector screen for the meeting.
-  const day = group(world, { visibility: 'hidden' });
+  const day = group(group(world, { transform: 'translate(-110 0)' }), { visibility: 'hidden' });
   sketch(day, rrect(664, 120, 132, 132, 5));
   stroke(day, 'M730 122L730 250M666 186L794 186', C.ink, 1.5);
   sketch(day, circle(762, 154, 15), { width: 1.2, hatch: C.soft, gap: 4 });
@@ -516,7 +516,9 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   at(4.08, .03, { call: 0, faceX: 0 });
   // One scene, the meeting in the company (the screen is 420vh, so 0.01 here is about 4vh of scroll): the team comes in, the
   // advisor sets up at a projector. It is a conversation: he asks, each of them answers about how they work, and every answer
-  // is written on the slide as a task of their own. Each bubble stays for about a third of a screen.
+  // is written on the slide as a task of their own. Each bubble stays for about a quarter of a screen, and the finished slide,
+  // with all three tasks on it, is then held for over a third of a screen before it comes down (a screen finishes its own
+  // animation and is held before anything leaves).
   at(4.09, .08, { mx: 480, walk: 3 });
   at(4.1, .08, { x: 175, walk: 1, ease: 'sine.out' }, M[0]);
   at(4.106, .08, { x: 275, walk: 1, ease: 'sine.out' }, M[1]);
@@ -526,11 +528,11 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   at(4.19, .03, { slideS: 1, ease: pop });
   at(4.205, .025, { present: 1 }, V);
   const speak = (i, from, to) => { at(from, .018, { on: 1, ease: pop }, L[i]); at(to, .012, { on: 0 }, L[i]); };
-  speak(0, 4.225, 4.3);
+  speak(0, 4.225, 4.285);
   [0, 1, 2].forEach(i => {
-    const t0 = 4.315 + i * .09;
-    speak(i + 1, t0, t0 + .08);
-    at(t0 + .036, .034, { aha: 1, ease: 'sine.in' }, M[i]);
+    const t0 = 4.297 + i * .07;
+    speak(i + 1, t0, t0 + .062);
+    at(t0 + .028, .028, { aha: 1, ease: 'sine.in' }, M[i]);
   });
   at(4.585, .02, { present: 0 }, V);
   // What they said becomes the book: the slide comes down from the screen into the advisor's hands and is the compendium he
@@ -558,11 +560,11 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   at(5.42, .09, { mx: 735, walk: 4 });
   at(5.43, .09, { x: 520 }, M[0]);
   at(5.43, .09, { x: 628 }, M[1]);
-  at(5.43, .09, { x: 904 }, M[2]);
+  at(5.43, .09, { x: 960 }, M[2]);
   at(5.46, .06, { big: 0 });
   at(5.45, .08, { day: 1 });
   at(5.535, .05, { cheer: 1, ease: pop });
-  at(5.52, .1, { cs: .95, cx: -198, cy: 112 });
+  at(5.52, .1, { cs: 1, cx: -258, cy: 80 });
   at(5.57, .035, { b0: 1, ease: pop });
   at(5.6, .035, { b1: 1, ease: pop });
 
@@ -641,7 +643,7 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
       const side = i ? -1 : 1; // positive turns clockwise: the left arm swings out to the left
       const swing = walking ? -stride * 14 * (i ? (1 - S.reach) * (1 - S.hold) : 1) : 0;
       const acting = i
-        ? -S.reach * 76 - S.decide * 168 * (1 - S.call) - S.startle * 30 - S.call * 152 - S.hold * 150 - S.cheer * (1 - S.hold) * 128
+        ? -S.reach * 76 - S.decide * 168 * (1 - S.call) - S.startle * 30 - S.call * 152 - S.hold * 150 * (1 - S.big) - S.cheer * (1 - S.hold) * 128
         : S.decide * 10 + S.startle * 30 + S.cheer * (128 + Math.sin(time * 6 + 2) * 10);
       set(arm, `rotate(${n(side * (7 + S.puzzled * 24 + panic * (150 + Math.sin(time * 13 + i) * 9)) + acting + swing)}) scale(1 ${n(i ? lerp(1, .58, S.call) : 1)})`);
     });
@@ -715,7 +717,7 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
     [[V.x - 6, 384], [M[0].x + 8, 388], [M[1].x + 8, 386], [M[2].x - 6, 390]].forEach(([x, y], i) => {
       const on = Math.max(0, L[i].on);
       show(lines[i], on > .001);
-      set(lines[i], `translate(${n(x)} ${y}) scale(${n(Math.max(.0001, on) * .62)})`);
+      set(lines[i], `translate(${n(x)} ${y}) scale(${n(Math.max(.0001, on) * .75)})`);
     });
     chips.forEach((chip, i) => {
       const u = M[i].aha, to = [SLIDE_AT[0] + (60 - SLIDE[0] / 2) * SLIDE_AT[2], SLIDE_AT[1] + (rowY(i) - SLIDE[1] / 2) * SLIDE_AT[2]];
@@ -725,21 +727,23 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
     });
     show(bubble, S.say > .001);
     set(bubble, `translate(${n(S.mx + 6)} 372) scale(${n(Math.max(0, S.say))})`);
-    [[512, 386], [912, 390]].forEach(([x, y], i) => {
+    [[512, 386], [968, 390]].forEach(([x, y], i) => {
       const b = S[`b${i}`];
       show(teamBubbles[i], b > .001);
-      set(teamBubbles[i], `translate(${x} ${y}) scale(${n(Math.max(0, b) * .66)})`);
+      set(teamBubbles[i], `translate(${x} ${y}) scale(${n(Math.max(0, b) * .72)})`);
     });
 
     // The slide is thrown onto the projector screen; when the meeting is over it comes down to where the book is handed over.
     const fold = seg(S.bind, 0, 1);
     show(slide, S.slideS > .001);
-    place(slide, SLIDE, lerp(SLIDE_AT[0], HANDOVER[0], fold), lerp(SLIDE_AT[1], HANDOVER[1], fold) - Math.sin(fold * Math.PI) * 40, 0, Math.max(0, S.slideS) * lerp(SLIDE_AT[2], .3, fold), fold * -5);
+    // It travels over their heads, small by the time it is above them, and drops between the two of them: never across a figure.
+    const across = seg(fold, 0, .6);
+    place(slide, SLIDE, lerp(SLIDE_AT[0], HANDOVER[0], across), lerp(SLIDE_AT[1], HANDOVER[1], fold * fold * fold) - Math.sin(fold * Math.PI) * 60, 0, Math.max(0, S.slideS) * lerp(SLIDE_AT[2], .3, across), fold * -5);
     // The compendium. A book: handed over between them, then held up in his hand; in between it opens, big, on its last page.
-    const hand = [S.mx + 92, 322], bookAt = [lerp(lerp(HANDOVER[0], hand[0], S.hold), 820, S.big), lerp(lerp(HANDOVER[1], hand[1], S.hold), 330, S.big)];
+    const hand = [S.mx + 92 + S.cheer * 8, 322 - S.cheer * 40], bookAt = [lerp(lerp(HANDOVER[0], hand[0], S.hold), 820, S.big), lerp(lerp(HANDOVER[1], hand[1], S.hold), 330, S.big)];
     show(cover, S.bk > .001 && S.comp < .5);
     coverSeal.setAttribute('opacity', S.seal > .5 ? 1 : 0);
-    set(cover, `translate(${n(bookAt[0])} ${n(bookAt[1])}) rotate(${n(lerp(4, -3, S.big))}) scale(${n(Math.max(.0001, S.bk) * lerp(lerp(.4, .34, S.hold), 1, S.big))}) translate(${-COVER[0] / 2} ${-COVER[1] / 2})`);
+    set(cover, `translate(${n(bookAt[0])} ${n(bookAt[1])}) rotate(${n(lerp(4, -3, S.big))}) scale(${n(Math.max(.0001, S.bk) * lerp(lerp(.4, lerp(.34, .54, S.cheer), S.hold), 1, S.big))}) translate(${-COVER[0] / 2} ${-COVER[1] / 2})`);
     show(comp, S.comp > .001);
     place(comp, COMP, 820, 330, 0, lerp(.7, COMPK, S.comp), -1.2);
     compRows.forEach(({ tick: mark }, i) => mark.setAttribute('stroke-dashoffset', n(1 - S[`c${i}`])));

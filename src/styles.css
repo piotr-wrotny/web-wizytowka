@@ -126,12 +126,17 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 .path-index a{display:block;min-height:44px;padding-top:12px;border-top:1px solid var(--ink);font-family:var(--serif);font-size:var(--t-lead);font-weight:500;line-height:1.2;letter-spacing:-.012em;text-decoration:none}
 .path-index a>span{display:block;margin-bottom:4px;font-size:1rem;color:var(--ink-soft);font-variant-numeric:lining-nums}
 .path-index a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+/* inline-flex, so the link's hover underline stays on the stage's name and does not run under this sentence */
+.path-out{display:inline-flex;width:100%;align-items:baseline;gap:.5em;margin-top:8px;font-family:var(--sans);font-size:var(--t-meta);font-weight:400;line-height:1.45;letter-spacing:0;color:var(--ink-soft);text-wrap:pretty}
+.path-out .mark{color:var(--blue);transform:translateY(.2em)}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;margin-top:clamp(18px,3.4vh,38px)}
 
 .hero{background:var(--paper);color:var(--ink)}
 .theme-blue ::selection{background:#fcfdfb;color:#2340c8}
-.hero-pile{--sheet-h:min(22rem,calc(100svh - var(--header-h) - 3*48px - 2*clamp(24px,5vh,56px) - clamp(96px,17vh,150px)));grid-column:8/-1;grid-row:1;position:relative;align-self:center;height:calc(3*48px + var(--sheet-h))}
+.hero-pile{--sheet-h:min(22rem,calc(100svh - var(--header-h) - 3*48px - 2*clamp(24px,5vh,56px) - clamp(170px,25vh,220px)));grid-column:8/-1;grid-row:1;position:relative;align-self:center;height:calc(3*48px + var(--sheet-h))}
 .hero-pile .flow-sheet{position:absolute;left:0;right:0;top:calc(var(--i)*48px);height:var(--sheet-h);overflow:hidden;box-shadow:0 1px 0 rgba(8,10,30,.08),0 28px 56px -28px rgba(6,10,50,.6)}
+/* Between 901 and 1100 px the six columns are narrow and the sentences run to five lines: the folder gives up the height. */
+@media(min-width:901px) and (max-width:1100px){.hero-pile{--sheet-h:min(22rem,calc(100svh - var(--header-h) - 3*48px - 2*clamp(24px,5vh,56px) - 250px))}}
 .proof{align-self:start;background:var(--sheet);border:1px solid var(--line);border-radius:3px;box-shadow:var(--shadow-sheet)}
 .proof-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;padding:10px 12px 10px clamp(18px,2vw,26px);border-bottom:1px solid var(--line)}
 .proof-title{font-size:var(--t-meta);font-weight:500;font-stretch:92%}
@@ -284,14 +289,22 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 
 /* Person */
 .about{border-top:1px solid var(--line)}
-.about>h2{max-width:20ch}
-.about-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);margin-top:clamp(40px,5vw,72px);align-items:start}
-.about-bio{grid-column:1/span 6}
-.about-bio>p:not(.note){font-size:var(--t-lead);line-height:1.55;max-width:38ch}
-.about-bio>p+p{margin-top:18px}
-.about-bio .note{margin-top:28px}
-.about-link{margin-top:18px}
-.expertise{grid-column:8/-1;border-top:1px solid var(--ink)}
+/* The person first: the portrait as a sheet on the left, the name as the section's heading on the right. */
+.about-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:start}
+.about-photo{grid-column:1/span 4}
+.about-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+/* No portrait yet: a head and shoulders in two pencil strokes, nobody in particular, with the query under it. */
+.about-photo-empty{position:relative;aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center;padding:0 20px 18px;overflow:hidden;background:repeating-linear-gradient(135deg,transparent 0 9px,var(--line-soft) 9px 10px)}
+.about-photo-empty>svg{position:absolute;left:12%;right:12%;bottom:0;width:76%;height:auto;fill:var(--sheet);stroke:var(--field-line);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.about-photo-empty .note{position:relative;padding:6px 12px;background:var(--sheet);border-radius:2px}
+.about-bio{grid-column:6/-1}
+.about-bio>h2{font-size:var(--t-title);line-height:1.02;letter-spacing:-.03em}
+.about-role{margin-top:10px;font-family:var(--serif);font-style:italic;font-size:var(--t-h3);line-height:1.25;color:var(--ink-soft)}
+.about-bio>p:not(.note,.about-role,.about-link){margin-top:18px;font-size:var(--t-lead);line-height:1.55;max-width:42ch}
+.about-bio>.about-role+p{margin-top:24px}
+.about-bio .note{margin-top:20px}
+.about-link{margin-top:14px}
+.expertise{margin-top:32px;border-top:1px solid var(--ink)}
 .expertise>div{padding-block:18px;border-bottom:1px solid var(--line)}
 .expertise dt{font-family:var(--serif);font-size:1.3125rem;font-weight:500;line-height:1.2;letter-spacing:-.012em}
 .expertise dd{margin-top:6px;font-size:var(--t-small);line-height:1.6;color:var(--ink-soft);text-wrap:pretty}
@@ -347,7 +360,16 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 .scene-intro{padding-top:clamp(20px,3vw,40px)}
 .scene-intro h1{margin-top:clamp(28px,8vh,96px);font-size:var(--t-display);line-height:.98;letter-spacing:-.032em}
 .scene-intro .article-lead{margin-top:clamp(20px,2.4vw,32px);max-width:34ch}
-.scene-intro .meta{margin-top:clamp(20px,2.4vw,32px)}
+/* The cover of the guide, in the margin left of the reading column: a sheet with a blue spine and two pages under it. */
+.scene-intro .scene-col{grid-row:1}
+.guide-cover{grid-column:1/span 3;grid-row:1;align-self:start;position:relative;margin-top:clamp(28px,8vh,96px);padding:0 12px 12px 0;transform:rotate(-1.5deg)}
+.guide-cover-page{position:absolute;inset:0 12px 12px 0;transform:translate(12px,12px)}
+.guide-cover-page+.guide-cover-page{transform:translate(6px,6px)}
+.guide-cover-front{position:relative;aspect-ratio:210/280;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(18px,2vw,28px);border-left:6px solid var(--blue)}
+.guide-cover-title{font-family:var(--serif);font-size:clamp(1.5rem,2.3vw,2.125rem);font-weight:500;line-height:1.06;letter-spacing:-.022em;text-wrap:balance}
+.guide-cover .meta{display:grid;gap:2px;padding-top:12px;border-top:1px solid var(--ink)}
+@media(max-width:1100px){.guide-cover{grid-column:3/span 8;grid-row:2;width:min(15rem,70%);margin-top:40px}}
+@media(max-width:900px){.scene-intro .scene-grid{display:flex;flex-direction:column}.guide-cover{order:2;width:min(13rem,62%)}}
 .guide-author{margin-top:14px;font-size:var(--t-small);color:var(--ink-soft)}
 .guide-jump{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;margin-top:clamp(24px,3vw,36px)}
 .scene-title{font-size:var(--t-title);line-height:1.02;letter-spacing:-.03em}
@@ -414,28 +436,22 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 .card-tools>span:first-child{color:var(--ink-soft)}
 .card-tools-clear{margin-left:.4em;padding:10px 4px;margin-block:-10px;background:none;border:0;color:var(--blue);font:inherit;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
 
-/* The letter: address line, subject, then one row per thing it will carry. Rows are written in as the reader chooses. */
+/* The letter is one line: the address and its button, under the last commentary. Its bar says what would be sent; the
+   commentaries themselves are the answer, so the letter does not list them again. */
 .mail{margin-top:clamp(20px,2.6vw,32px)}
-.mail-head{padding:14px clamp(18px,2.4vw,32px) 12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.9375rem;line-height:1.6;letter-spacing:-.01em}
-.mail-to{display:flex;align-items:baseline;gap:12px}
-.mail-to label,.mail-subject>span{color:var(--ink-soft)}
-.mail-to input{flex:1;min-width:0;min-height:44px;padding:6px 0;background:none;border:0;border-bottom:1px solid var(--field-line);border-radius:0;font-family:var(--mono);font-size:1rem;letter-spacing:-.01em;transition:border-color .2s ease,box-shadow .2s ease}
+.mail-head{padding:14px clamp(18px,2.4vw,32px) 12px;border-bottom:1px solid var(--line-soft);font-family:var(--mono);font-size:.9375rem;line-height:1.6;letter-spacing:-.01em}
+.mail-to{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.mail-to label{color:var(--ink-soft)}
+.mail-to input{flex:1 1 14rem;min-width:0;min-height:44px;padding:6px 0;background:none;border:0;border-bottom:1px solid var(--field-line);border-radius:0;font-family:var(--mono);font-size:1rem;letter-spacing:-.01em;transition:border-color .2s ease,box-shadow .2s ease}
 .mail-to input::placeholder{color:var(--ink-soft);opacity:1}
 .mail-to input:hover{border-bottom-color:var(--ink)}
 .mail-to input:focus-visible{outline:0;border-bottom-color:var(--blue);box-shadow:0 2px 0 var(--blue)}
 .mail-to input[aria-invalid='true']{border-bottom-color:var(--red);box-shadow:0 1px 0 var(--red)}
 .mail-head .field-error{font-family:var(--sans);letter-spacing:0;margin-top:6px}
-.mail-subject{margin-top:6px}
+.mail-to .btn{font-family:var(--sans);letter-spacing:0}
+@media(max-width:767px){.mail-to .btn{flex:1 1 100%}}
 .mail-address-note{margin-top:8px;font-family:var(--sans);font-size:var(--t-meta);letter-spacing:0;color:var(--ink-soft)}
-.mail-rows{list-style:none;margin:0;padding:6px clamp(18px,2.4vw,32px)}
-.mail-rows>li{display:flex;align-items:baseline;gap:.7em;padding-block:13px;border-bottom:1px solid var(--line-soft);line-height:1.4}
-.mail-rows>li:last-child{border-bottom:0}
-.mail-rows .mark{color:var(--blue);transform:translateY(.16em)}
-.mail-item{font-size:1.125rem;font-weight:500}
-.mail-sub{margin-top:3px;font-size:var(--t-meta);line-height:1.5;color:var(--ink-soft)}
-.mail-note .mail-item{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.25rem;color:var(--blue)}
-.mail-parts .mail-sub,.mail-empty .mail-sub{margin:0}
-.mail-foot{display:grid;gap:18px;justify-items:start;padding:16px clamp(18px,2.4vw,32px) clamp(20px,2.6vw,30px);border-top:1px solid var(--line)}
+.mail-foot{padding:12px clamp(18px,2.4vw,32px) 16px}
 .mail-done{padding:18px clamp(18px,2.4vw,32px) 24px;border-top:1px solid var(--ink);font-size:var(--t-small)}
 .mail-done:focus{outline:0}
 .mail[data-done]{box-shadow:0 1px 0 rgba(20,22,26,.05),0 36px 64px -28px rgba(20,22,26,.46)}
@@ -547,7 +563,9 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
   .method-steps h3{margin-top:10px}
   .method-closing{margin-left:0}
   .principles.principles-page ul{margin-top:32px}
-  .expertise{margin-top:44px}
+  .about-photo{max-width:22rem;margin-bottom:36px}
+  .about-photo-empty{aspect-ratio:4/3}
+  .about-photo-empty>svg{left:27%;right:27%;width:46%}
   .contact-sheet{margin-top:44px}
   .footer-side{margin-top:28px}
   .theses{grid-template-columns:1fr;gap:0}
@@ -638,9 +656,8 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 }
 .js-motion .motion-on{display:none}
 
-/* The letter writes itself: a new row slides in under the pencil, and the checked letter is lifted off the desk once. */
-.js-motion .mail-rows>li,.js-motion .tool-card{animation:mail-in .6s var(--ease) both}
-.js-motion .mail-rows .mark path{stroke-dasharray:1;animation:draw .5s var(--ease) .18s both}
+/* A commentary slides in under the pencil, and the checked letter is lifted off the desk once. */
+.js-motion .tool-card{animation:mail-in .6s var(--ease) both}
 .js-motion .mail[data-done]{animation:mail-lift .9s var(--ease)}
 .js-motion .mail-done{animation:settle .7s var(--ease) both}
 .js-motion .mail-done .mark path{stroke-dasharray:1;animation:draw .6s var(--ease) .2s both}
@@ -677,7 +694,7 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 @property --on-blue{syntax:'<color>';inherits:true;initial-value:#fcfdfb}
 html[data-theme='desk'],html:not(.js-motion) .slide[data-theme='desk']{--paper:#e2e6e2}
 html[data-theme='ink'],html:not(.js-motion) .slide[data-theme='ink']{--paper:#14161a;--ink:#f0f2ef;--ink-soft:#b6bcbf;--line:#3d4248;--line-soft:#2c3036;--blue:#a9b8ff;--blue-deep:#c9d3ff;--on-blue:#14161a;--red:#ff8a75}
-html[data-theme='blue'],html:not(.js-motion) .slide[data-theme='blue'],.theme-blue,.site-header[data-over-hero]{--paper:#2340c8;--ink:#fcfdfb;--ink-soft:#cdd6ff;--line:#7186e2;--line-soft:#4a62d6;--blue:#fcfdfb;--blue-deep:#dfe5ff;--on-blue:#2340c8}
+html[data-theme='blue'],html:not(.js-motion) .slide[data-theme='blue'],.theme-blue,.site-header[data-over-hero]{--paper:#2340c8;--ink:#fcfdfb;--ink-soft:#cdd6ff;--line:#7186e2;--line-soft:#4a62d6;--blue:#fcfdfb;--blue-deep:#dfe5ff;--on-blue:#2340c8;--red:#ffcfc4}
 html.js-motion{transition:--paper .9s ease,--ink .9s ease,--ink-soft .9s ease,--line .9s ease,--line-soft .9s ease,--blue .9s ease,--blue-deep .9s ease,--on-blue .9s ease}
 html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 /* A sheet is always paper and ink, whatever theme surrounds it. */
@@ -827,7 +844,8 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
   .slide-visual{margin-top:36px}
   .path-index{margin-top:40px}
   .path-index ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap)}
-  .path-index a{display:flex;align-items:baseline;gap:12px;padding-block:12px}
+  .path-index a{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:0 12px;padding-block:12px}
+  .path-out{grid-column:1/-1;margin-top:4px}
   .path-index a>span{margin:0}
   .terms-list{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
   .principles-cta{margin-top:32px}

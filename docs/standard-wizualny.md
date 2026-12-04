@@ -69,7 +69,7 @@ Strona „Czego nie robię” i stopka mają tło `--ink` i tekst `--paper`; lin
 
 **Kartka jest zawsze papierem i tuszem**, niezależnie od otaczającego motywu (`.sheet`, `.proof` przywracają tokeny jasne). Dzięki temu teczka w niebieskim hero i karty na ciemnym slajdzie wyglądają jak ten sam papier.
 
-Każda z dwóch stron ze scenami ma dokładnie **dwa niebieskie pola**. Strona główna: hero i scena zwrotu („Zacznij od swojej pracy, nie od rynku”), czyli miejsce, w którym pojawia się oferta. Strona usługi: hero i ekran zamykający ścieżkę (`.slide-end`). Pozostałe sceny używają tylko motywów `paper`, `desk` i `ink`. Trzeciego niebieskiego pola nie dodajemy. Czerwony ołówek nie pisze na niebieskim tle.
+Każda z dwóch stron ze scenami ma dokładnie **dwa niebieskie pola**. Strona główna: hero i scena zwrotu („Zacznij od swojej pracy, nie od rynku”), czyli miejsce, w którym pojawia się oferta. Strona usługi: hero i ekran zamykający ścieżkę (`.slide-end`). Pozostałe sceny używają tylko motywów `paper`, `desk` i `ink`. Trzeciego niebieskiego pola nie dodajemy. Czerwony ołówek nie pisze na niebieskim tle. Uwaga poprzedniego ekranu bywa jednak jeszcze widoczna, gdy tło strony przechodzi na niebieskie: motyw `blue` ustawia wtedy `--red` na jasny odcień `#ffcfc4`, żeby dało się ją doczytać. To nie jest zgoda na czerwone uwagi w niebieskich scenach.
 
 ### 2.4 Wyjątki od tokenów
 
@@ -180,7 +180,7 @@ Domyślny sposób pokazania zbioru rzeczy to **wiersze rozdzielone liniami** w s
 
 - sytuacje: na szerokim ekranie z JS pionowe zakładki i kartka-panel; na wąskim i bez JS rozwijane pytania (`<details>`: rola w Archivo, pytanie w szeryfie h3, po rozwinięciu opis i dwa fakty);
 - formaty: zwarte wiersze, szczegóły w rozwijanych sekcjach;
-- ekspertyza, warunki konsultacji (`terms`), mapa etapów w hero (`.path-index`): kolumny z linią tuszu u góry; warunki ze znakiem ✓, mapa z cyfrą etapu nad nazwą.
+- warunki konsultacji (`terms`), mapa etapów w hero (`.path-index`): kolumny z linią tuszu u góry (ekspertyza w „O mnie” to wiersze pod bio, p. 6); warunki ze znakiem ✓, mapa z cyfrą etapu nad nazwą i wartością etapu pod nią (na telefonie cyfra obok nazwy, dwie kolumny).
 
 ### 5.6 Przyciski i linki
 
@@ -226,9 +226,9 @@ Od 2026-11-27 przewodnik nie wymaga adresu, a formularz na jego stronie jest oso
 
 - Nad kartką grupy pól do odhaczenia (p. 5.9), rozdzielone liniami; pierwsza linia tuszem.
 - Pod polami każde odhaczone narzędzie rozwija własną kartkę (`tool-card`): pasek z nazwą szeryfem i stanem („Stan na …” albo „Komentarz w przygotowaniu”), pod nim wiersze komentarza (etykieta półgruba, treść obok). Kartka bez napisanego komentarza pokazuje jego budowę miękkim tuszem. Przy dwóch i więcej dochodzi kartka zestawu: tytuł niebieską kursywą szeryfową i podpis, że jest wygenerowana.
-- List pojawia się dopiero, gdy coś jest zaznaczone. Kartka: pasek („Twoja analiza” / „Podgląd, nic nie jest wysyłane”), nagłówek listu w mono („Do:” z polem adresu, „Temat:”), wiersze z tym, co list zawiera, stopka ze zgodą i jednym przyciskiem.
+- List pojawia się dopiero, gdy coś jest zaznaczone, i od 2026-12-04 jest jedną linią pod ostatnią kartką komentarza. Kartka: pasek („Twoja analiza: 2 komentarze + zestaw razem” / „Podgląd, nic nie jest wysyłane”), linia „Do:” w mono z polem adresu i przyciskiem w tym samym wierszu (na telefonie przycisk pod polem, na pełną szerokość), pod nią zgoda. List nie wylicza ponownie komentarzy: odpowiedzią są kartki nad nim, a pasek mówi, co zostałoby wysłane.
 - Pole adresu to linia do pisania w wierszu „Do:” (p. 5.9), pod nim zdanie o tym, do czego adres służy.
-- W liście każde odhaczone narzędzie ma wiersz „Komentarz: …” ze znakiem ✓. Przy dwóch i więcej pojawia się wiersz zestawu: niebieska kursywa szeryfowa ze znakiem ⊢ i podpisem, że jest wygenerowany. Pusty stan nad listem mówi, co zrobić; „Nie wiem albo nie korzystam” odsyła do spisu treści i nie pokazuje listu.
+- Pusty stan nad listem mówi, co zrobić; „Nie wiem albo nie korzystam” odsyła do spisu treści i nie pokazuje listu.
 - Na ekranie ≤ 900 px list jest pod zgięciem w chwili wyboru, więc do dołu ekranu przykleja się jedna linia „W analizie: 2 komentarze + zestaw razem” (tło biurka, linia tuszu u góry). To też komunikat `role="status"` dla czytników.
 - Po sprawdzeniu adresu kartka dostaje dolny wiersz z dużym ✓ i zdaniem, że nic nie wysłano.
 
@@ -241,11 +241,12 @@ Zasada ogólna dla interakcji: **efekt ma być odpowiedzią na działanie czytel
 - **Strona główna — historia odwiedzającego, ekran po ekranie.** Kolejność: hero (niebieski; sytuacja odwiedzającego i sterta papierów z rynku) → rynek (biurko; cztery papiery i pytania czerwonym ołówkiem) → dwa odruchy (tusz; skreślony szkic planu) → zwrot (niebieski; karta pierwszej rozmowy) → spotkanie w firmie (papier; slajd z zadaniami zespołu) → zakończenie (biurko; rekomendacja z przykładowego kompendium) → sytuacje → o mnie → kontakt (tło biurka) z listą lektur → stopka. Ekrany problemu niosą uwagę czerwonym ołówkiem ze znakiem „?”, ekrany rozwiązania niebieskie odhaczenie.
 - **Papier z rynku (`.paper`).** Kartka z paskiem (rodzaj papieru, etykieta „Przykład”) i jednym zdaniem obietnicy. Obietnica jest złożona głośno: Archivo 700, szerokość 110%, interlinia 1,3. To jedyne miejsce, w którym bezszeryf krzyczy; głos doradcy pozostaje szeryfową kursywą ołówka. Papiery są ilustracją i zawsze mają etykietę oraz uwagę „Papiery przykładowe”.
 - **Strona usługi `/konsultacja/` — ścieżka klienta, ekran po ekranie.** Kolejność: hero (niebieski; nagłówek oferty, teczka, mapa etapów) → etapy 0–5 → ekran zamykający ścieżkę (niebieski) → formaty jako wiersze → stopka.
-  - **Hero** (niebieskie pole, dokładnie jeden ekran razem z nagłówkiem): nagłówek w dwóch liniach, druga kursywą; jedno zdanie; jeden przycisk; obok teczka czterech kart z kompendium na wierzchu; u dołu mapa sześciu etapów. Nic więcej.
+  - **Hero** (niebieskie pole, dokładnie jeden ekran razem z nagłówkiem): nagłówek w dwóch liniach, druga kursywą; jedno zdanie; jeden przycisk; obok teczka czterech kart z kompendium na wierzchu; u dołu mapa sześciu etapów. Od 2026-12-04 pod nazwą każdego etapu stoi jego wartość: to samo zdanie, które odhacza ekran etapu, w Archivo `--t-meta` miękkim tuszem, ze znakiem ✓. Teczka oddaje mapie wysokość (jest niższa), żeby hero nadal mieściło się na jednym ekranie; sprawdzone przy 1440×900, 1366×700, 1280×720 i 1024×768. Podkreślenie przy najechaniu obejmuje tylko nazwę etapu. Nic więcej.
   - **Etap** (`.slide-stage`): zawsze ten sam układ, tekst w kolumnach 1–6, kartka w 8–12. Cyfra etapu (do 9 rem), tytuł w `--t-title` z podkreśleniem ołówkiem, jedno–dwa zdania, wartość ze znakiem ✓, najwyżej jeden link. Etapy nie są odwracane na przemian.
   - **Ekran zamykający** (`.slide-end`): tytuł, zdanie, przycisk, „Konsultacja w skrócie” w czterech kolumnach, jedna uwaga.
+- **„O mnie” (strona główna), od 2026-12-04: najpierw osoba.** Po lewej (kolumny 1–4) portret jako kartka z paskiem (nazwisko / „Zdjęcie”), proporcje 4:5; po prawej (kolumny 6–12) nazwisko jako nagłówek sekcji w `--t-title`, pod nim rola kursywą szeryfową w `--t-h3` miękkim tuszem, dwa akapity, trzy wiersze kompetencji z linią tuszu u góry, link „Czego nie robię”. Dopóki portretu nie ma (`site.portrait`), kartka jest zakreskowana i niesie czerwoną uwagę „Do uzupełnienia: portret.”; na ekranie ≤ 900 px pusta kartka jest niska (16:9). Portret to jedyne zdjęcie na stronie i wyjątek od zasady „bez zdjęć” z p. 1: zdjęcie założyciela, nigdy stockowe.
 - **`/czego-nie-robie/`** — strona na tle tuszu: tytuł i jedno zdanie po lewej (przyklejone), pięć zasad po prawej ze słowem „Nie” czerwoną kursywą, na końcu zdanie i przycisk.
-- **`/przewodnik/`** — strona czytana z góry na dół, **jedno pytanie na ekran**: co to jest (tytuł w `--t-display`, lead, jeden przycisk), co jest w środku (kartka ze spisem treści na tle biurka; data stanu i aktualizacje w stopce kartki), jak to dostać (list z p. 5.12, potem jedno wezwanie). Wszystko stoi w jednej kolumnie siatki (kolumny 4–10; 3–10 poniżej 1100 px; pełna szerokość poniżej 900 px), więc oko idzie tylko w dół. Sceny (`.scene`) mają na szerokim ekranie co najmniej wysokość ekranu. Bez nadtytułów, bez wejść przy przewijaniu: jedyny ruch to list odpowiadający na wybór.
+- **`/przewodnik/`** — strona czytana z góry na dół, **jedno pytanie na ekran**: co to jest (tytuł w `--t-display`, lead, jeden przycisk; od 2026-12-04 na marginesie po lewej, w kolumnach 1–3, leży okładka przewodnika: kartka z niebieskim grzbietem, dwiema stronami pod spodem i obrotem −1,5°, na niej nazwa szeryfem i fakty o pliku pod linią tuszu; poniżej 1100 px okładka schodzi pod przyciski i jest mała), co jest w środku (kartka ze spisem treści na tle biurka; data stanu i aktualizacje w stopce kartki), jak to dostać (list z p. 5.12, potem jedno wezwanie). Wszystko stoi w jednej kolumnie siatki (kolumny 4–10; 3–10 poniżej 1100 px; pełna szerokość poniżej 900 px), więc oko idzie tylko w dół. Sceny (`.scene`) mają na szerokim ekranie co najmniej wysokość ekranu. Bez nadtytułów, bez wejść przy przewijaniu: jedyny ruch to list odpowiadający na wybór.
 - **Analizy, przykład standardu i przykładowe kompendium** — kolumna do czytania (43 rem) w szeryfie, obok margines z pojęciami ze słownika (przyklejony), na górze trzy tezy. Przykład standardu i przykładowe kompendium zawsze z podpisem o materiale syntetycznym.
 - **Stopka** zawiera kolofon z nazwami krojów i link „Włącz animacje”.
 
@@ -253,7 +254,7 @@ Zasada ogólna dla interakcji: **efekt ma być odpowiedzią na działanie czytel
 
 ## 7. Ruch
 
-Jeden język: **ołówek stawia znaki, kartki są kładzione na biurku, tusz wypełnia formy.** Jedyny autorski moment to sekwencja otwarcia; wszystko po niej odpowiada na przewijanie (sceny etapów) albo na działanie czytelnika (odhaczenia, wiersze listu, znak przy pytaniu). Nie dodajemy wejść „pojaw się przy przewinięciu” do zwykłych sekcji.
+Jeden język: **ołówek stawia znaki, kartki są kładzione na biurku, tusz wypełnia formy.** Jedyny autorski moment to sekwencja otwarcia; wszystko po niej odpowiada na przewijanie (sceny etapów) albo na działanie czytelnika (odhaczenia, kartki komentarzy, znak przy pytaniu). Nie dodajemy wejść „pojaw się przy przewinięciu” do zwykłych sekcji.
 
 ### 7.1 Bramka
 
@@ -282,7 +283,7 @@ Jeden język: **ołówek stawia znaki, kartki są kładzione na biurku, tusz wyp
 | `strike` | czerwone skreślenie przeciąga się w poprzek | szkic w `Proof` |
 | `rule` | linia tuszu rysuje się od lewej | mapa etapów w hero |
 | `appear` | samo krycie | panel sytuacji, uwagi |
-| `mail-in` | kartka komentarza i wiersz listu wsuwają się z −10 px, znak ✓ się rysuje | strona przewodnika, po odhaczeniu narzędzia |
+| `mail-in` | kartka komentarza wsuwa się z −10 px | strona przewodnika, po odhaczeniu narzędzia |
 | `mail-lift` | kartka unosi się o 10 px z obrotem −0.5° i wraca | list przewodnika, po sprawdzeniu adresu |
 
 ### 7.4 Sceny sterowane przewijaniem

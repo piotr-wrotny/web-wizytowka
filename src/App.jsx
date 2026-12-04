@@ -557,18 +557,30 @@ function Formats() {
   </section>;
 }
 
-/* The person behind the consultation: short, after the story. */
+/* The person behind the consultation, after the story. The site advertises a person, so the section opens with the name
+   and the role, beside the portrait; the three fields of expertise follow in the same column. Until the founder supplies a
+   portrait (`site.portrait`), its sheet says so in red pencil. */
 function About() {
   return <section className="section about wrap" id="o-mnie" aria-labelledby="about-title">
-    <h2 id="about-title">Perspektywa produktowa. Techniczna ocena. Zrozumiały wniosek.</h2>
     <div className="about-grid">
+      <figure className="about-photo sheet">
+        <div className="sheet-bar"><p>{site.name}</p><p>Zdjęcie</p></div>
+        {site.portrait
+          ? <img src={site.portrait} alt={`${site.name}, portret`} loading="lazy" />
+          : <div className="about-photo-empty">
+              <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false"><path d="M60 22c-15 0-25 12-25 28s10 30 25 30 25-14 25-30-10-28-25-28z" /><path d="M8 150c2-30 20-48 52-48s50 18 52 48" /></svg>
+              <Pending>portret.</Pending>
+            </div>}
+      </figure>
       <div className="about-bio">
-        <p>{pl(`Jestem ${site.name}. Pracuję jako Technical Product Manager. Łączę analizę procesów, architekturę i integrację systemów z wiedzą o modelach językowych, agentach oraz automatyzacji.`)}</p>
+        <h2 id="about-title">{site.name}</h2>
+        <p className="about-role">{pl(site.aboutRole)}</p>
+        <p>{pl('Łączę analizę procesów, architekturę i integrację systemów z wiedzą o modelach językowych, agentach oraz automatyzacji.')}</p>
         <p>{pl('W doradztwie wykorzystuję tę perspektywę do oceny, która zmiana ma sens i jak sprawdzić jej rezultat.')}</p>
+        <dl className="expertise">{site.expertise.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}</dl>
         <p className="about-link"><TextLink href={site.principlesPath} arrow>{site.principlesTitle}</TextLink></p>
         <Pending>zweryfikowane doświadczenie i publiczny profil zawodowy.</Pending>
       </div>
-      <dl className="expertise">{site.expertise.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}</dl>
     </div>
   </section>;
 }
@@ -652,9 +664,10 @@ function ServicePage() {
             {flow.stages.slice(1, -1).map((stage, i) => <FlowSheet key={stage.title} sheet={stage.sheet} index={i} label={`${i + 1} z ${sheets}`} />)}
           </div>
         </div>
-        {/* The map of the path: what the next screens walk through, in order. */}
+        {/* The map of the path: what the next screens walk through, in order, and what each stage leaves the client with
+            (the same sentence the stage's own screen ticks), for the visitor who will not scroll through all of them. */}
         <nav className="path-index" aria-label={flow.indexLabel}>
-          <ol>{flow.stages.map((stage, i) => <li key={stage.title} style={{ '--i': i }}><a href={`#etap-${i}`}><span aria-hidden="true">{i}</span>{stage.title}</a></li>)}</ol>
+          <ol>{flow.stages.map((stage, i) => <li key={stage.title} style={{ '--i': i }}><a href={`#etap-${i}`}><span aria-hidden="true">{i}</span>{stage.title}<small className="path-out"><Mark kind="tick" />{pl(stage.value)}</small></a></li>)}</ol>
         </nav>
       </div>
     </section>
@@ -924,20 +937,14 @@ function GuideAnalysis() {
           </div>}
         </div>
         {n > 0 && <div className="sheet mail" data-done={done ? '' : undefined}>
-          <div className="sheet-bar"><p>{analysis.mailTitle}</p><p>Podgląd, nic nie jest wysyłane</p></div>
+          <div className="sheet-bar"><p>{analysis.mailTitle}: {summary}</p><p>Podgląd, nic nie jest wysyłane</p></div>
           <div className="mail-head">
-            <div className="mail-to"><label htmlFor="guide-email">Do:<span className="visually-hidden"> adres e-mail (wymagany)</span></label><input id="guide-email" ref={field} name="email" type="email" autoComplete="email" spellCheck="false" maxLength="254" placeholder="twoj@adres.pl" value={email} onChange={e => { setEmail(e.target.value); setError(''); setDone(false); }} required aria-invalid={Boolean(error)} aria-describedby={error ? 'guide-error-email' : undefined} /></div>
+            <div className="mail-to"><label htmlFor="guide-email">Do:<span className="visually-hidden"> adres e-mail (wymagany)</span></label><input id="guide-email" ref={field} name="email" type="email" autoComplete="email" spellCheck="false" maxLength="254" placeholder="twoj@adres.pl" value={email} onChange={e => { setEmail(e.target.value); setError(''); setDone(false); }} required aria-invalid={Boolean(error)} aria-describedby={error ? 'guide-error-email' : undefined} /><Button type="submit" compact>{analysis.button}</Button></div>
             {error && <p className="field-error" id="guide-error-email" role="alert">{error}</p>}
-            <p className="mail-subject"><span>Temat:</span> {analysis.subject}</p>
             <p className="mail-address-note">{analysis.addressNote}</p>
           </div>
-          <ul className="mail-rows">
-            {ordered.map(item => <li key={item}><Mark kind="tick" /><div><p className="mail-item">{analysis.rowLabel}: <span translate="no">{item}</span></p></div></li>)}
-            {n > 1 && <li key="set" className="mail-note"><Mark kind="bar" /><div><p className="mail-item">{analysis.setTitle}</p><p className="mail-sub">{analysis.setTag}</p></div></li>}
-          </ul>
           <div className="mail-foot">
             <Pick plain name="updates" checked={updates} onChange={() => { setUpdates(v => !v); setDone(false); }}>{analysis.updates}</Pick>
-            <Button type="submit" compact>{analysis.button}</Button>
           </div>
           {done && <div className="mail-done" ref={doneBox} tabIndex="-1" role="status">
             <p className="draft-title"><Mark kind="tick" />{analysis.doneTitle}</p>
@@ -962,13 +969,23 @@ function GuidePage() {
   const { guide } = site;
   return <main id="tresc" tabIndex="-1" className="guide">
     <section className="scene scene-intro" aria-labelledby="guide-title">
-      <div className="wrap scene-grid"><div className="scene-col">
+      <div className="wrap scene-grid">
+        {/* The guide as an object: its cover lies in the margin beside the title, with the facts about the file on it. */}
+        <figure className="guide-cover">
+          <div className="sheet guide-cover-page" aria-hidden="true" />
+          <div className="sheet guide-cover-page" aria-hidden="true" />
+          <div className="sheet guide-cover-front">
+            <p className="guide-cover-title">{pl(guide.name)}</p>
+            <p className="meta">{guide.meta.map(m => <span key={m}>{m}</span>)}</p>
+          </div>
+        </figure>
+        <div className="scene-col">
         <h1 id="guide-title">{guide.title}</h1>
         <p className="article-lead">{guide.lead}</p>
         <p className="guide-author">{guide.author}</p>
-        <p className="meta">{guide.meta.map(m => <span key={m}>{m}</span>)}</p>
         <div className="guide-jump">{guide.file ? <Button href={guide.file}>{guide.download}</Button> : <Button href="#w-srodku">{guide.jump}</Button>}<TextLink href="#analiza" arrow>{guide.jumpAnalysis}</TextLink></div>
-      </div></div>
+        </div>
+      </div>
     </section>
     <section className="scene scene-desk" id="w-srodku" aria-labelledby="guide-contents-title">
       <div className="wrap scene-grid"><div className="scene-col">

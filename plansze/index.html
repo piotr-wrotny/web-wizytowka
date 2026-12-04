@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Plansze zmian — przegląd z Mobbin</title>
+<link rel="stylesheet" href="/src/styles.css">
+<style>
+/* Internal proposal boards. Not part of the site: nothing here is linked from it or deployed. */
+.boards-head{padding-block:clamp(48px,7vw,96px) clamp(24px,3vw,40px)}
+.boards-head h1{font-size:var(--t-title);letter-spacing:-.03em;max-width:18ch}
+.boards-head p{margin-top:18px;font-size:var(--t-lead);color:var(--ink-soft);max-width:56ch}
+.boards-nav{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:24px}
+.board{padding-block:clamp(48px,6vw,88px);border-top:1px solid var(--ink)}
+.board-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:start}
+.board-top>header{grid-column:1/span 5}
+.board-num{font-family:var(--serif);font-size:var(--t-h3);color:var(--blue);font-variant-numeric:lining-nums}
+.board-top h2{margin-top:6px;font-size:var(--t-h2);max-width:16ch}
+.board-where{margin-top:12px;font-size:var(--t-small);color:var(--ink-soft)}
+.board-notes{grid-column:7/-1;margin:0;border-top:1px solid var(--line)}
+.board-notes>div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:4px 20px;padding-block:14px;border-bottom:1px solid var(--line)}
+.board-notes dt{font-size:var(--t-small);font-weight:600;font-stretch:94%}
+.board-notes dd{margin:0;font-size:var(--t-small);line-height:1.6;max-width:60ch}
+.board-notes a{color:var(--blue)}
+.mock{margin-top:clamp(28px,3.4vw,44px);border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--paper)}
+.mock-bar{display:flex;justify-content:space-between;gap:16px;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--desk);font-size:var(--t-meta);font-weight:500;font-stretch:92%;color:var(--ink-soft)}
+.mock-body{padding:clamp(28px,4.5vw,64px)}
+.mock-blue{background:var(--blue);color:var(--on-blue)}
+.mock-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:start}
+@media(max-width:900px){.board-top>header,.board-notes,.mock-grid>*{grid-column:1/-1!important}}
+
+/* 1. Person */
+.who-photo{grid-column:1/span 4}
+.who-photo .frame{aspect-ratio:4/5;display:grid;place-items:center;padding:24px;text-align:center;background:repeating-linear-gradient(135deg,transparent 0 9px,var(--line-soft) 9px 10px)}
+.who-text{grid-column:6/-1}
+.who-text h3{font-size:var(--t-title);letter-spacing:-.03em;line-height:1.02}
+.who-role{margin-top:10px;font-family:var(--serif);font-style:italic;font-size:var(--t-h3);color:var(--ink-soft)}
+.who-text>p.bio{margin-top:24px;font-size:var(--t-lead);line-height:1.55;max-width:42ch}
+.who-text .expertise{margin-top:32px}
+.who-text .link{margin-top:14px}
+
+/* 2. Guide as an object */
+.g-copy{grid-column:1/span 6}
+.g-copy h3{font-size:clamp(2.4rem,5vw,4.4rem);line-height:.98;letter-spacing:-.032em}
+.g-copy>p{margin-top:22px;font-family:var(--serif);font-style:italic;font-size:var(--t-h3);line-height:1.3;color:var(--ink-soft);max-width:30ch}
+.g-copy .guide-jump{margin-top:28px}
+.g-book{grid-column:8/-1;position:relative;padding:0 0 26px 26px}
+.g-book .page{position:absolute;inset:26px 26px 0 0}
+.g-book .page:nth-child(1){transform:translate(26px,-13px)}
+.g-book .page:nth-child(2){transform:translate(13px,-0px);inset:13px 13px 13px 13px}
+.g-cover{position:relative;aspect-ratio:210/270;display:flex;flex-direction:column;padding:clamp(20px,2.6vw,36px);border-left:6px solid var(--blue)}
+.g-cover h4{font-size:var(--t-h2);line-height:1.04;letter-spacing:-.025em}
+.g-cover ol{list-style:none;margin:auto 0 0;padding:0;border-top:1px solid var(--ink)}
+.g-cover li{display:flex;gap:12px;padding-block:8px;border-bottom:1px solid var(--line-soft);font-size:var(--t-small)}
+.g-cover li span{color:var(--blue);font-family:var(--serif)}
+.g-cover .edition{margin-top:14px;font-size:var(--t-meta);color:var(--ink-soft)}
+
+/* 3. Analysis: one answer, one line for the address */
+.a-col{grid-column:3/span 8}
+.a-send{margin-top:14px}
+.a-send .mail-head{border-bottom:0;padding-bottom:6px}
+.a-send .mail-to{flex-wrap:wrap}
+.a-send .mail-to input{flex:1 1 14rem}
+.a-send .btn{min-height:52px;font-family:var(--sans);letter-spacing:0}
+.a-send .mail-foot{border-top:0;padding-top:6px;gap:10px}
+
+/* 4. Stage map with outcomes */
+.p-map{margin-top:clamp(28px,4vw,52px)}
+.p-map ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap)}
+.p-map li{padding-top:12px;border-top:1px solid currentColor}
+.p-map .n{display:block;font-size:1rem;color:var(--on-blue-soft);font-variant-numeric:lining-nums}
+.p-map .name{display:block;margin-top:4px;font-family:var(--serif);font-size:var(--t-lead);font-weight:500;line-height:1.2}
+.p-map .out{display:flex;gap:.5em;margin-top:10px;font-size:var(--t-meta);line-height:1.45;color:var(--on-blue-soft)}
+.p-map .out .mark{color:var(--on-blue);transform:translateY(.2em)}
+.p-hero h3{font-size:clamp(2.4rem,5.4vw,4.8rem);line-height:.98;letter-spacing:-.032em}
+.p-hero h3 em{font-weight:400}
+.p-hero>p{margin-top:20px;font-size:var(--t-lead);max-width:34ch}
+.p-hero .btn{margin-top:24px;background:var(--on-blue);color:var(--blue)}
+@media(max-width:900px){.p-map ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.rest{padding-block:clamp(48px,6vw,88px);border-top:1px solid var(--ink)}
+.rest h2{font-size:var(--t-h2)}
+.rest ul{margin:24px 0 0;padding:0;list-style:none;border-top:1px solid var(--line);max-width:80ch}
+.rest li{padding-block:14px;border-bottom:1px solid var(--line);font-size:var(--t-small);line-height:1.6}
+.rest li strong{display:block;font-size:var(--t-body)}
+.rest a{color:var(--blue)}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<div class="boards-head">
+  <h1>Plansze zmian po przeglądzie z Mobbin</h1>
+  <p>Cztery propozycje, każda dla jednego ekranu. Makiety są złożone z prawdziwych stylów strony (papier, tusz, dwa ołówki), więc pokazują wygląd, a nie szkic. Nowe sformułowania są roboczymi szkicami (DRAFT) i czekają na Twoją decyzję. Kod strony nie jest zmieniony.</p>
+  <nav class="boards-nav" aria-label="Plansze">
+    <a class="link" href="#p1"><span>1. O mnie</span></a>
+    <a class="link" href="#p2"><span>2. Przewodnik jako przedmiot</span></a>
+    <a class="link" href="#p3"><span>3. Analiza narzędzi</span></a>
+    <a class="link" href="#p4"><span>4. Mapa etapów</span></a>
+    <a class="link" href="#reszta"><span>Bez planszy</span></a>
+  </nav>
+</div>
+
+<!-- 1 -->
+<section class="board" id="p1">
+  <div class="board-top">
+    <header>
+      <p class="board-num">1</p>
+      <h2>Osoba na pierwszym planie</h2>
+      <p class="board-where">Strona główna, sekcja „O mnie”</p>
+    </header>
+    <dl class="board-notes">
+      <div><dt>Dziś</dt><dd>Nagłówek to trzy pojęcia („Perspektywa produktowa. Techniczna ocena. Zrozumiały wniosek.”), nazwisko pada dopiero w środku akapitu, twarzy nie ma. A strona od 27.11 ma reklamować Ciebie jako osobę.</dd></div>
+      <div><dt>Wzorzec</dt><dd>Sekcje o założycielu zaczynają od człowieka: nazwisko, rola, jedno zdanie dorobku, portret. Zob. <a href="https://mobbin.com/sites/sections/5e1e6047-eef1-417c-b42b-c7ab44205e35?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">Kalstore</a>, <a href="https://mobbin.com/sites/sections/5971cfeb-76a9-4e6e-a109-4c4de697ef62?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">Town</a>, <a href="https://mobbin.com/sites/sections/d2875b61-3e05-4104-86c0-a959576d76b5?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">Trawelt</a>.</dd></div>
+      <div><dt>Zmiana</dt><dd>Nazwisko staje się nagłówkiem sekcji, rola idzie pod nim kursywą, obok kartka na zdjęcie. Akapity i trzy wiersze kompetencji zostają bez zmian. Dawny nagłówek znika.</dd></div>
+      <div><dt>Twoja decyzja</dt><dd>Zdjęcie (dziś go nie ma w repozytorium) albo rysunek doradcy z filmu. Rysunek wiąże się z otwartym pytaniem, czy doradca w historii to Ty, więc go nie przesądzam.</dd></div>
+    </dl>
+  </div>
+  <div class="mock">
+    <div class="mock-bar"><span>Propozycja</span><span>sekcja „O mnie”, szeroki ekran</span></div>
+    <div class="mock-body">
+      <div class="mock-grid">
+        <figure class="who-photo sheet">
+          <div class="sheet-bar"><p>Piotr Wrotny</p><p>Zdjęcie</p></div>
+          <div class="frame"><p class="note note-query"><svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><path d="M5.5 6.2c0-2 1.5-3.4 3.6-3.4 2 0 3.4 1.2 3.4 3 0 2.9-3.5 2.7-3.5 5.6M9 15.1v.4"/></svg><span><strong>Do uzupełnienia:</strong> portret.</span></p></div>
+        </figure>
+        <div class="who-text">
+          <h3>Piotr Wrotny</h3>
+          <p class="who-role">Niezależny doradca AI. Technical Product Manager.</p>
+          <p class="bio">Łączę analizę procesów, architekturę i integrację systemów z wiedzą o modelach językowych, agentach oraz automatyzacji.</p>
+          <p class="bio">W doradztwie wykorzystuję tę perspektywę do oceny, która zmiana ma sens i jak sprawdzić jej rezultat.</p>
+          <dl class="expertise">
+            <div><dt>Praca i jakość</dt><dd>Analiza zadań, wymagania, kryteria oceny, standardy i odpowiedzialność za wynik.</dd></div>
+            <div><dt>Narzędzia i modele</dt><dd>LLM, kontekst, dobór narzędzi i ocena tego, co da się zrobić w istniejącym środowisku.</dd></div>
+            <div><dt>Architektura i decyzje</dt><dd>Agenci, automatyzacja, integracje i wiedza firmowa jako zaplecze oceny możliwości, kosztów oraz ograniczeń.</dd></div>
+          </dl>
+          <a class="link" href="/czego-nie-robie/"><span>Czego nie robię</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="board" id="p2">
+  <div class="board-top">
+    <header>
+      <p class="board-num">2</p>
+      <h2>Przewodnik widać, zanim się go przeczyta</h2>
+      <p class="board-where">/przewodnik/, pierwszy ekran</p>
+    </header>
+    <dl class="board-notes">
+      <div><dt>Dziś</dt><dd>Pierwszy ekran to sam tekst. To, że chodzi o PDF dostępny bez adresu, stoi w wierszu 13 px. Obie pozostałe strony mają w hero przedmiot (papiery, teczka); ta, która ma być lądowaniem, nie ma nic.</dd></div>
+      <div><dt>Wzorzec</dt><dd>Materiał do pobrania pokazuje się jako rzecz: okładka albo rozdziały, przy nich jedno działanie. Zob. <a href="https://mobbin.com/sites/sections/1b975c03-2da9-412e-ae5d-a7c3586ba4dc?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">V7</a>, <a href="https://mobbin.com/sites/sections/4e81700d-df5d-4d5f-b507-3ec710e9e32a?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">Cofounder</a>, <a href="https://mobbin.com/sites/sections/b3eb7fcb-b94e-430a-8f3a-0a1dee9ce01e?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">Mailchimp</a>.</dd></div>
+      <div><dt>Zmiana</dt><dd>Obok tytułu leży okładka z pięcioma rozdziałami i stanem wydania. Spis treści jest więc widoczny od razu, a osobny ekran „Co jest w środku” może zniknąć, bo odpowiada na to samo pytanie.</dd></div>
+      <div><dt>Twoja decyzja</dt><dd>Standard wizualny każe tej stronie stać w jednej kolumnie. Plansza od tego odchodzi tylko na pierwszym ekranie, tak jak hero dwóch pozostałych stron.</dd></div>
+      <div><dt>Wdrożone inaczej</dt><dd>4.12: okładka leży na marginesie po lewej, więc strona zachowuje jedną kolumnę, i nie ma na niej spisu rozdziałów, więc ekran „Co jest w środku” zostaje. Tak pokazują to strony e-booków <a href="https://mobbin.com/sites/sections/726908af-fc60-43f2-8c68-2314c84a571a?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">Webflow</a> (okładka z tytułem i wydaniem obok nagłówka) i <a href="https://mobbin.com/sites/sections/94d9749e-6c1c-43b8-a2a3-15fbb703b380?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">User Interviews</a> (spis treści jako osobna sekcja).</dd></div>
+    </dl>
+  </div>
+  <div class="mock">
+    <div class="mock-bar"><span>Propozycja</span><span>/przewodnik/, hero</span></div>
+    <div class="mock-body">
+      <div class="mock-grid" style="align-items:center">
+        <div class="g-copy">
+          <h3>Bezpłatny przewodnik po AI i narzędziach.</h3>
+          <p>Czytasz od razu, bez podawania adresu.</p>
+          <div class="guide-jump">
+            <a class="btn" href="#p2">Pobierz przewodnik <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+            <a class="link" href="#p3"><span>Analiza Twoich narzędzi</span></a>
+          </div>
+        </div>
+        <div class="g-book" aria-hidden="true">
+          <div class="sheet page"></div>
+          <div class="sheet page"></div>
+          <div class="sheet g-cover">
+            <h4>Przewodnik po AI i narzędziach</h4>
+            <p class="edition">Piotr Wrotny · PDF · wydanie w przygotowaniu</p>
+            <ol>
+              <li><span>1</span>Co AI potrafi, a czego nie</li>
+              <li><span>2</span>Mapa narzędzi</li>
+              <li><span>3</span>Jak dawać AI kontekst</li>
+              <li><span>4</span>Od czatu do agenta</li>
+              <li><span>5</span>Słownik</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="board" id="p3">
+  <div class="board-top">
+    <header>
+      <p class="board-num">3</p>
+      <h2>Analiza: jedna odpowiedź, jedna linia na adres</h2>
+      <p class="board-where">/przewodnik/, „Analiza Twojej sytuacji”</p>
+    </header>
+    <dl class="board-notes">
+      <div><dt>Dziś</dt><dd>Zaznaczone narzędzie pojawia się trzy razy: jako pole, jako kartka komentarza i jako wiersz „Komentarz: …” w liście. „Twój zestaw razem” dwa razy. List powtarza to, co leży tuż nad nim, i na ekranie 900 px wypada pod zgięciem.</dd></div>
+      <div><dt>Wzorzec</dt><dd>Prośba o adres to jedno zdanie obietnicy, jedno pole i jeden przycisk. Zob. <a href="https://mobbin.com/sites/sections/efe395d0-c233-48c6-8696-b57f65e265e7?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">Hims</a>; dla kontrastu długie formularze <a href="https://mobbin.com/sites/sections/06d21635-cc36-46e3-a637-3362ea9f532f?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">Deel</a> i <a href="https://mobbin.com/sites/sections/bf301e63-9086-4351-994b-b2d87414d173?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">ClassPass</a>.</dd></div>
+      <div><dt>Zmiana</dt><dd>Kartki komentarzy są odpowiedzią. List kurczy się do linii „Do:” z przyciskiem pod ostatnią kartką; licznik mówi, co zostanie wysłane. Zgoda i zdanie o demonstracji zostają.</dd></div>
+      <div><dt>Poza makietą</dt><dd>Poczucie, że formularz „nic nie robi”, bierze się głównie z treści: każda kartka mówi dziś „Komentarz w przygotowaniu”. Jeden napisany komentarz zmieni więcej niż układ. Komentarze piszesz Ty.</dd></div>
+    </dl>
+  </div>
+  <div class="mock">
+    <div class="mock-bar"><span>Propozycja</span><span>dwa narzędzia zaznaczone</span></div>
+    <div class="mock-body">
+      <div class="mock-grid">
+        <div class="a-col">
+          <fieldset class="picks">
+            <legend>Z czego korzystasz?</legend>
+            <div class="pick-group" style="margin-top:14px"><p>Asystent lub agent</p>
+              <div class="pick-options">
+                <label class="pick"><input type="checkbox" checked><span class="pick-box"><svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 9.5l4 4.5L15.5 3" pathLength="1"/></svg></span>ChatGPT</label>
+                <label class="pick"><input type="checkbox"><span class="pick-box"><svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 9.5l4 4.5L15.5 3" pathLength="1"/></svg></span>Microsoft Copilot</label>
+                <label class="pick"><input type="checkbox"><span class="pick-box"><svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 9.5l4 4.5L15.5 3" pathLength="1"/></svg></span>Gemini</label>
+              </div>
+            </div>
+            <div class="pick-group"><p>Środowisko pracy</p>
+              <div class="pick-options">
+                <label class="pick"><input type="checkbox" checked><span class="pick-box"><svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 9.5l4 4.5L15.5 3" pathLength="1"/></svg></span>Microsoft 365</label>
+                <label class="pick"><input type="checkbox"><span class="pick-box"><svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 9.5l4 4.5L15.5 3" pathLength="1"/></svg></span>Google Workspace</label>
+              </div>
+            </div>
+          </fieldset>
+          <div class="tool-cards">
+            <article class="sheet tool-card">
+              <div class="sheet-bar"><p>ChatGPT</p><p>Komentarz w przygotowaniu</p></div>
+              <dl class="tool-rows">
+                <div><dt>Mocne strony</dt><dd>Do czego to narzędzie naprawdę się nadaje.</dd></div>
+                <div><dt>Słabe strony</dt><dd>Gdzie zawodzi i po czym to poznać.</dd></div>
+                <div><dt>Dane i poufność</dt><dd>Co wolno mu przekazać, a czego nie.</dd></div>
+              </dl>
+            </article>
+            <article class="sheet tool-card">
+              <div class="sheet-bar"><p>Microsoft 365</p><p>Komentarz w przygotowaniu</p></div>
+              <dl class="tool-rows">
+                <div><dt>Mocne strony</dt><dd>Do czego to narzędzie naprawdę się nadaje.</dd></div>
+                <div><dt>Słabe strony</dt><dd>Gdzie zawodzi i po czym to poznać.</dd></div>
+                <div><dt>Dane i poufność</dt><dd>Co wolno mu przekazać, a czego nie.</dd></div>
+              </dl>
+            </article>
+            <article class="sheet tool-card">
+              <div class="sheet-bar"><p style="font-style:italic;color:var(--blue)">Twój zestaw razem</p><p>Wygenerowany automatycznie, wyłącznie z komentarzy powyżej.</p></div>
+              <dl class="tool-rows"><div style="grid-template-columns:1fr"><dd>Pojawi się, gdy powstaną komentarze do zaznaczonych narzędzi.</dd></div></dl>
+            </article>
+          </div>
+          <div class="sheet a-send">
+            <div class="sheet-bar"><p>Wyślij mi to: 2 komentarze + zestaw razem</p><p>Podgląd, nic nie jest wysyłane</p></div>
+            <div class="mail-head">
+              <div class="mail-to"><label for="a-to">Do:</label><input id="a-to" type="email" placeholder="twoj@adres.pl"><a class="btn" href="#p3">Sprawdź adres <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div>
+            </div>
+            <div class="mail-foot">
+              <p class="mail-address-note" style="margin:0">Adres służy do wysłania analizy. Bez newslettera.</p>
+              <label class="pick pick-plain"><input type="checkbox"><span class="pick-box"><svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 9.5l4 4.5L15.5 3" pathLength="1"/></svg></span>Chcę dostać wiadomość, gdy zaznaczone narzędzia istotnie się zmienią. To osobna zgoda; można ją wycofać.</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="board" id="p4">
+  <div class="board-top">
+    <header>
+      <p class="board-num">4</p>
+      <h2>Mapa etapów mówi, co dostajesz</h2>
+      <p class="board-where">/konsultacja/, hero</p>
+    </header>
+    <dl class="board-notes">
+      <div><dt>Dziś</dt><dd>Mapa pod nagłówkiem podaje same nazwy sześciu etapów. Co każdy etap daje, widać dopiero w scenach, czyli po kilkunastu ekranach przewijania; „Konsultacja w skrócie” jest na samym końcu.</dd></div>
+      <div><dt>Wzorzec</dt><dd>Proces mieści się na jednym ekranie: numer, nazwa i jedno zdanie o kroku. Zob. <a href="https://mobbin.com/sites/sections/698886b8-377c-40e9-97e1-767a59eb9f28?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">Craft Agency</a>, <a href="https://mobbin.com/sites/sections/7a30e42a-0869-4d59-ab60-8bee593c984d?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">Oyster</a>, <a href="https://mobbin.com/sites/sections/6478449d-7cb6-4686-9294-d44c0912ace0?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">The Performance Lab</a>.</dd></div>
+      <div><dt>Zmiana</dt><dd>Pod nazwą każdego etapu stoi jego wartość z niebieskim ptaszkiem. To te same zdania, które są w scenach (skrócone, DRAFT). Sceny i ich animacja zostają.</dd></div>
+      <div><dt>Koszt</dt><dd>Hero ma się mieścić na jednym ekranie, więc teczka po prawej musi być niższa albo zniknąć. Na makiecie jej nie ma; to do rozstrzygnięcia przy wdrożeniu.</dd></div>
+      <div><dt>Wdrożone inaczej</dt><dd>4.12: teczka została (jest niższa), a zdania wartości są przeniesione dosłownie ze scen, bez skrótów. Oś z numerem, nazwą i jednym zdaniem pod nagłówkiem mają też <a href="https://mobbin.com/sites/sections/f850ffc1-be4a-4064-88d5-9b52d2ec9d52?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">Giga</a>, <a href="https://mobbin.com/sites/sections/1bac0acb-c4fe-46ec-acd7-fe0bf057faf2?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">Wild</a> i <a href="https://mobbin.com/sites/sections/100ae5a3-156d-40f3-b7c8-75e5610c8cf7?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">metic.</a></dd></div>
+    </dl>
+  </div>
+  <div class="mock">
+    <div class="mock-bar"><span>Propozycja</span><span>/konsultacja/, hero</span></div>
+    <div class="mock-body mock-blue">
+      <div class="p-hero">
+        <h3>Konsultacje AI<br><em>szyte na miarę.</em></h3>
+        <p>Od pierwszej rozmowy do kompendium, które zostaje w firmie. Doradzam, nie wdrażam.</p>
+        <a class="btn" href="#p4">Opisz swoją sytuację <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      </div>
+      <nav class="p-map" aria-label="Etapy">
+        <ol>
+          <li><span class="n">0</span><span class="name">Wiedza otwarta</span><span class="out"><svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 9.5l4 4.5L15.5 3"/></svg>Sprawdzasz, jak myślę, zanim poświęcisz mi czas.</span></li>
+          <li><span class="n">1</span><span class="name">Rozmowa</span><span class="out"><svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 9.5l4 4.5L15.5 3"/></svg>Wiesz, czy konsultacja ma sens, zanim cokolwiek zamówisz.</span></li>
+          <li><span class="n">2</span><span class="name">Rozpoznanie</span><span class="out"><svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 9.5l4 4.5L15.5 3"/></svg>Wiesz, o czym będzie spotkanie, zanim zajmiesz czas zespołu.</span></li>
+          <li><span class="n">3</span><span class="name">Spotkanie w firmie</span><span class="out"><svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 9.5l4 4.5L15.5 3"/></svg>Zespół widzi AI na własnych zadaniach.</span></li>
+          <li><span class="n">4</span><span class="name">Kompendium</span><span class="out"><svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 9.5l4 4.5L15.5 3"/></svg>Dokument z rekomendacją, do którego zespół wraca.</span></li>
+          <li><span class="n">5</span><span class="name">Dalej, jeśli warto</span><span class="out"><svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 9.5l4 4.5L15.5 3"/></svg>Na kompendium można skończyć.</span></li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section class="rest" id="reszta">
+  <h2>Bez planszy</h2>
+  <ul>
+    <li><strong>Hero strony głównej nazywa kłopot, ale nie mówi, kto pisze.</strong>Pytanie w nagłówku i jeden przycisk to sprawdzony układ (zob. <a href="https://mobbin.com/sites/sections/c51ba44a-e09a-485a-bf6f-728aa1749ada?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">Oyster</a>), tylko że tam drugie zdanie od razu podaje rozwiązanie. U Ciebie lead powtarza kłopot, a „Niezależny doradca AI” stoi w 13 px przy logo. Do rozważenia jedno zdanie w leadzie o tym, że pomagasz to uporządkować. Sformułowanie należy do Ciebie.</li>
+    <li><strong>Karta pierwszej rozmowy jest najmocniejszym ekranem strony.</strong>Formularz jako dokument na liniach ma odpowiedniki w najbardziej charakterystycznych przykładach (<a href="https://mobbin.com/sites/sections/4d6c6c50-ebc6-4765-8847-faf418e7690c?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">Shader</a>, <a href="https://mobbin.com/sites/sections/4496ab63-aada-4e07-933b-c32a13e535b5?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">Studio Freight</a>). Brakuje drugiej drogi dla kogoś, kto nie wypełnia formularzy: adresu e-mail obok, jak w <a href="https://mobbin.com/sites/sections/95a27e82-73ff-4704-b843-682d1281753b?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp">Fiasco</a>. Czeka na adres, który jest „do uzupełnienia”.</li>
+    <li><strong>Do osoby i kontaktu jest daleko.</strong>Z włączonym filmem strona główna ma ok. 20 000 px przy oknie 900 px; „O mnie” zaczyna się po ok. 17 500 px. Menu i przycisk w hero to skracają, ale to kolejny powód, żeby sekcja „O mnie” (plansza 1) broniła się sama.</li>
+    <li><strong>Sytuacje, formaty, ekran zamykający ścieżkę.</strong>Bez uwag: jedna rzecz na ekran, jedno działanie, wiersze zamiast kafelków.</li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>
