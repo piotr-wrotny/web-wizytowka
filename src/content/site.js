@@ -214,6 +214,8 @@ export const site = {
     download: 'Pobierz przewodnik',
     jump: 'Zobacz, co jest w środku',
     jumpAnalysis: 'Analiza Twoich narzędzi',
+    // DRAFT 2026-12-04: the link from the end of the contents to the second offer (the first screen has one action only).
+    moreAnalysis: 'Korzystasz już z jakichś narzędzi? Zobacz ich analizę',
     contentsTitle: 'Co jest w środku',
     chapters: [
       { title: 'Co AI potrafi, a czego nie', text: 'Gdzie model pomaga, gdzie zgaduje i po czym to poznać.' },
@@ -269,6 +271,10 @@ export const site = {
       button: 'Sprawdź adres',
       doneTitle: 'Adres jest poprawny.',
       doneText: 'W działającej wersji analiza trafiłaby teraz do Ciebie. Dziś nic nie zostało wysłane ani zapisane.',
+      // DRAFT 2026-12-04: what the visitor can do next, said where the address has just been left.
+      doneNext: 'Co teraz? Możesz przeczytać',
+      doneNextLink: 'spis treści przewodnika',
+      doneNextEnd: ' albo niżej opisać swoją sytuację.',
     },
     // The step towards the first conversation; the ticked tools travel to its card.
     next: { title: 'Chcesz to omówić dla swojej firmy?', text: 'Krótka, bezpłatna rozmowa. Zaznaczone narzędzia przejdą do karty pierwszej rozmowy.', button: 'Opisz swoją sytuację', link: 'Zobacz przykładowe kompendium' },

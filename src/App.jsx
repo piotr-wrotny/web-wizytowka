@@ -949,6 +949,7 @@ function GuideAnalysis() {
           {done && <div className="mail-done" ref={doneBox} tabIndex="-1" role="status">
             <p className="draft-title"><Mark kind="tick" />{analysis.doneTitle}</p>
             <p>{analysis.doneText}</p>
+            <p className="mail-next">{analysis.doneNext} <a href="#w-srodku">{analysis.doneNextLink}</a>{analysis.doneNextEnd}</p>
           </div>}
         </div>}
       </fieldset>
@@ -982,8 +983,10 @@ function GuidePage() {
         <div className="scene-col">
         <h1 id="guide-title">{guide.title}</h1>
         <p className="article-lead">{guide.lead}</p>
-        <p className="guide-author">{guide.author}</p>
-        <div className="guide-jump">{guide.file ? <Button href={guide.file}>{guide.download}</Button> : <Button href="#w-srodku">{guide.jump}</Button>}<TextLink href="#analiza" arrow>{guide.jumpAnalysis}</TextLink></div>
+        {/* One action on the first screen (the visitor comes from an advertisement for the guide); the analysis is offered
+            where the contents end. */}
+        <div className="guide-jump">{guide.file ? <Button href={guide.file}>{guide.download}</Button> : <Button href="#w-srodku">{guide.jump}</Button>}</div>
+        <p className="guide-author">{site.portrait && <img src={site.portrait} alt="" width="40" height="40" loading="lazy" />}<span>{guide.author}</span></p>
         </div>
       </div>
     </section>
@@ -999,6 +1002,7 @@ function GuidePage() {
           <div className="sheet-foot"><p>{guide.tocFoot}</p></div>
         </div>
         {guide.file ? <div className="guide-jump"><Button href={guide.file}>{guide.download}</Button></div> : <Pending>{guide.pending}</Pending>}
+        <p className="guide-more"><TextLink href="#analiza" arrow>{guide.moreAnalysis}</TextLink></p>
       </div></div>
     </section>
     <section className="scene" id="analiza" aria-labelledby="guide-analysis-title">

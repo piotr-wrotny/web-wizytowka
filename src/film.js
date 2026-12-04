@@ -239,6 +239,9 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   const rays = group(fridge);
   for (const [a, b] of [[[752, 360], [724, 348]], [[751, 420], [718, 418]], [[752, 500], [722, 508]], [[752, 580], [726, 596]], [[780, 322], [770, 296]], [[832, 320], [834, 290]], [[884, 322], [896, 296]], [[908, 380], [934, 370]], [[908, 520], [936, 528]]]) stroke(rays, `M${a.join(' ')}L${b.join(' ')}`, C.glow, 3.6);
 
+  // The burst itself: a ring of the fridge's light that runs out through the room.
+  const blast = el('circle', { cx: 830, cy: 486, r: 10, fill: 'none', stroke: C.glow, visibility: 'hidden' }, fridge);
+
   // --- Acts III and IV. No furniture: people, what they hold, and a projector screen for the meeting.
   const day = group(group(world, { transform: 'translate(-110 0)' }), { visibility: 'hidden' });
   sketch(day, rrect(664, 120, 132, 132, 5));
@@ -255,6 +258,9 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   sketch(projector, rrect(700, 606, 58, 28, 5), { hatch: C.soft, gap: 3 });
   sketch(projector, circle(730, 606, 7), { fill: C.blueSoft, width: 1.2 });
 
+  // Everyone stands on the ground: a pencil shadow under each figure, moving with them.
+  const teamShades = [0, 1, 2].map(() => shade(world, 0, 643, 50));
+  const advisorShade = shade(world, 0, 643, 54);
   const manShade = shade(world, 0, 643, 58);
   const manFront = group(world);     // once he is up, he stands in front of everything
   const hero = figure(manSlot, { tie: true });
@@ -422,7 +428,7 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
     cs: 1.45, cx: 138, cy: -208,
     mx: 400, my: 520, mr: -90, faceX: 0, faceY: 0, eye: .1, walk: 0, reach: 0, startle: 0,
     zs: 1, bl: 1, puzzled: 0, panic: 0, decide: 0, hint: 0, thump: 0, storm: 0, door: 1,
-    bedX: 0, fridgeX: 0, stream: 0, say: 0,
+    bedX: 0, fridgeX: 0, stream: 0, say: 0, shake: 0, ring: 0,
     call: 0, vig: 0, talk: 0, pills: 1, q0: 0, q1: 0, q2: 0, t0: 0, t1: 0, t2: 0,
     proj: 0, slideS: 0, bind: 0, bk: 0, big: 0, hold: 0,
     comp: 0, c0: 0, c1: 0, c2: 0, seal: 0, smile: 0, day: 0, cheer: 0, b0: 0, b1: 0,
@@ -475,6 +481,10 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   const BURST = 2.29;
   at(2.245, .045, { door: -.3, ease: 'power2.out' });
   at(BURST, .05, { hint: 0, reach: 0 });
+  // The peak of the story is felt: the picture shakes for a moment and a ring of light runs out from the fridge.
+  at(BURST, .012, { shake: 1, ease: 'power2.out' });
+  at(BURST + .012, .07, { shake: 0 });
+  at(BURST, .1, { ring: 1, ease: 'power2.out' });
   at(BURST, .08, { storm: 1, panic: 1 });
   at(BURST, .11, { mx: 556, ease: 'power2.out' });
   at(BURST - .01, .14, { cs: .85, cx: 92, cy: 176, ease: 'power2.out' });
@@ -602,7 +612,9 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
     const time = (now - start) / 1000;
     if (now - boilAt > 190) { boilAt = now; boil ^= 1; svg.classList.toggle('boil', !!boil); }
 
-    cam.s = S.cs; cam.x = S.cx; cam.y = S.cy;
+    cam.s = S.cs; cam.x = S.cx + Math.sin(time * 61) * S.shake * 9; cam.y = S.cy + Math.cos(time * 53) * S.shake * 7;
+    // Everyone blinks, each in their own time.
+    const blink = i => ((time * (.27 + i * .031) + i * .37) % 1 < .034 ? .12 : 1);
     const view = `translate(${n(cam.x)} ${n(cam.y)}) scale(${n(cam.s)})`;
     set(world, view);
     set(top, view);
@@ -618,6 +630,10 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
     set(door, `translate(900 0) skewY(${n((1 - S.door) * -5)}) scale(${n(S.door)} 1) translate(-900 0)`);
     gapLight.setAttribute('opacity', n(S.hint * (.55 + .45 * Math.sin(time * 9))));
     rays.setAttribute('opacity', n(Math.max(seg(S.hint, .4, 1) * (.5 + .5 * Math.sin(time * 11)), S.thump, S.storm)));
+    show(blast, S.ring > .001 && S.ring < .999);
+    blast.setAttribute('r', n(60 + S.ring * 560));
+    blast.setAttribute('stroke-width', n(2 + (1 - S.ring) * 9));
+    blast.setAttribute('opacity', n((1 - S.ring) * .8));
     show(day, S.day > .01);
     day.setAttribute('opacity', n(S.day));
 
@@ -634,7 +650,7 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
     set(hero.face, `translate(${n(S.faceX + look)} ${n(S.faceY + panic * -2)})`);
     set(hero.head, `rotate(${n(S.puzzled * Math.sin(time * 1.5 + .6) * 5)})`);
     const wide = Math.max(panic, S.startle);
-    hero.eyes.forEach(eye => { eye.setAttribute('ry', n(3.3 * S.eye * (1 + wide * .5))); eye.setAttribute('rx', n(3.3 * (1 + wide * .35))); });
+    hero.eyes.forEach(eye => { eye.setAttribute('ry', n(3.3 * S.eye * (1 + wide * .5) * (wide > .1 ? 1 : blink(0)))); eye.setAttribute('rx', n(3.3 * (1 + wide * .35))); });
     hero.mouth.setAttribute('opacity', n((1 - panic) * (1 - S.smile)));
     hero.grin.setAttribute('opacity', n(S.smile));
     hero.gasp.setAttribute('opacity', n(panic));
@@ -656,9 +672,12 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
     // His team: they walk in, listen, speak, and stay.
     team.forEach((member, i) => {
       const m = M[i], on = m.x > -650 && m.x < 1650;
-      show(member.g, on);
+      show(member.g, on); show(teamShades[i], on);
       if (!on) return;
-      const step = Math.sin(m.walk * Math.PI * 6), going = m.walk > 0 && m.walk < 1;
+      set(teamShades[i], `translate(${n(m.x)} 0)`);
+      member.eyes.forEach(eye => eye.setAttribute('ry', n(3.3 * blink(i + 1))));
+      // Each walks at their own step, so the three do not move as one mechanism; the stride eases in and out.
+      const going = m.walk > 0 && m.walk < 1, step = Math.sin(m.walk * Math.PI * 6 + i * 1.2) * Math.min(1, m.walk * 8, (1 - m.walk) * 8);
       const bob = going ? Math.abs(step) * 5 : Math.sin(time * 1.6 + i * 2) * 1.2 + S.cheer * Math.abs(Math.sin(time * 4 + i)) * 4;
       set(member.g, `translate(${n(m.x)} ${n(640 - bob)}) scale(${[.95, .97, .92][i]})`);
       member.legs.forEach((leg, k) => set(leg, `rotate(${n(going ? (k ? 1 : -1) * step * 22 : 0)})`));
@@ -668,7 +687,10 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
     // The advisor in the room: he walks in, presents, hands the book over, waves and goes.
     {
       const here = V.x < 1650, step = Math.sin(V.walk * Math.PI * 6), going = V.walk % 1 !== 0;
-      show(advisor.g, here);
+      show(advisor.g, here); show(advisorShade, here);
+      set(advisorShade, `translate(${n(V.x)} 0)`);
+      advisor.eyes.forEach(eye => eye.setAttribute('ry', n(3.3 * blink(4))));
+      caller.eyes.forEach(eye => eye.setAttribute('ry', n(3.3 * blink(5))));
       set(advisor.g, `translate(${n(V.x)} ${n(640 - (going ? Math.abs(step) * 5 : Math.sin(time * 1.4)))})`);
       advisor.legs.forEach((leg, k) => set(leg, `rotate(${n(going ? (k ? 1 : -1) * step * 22 : 0)})`));
       set(advisor.arms[0], `rotate(${n(7 + V.give * 62 + (going ? -step * 12 : 0))})`);
