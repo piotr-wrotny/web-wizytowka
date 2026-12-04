@@ -512,31 +512,31 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   at(3.9, .06, { pills: 0 });
   // The call was short. A wave, and it ends.
   at(4.0, .03, { bye: 1 }, V);
-  at(4.055, .03, { vig: 0, ease: 'power2.in' });
-  at(4.08, .03, { call: 0, faceX: 0 });
-  // One scene, the meeting in the company (the screen is 420vh, so 0.01 here is about 4vh of scroll): the team comes in, the
+  at(4.045, .03, { vig: 0, ease: 'power2.in' });
+  at(4.07, .03, { call: 0, faceX: 0 });
+  // One scene, the meeting in the company (the screen is 360vh, so 0.01 here is about 3.6vh of scroll): the team comes in while the call is still ending, the
   // advisor sets up at a projector. It is a conversation: he asks, each of them answers about how they work, and every answer
   // is written on the slide as a task of their own. Each bubble stays for about a quarter of a screen, and the finished slide,
   // with all three tasks on it, is then held for over a third of a screen before it comes down (a screen finishes its own
   // animation and is held before anything leaves).
-  at(4.09, .08, { mx: 480, walk: 3 });
-  at(4.1, .08, { x: 175, walk: 1, ease: 'sine.out' }, M[0]);
-  at(4.106, .08, { x: 275, walk: 1, ease: 'sine.out' }, M[1]);
-  at(4.112, .08, { x: 375, walk: 1, ease: 'sine.out' }, M[2]);
-  at(4.1, .06, { proj: 1, ease: 'power2.out' });
-  at(4.11, .08, { x: 620, walk: 1, ease: 'sine.out' }, V);
-  at(4.19, .03, { slideS: 1, ease: pop });
-  at(4.205, .025, { present: 1 }, V);
+  at(4.07, .08, { mx: 480, walk: 3 });
+  at(4.04, .08, { x: 175, walk: 1, ease: 'sine.out' }, M[0]);
+  at(4.046, .08, { x: 275, walk: 1, ease: 'sine.out' }, M[1]);
+  at(4.052, .08, { x: 375, walk: 1, ease: 'sine.out' }, M[2]);
+  at(4.08, .06, { proj: 1, ease: 'power2.out' });
+  at(4.085, .08, { x: 620, walk: 1, ease: 'sine.out' }, V);
+  at(4.165, .03, { slideS: 1, ease: pop });
+  at(4.18, .025, { present: 1 }, V);
   const speak = (i, from, to) => { at(from, .018, { on: 1, ease: pop }, L[i]); at(to, .012, { on: 0 }, L[i]); };
-  speak(0, 4.225, 4.285);
+  speak(0, 4.2, 4.265);
   [0, 1, 2].forEach(i => {
-    const t0 = 4.297 + i * .07;
-    speak(i + 1, t0, t0 + .062);
-    at(t0 + .028, .028, { aha: 1, ease: 'sine.in' }, M[i]);
+    const t0 = 4.277 + i * .078;
+    speak(i + 1, t0, t0 + .068);
+    at(t0 + .03, .03, { aha: 1, ease: 'sine.in' }, M[i]);
   });
   at(4.585, .02, { present: 0 }, V);
   // What they said becomes the book: the slide comes down from the screen into the advisor's hands and is the compendium he
-  // hands over. The screen folds away behind it. Then the picture is held until the screen is released (at 4.76).
+  // hands over. The screen folds away behind it. Then the picture is held until the screen is released (at 4.72).
   at(4.595, .045, { bind: 1 });
   at(4.6, .03, { give: 1 }, V);
   at(4.63, .02, { slideS: 0, ease: 'power2.in' });
@@ -550,23 +550,23 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   at(4.87, .04, { faceX: 0 });
   // Act IV. The compendium opens on its recommendation: where to start, what to check, what to leave. It gets its seal.
   at(5.0, .05, { big: 1 });
-  at(5.05, .05, { comp: 1 });
-  [0, 1, 2].forEach(i => at(5.13 + i * .035, .02, { [`c${i}`]: 1, ease: 'none' }));
-  at(5.235, .03, { seal: 1, ease: 'back.out(2.6)' });
+  at(5.04, .05, { comp: 1 });
+  [0, 1, 2].forEach(i => at(5.11 + i * .035, .02, { [`c${i}`]: 1, ease: 'none' }));
+  at(5.215, .03, { seal: 1, ease: 'back.out(2.6)' });
   // The sealed plan is held (over half a screen of scroll: it is the frame with the most to read). Then it closes into a book
   // again and comes back to his hand. He stands in the middle, his team gathers round and they celebrate. The camera closes
   // in on him.
-  at(5.4, .03, { comp: 0 });
-  at(5.42, .09, { mx: 735, walk: 4 });
-  at(5.43, .09, { x: 520 }, M[0]);
-  at(5.43, .09, { x: 628 }, M[1]);
-  at(5.43, .09, { x: 960 }, M[2]);
-  at(5.46, .06, { big: 0 });
-  at(5.45, .08, { day: 1 });
-  at(5.535, .05, { cheer: 1, ease: pop });
-  at(5.52, .1, { cs: 1, cx: -258, cy: 80 });
-  at(5.57, .035, { b0: 1, ease: pop });
-  at(5.6, .035, { b1: 1, ease: pop });
+  at(5.39, .03, { comp: 0 });
+  at(5.41, .08, { mx: 735, walk: 4 });
+  at(5.42, .08, { x: 520 }, M[0]);
+  at(5.42, .08, { x: 628 }, M[1]);
+  at(5.42, .08, { x: 960 }, M[2]);
+  at(5.44, .06, { big: 0 });
+  at(5.43, .08, { day: 1 });
+  at(5.51, .05, { cheer: 1, ease: pop });
+  at(5.49, .09, { cs: 1, cx: -258, cy: 80 });
+  at(5.54, .035, { b0: 1, ease: pop });
+  at(5.57, .035, { b1: 1, ease: pop });
 
   root.appendChild(svg);
   const lastSection = sections[sections.length - 1];

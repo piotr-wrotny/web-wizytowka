@@ -995,18 +995,18 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .film-on .beat-stawka .slide-copy{opacity:var(--t)}
 /* The turn is held longer too (280vh): the room has to leave and the card has to arrive and be read. */
 .film-on.js-motion .beat-zwrot.slide-stage{height:280vh}
-/* The meeting in the company is one scene (420vh): the call ends, the team comes in, everyone speaks, the slide becomes the
+/* The meeting in the company is one scene (360vh): the call ends, the team comes in, everyone speaks, the slide becomes the
    book. The link to the service page comes after the book has been handed over, never before it. */
-.film-on.js-motion .beat-spotkanie.slide-stage{height:420vh;--v:clamp(0,calc((var(--sp,1) - .905)*14),1)}
-/* The ending is the fourth act of the film: the compendium opens as its object, then the hero stands among his team (420vh:
+.film-on.js-motion .beat-spotkanie.slide-stage{height:360vh;--v:clamp(0,calc((var(--sp,1) - .93)*16),1)}
+/* The ending is the fourth act of the film: the compendium opens as its object, then the hero stands among his team (350vh:
    the sealed plan is held for over half a screen before it closes, and the last picture is held as long again). */
-.film-on.js-motion .beat-koniec.slide-stage{height:420vh}
+.film-on.js-motion .beat-koniec.slide-stage{height:350vh}
 /* The way out of the happy ending: one green button under the hero, only while the film plays. It arrives after the team
    has started celebrating. Green is used nowhere else, so it reads as "now you". */
 .story-go,.contact-guest{display:none}
 .btn-go{background:var(--green);color:#fcfdfb}
 .btn-go:hover{background:var(--green-deep)}
-.film-on.js-motion .beat-koniec{--go:clamp(0,calc((var(--sp,1) - .875)*16),1)}
+.film-on.js-motion .beat-koniec{--go:clamp(0,calc((var(--sp,1) - .89)*16),1)}
 .film-on.js-motion .beat-koniec .story-go{display:block;position:absolute;left:70%;bottom:clamp(20px,6.5vh,64px);margin:0;translate:-50% calc((1 - var(--go))*14px);opacity:var(--go)}
 /* Whoever took the green button finds the hero on the contact card, compendium in hand, and a green edge on the card.
    The fields keep their own language (red query, blue tick); green never marks a field. */
