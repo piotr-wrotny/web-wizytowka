@@ -197,7 +197,38 @@ export function kit(svg) {
     label(inner, 'AI!', 0, -7, `font:800 52px ${SANS};font-stretch:112%;fill:${C.paper}`, { 'text-anchor': 'middle', 'dominant-baseline': 'central' });
     return { g, inner };
   }
-  return { sketch, stroke, shade, tickMark, figure, seal, booklet, measure, wrap, label, sheet, speech, drawBed, drawBlanket, drawFridge, shout };
+  /* A phone, in a hand: a smartphone that reads as one at this size (a dark body, a lit screen, the speaker and a camera dot). */
+  function handset(arm) {
+    const g = group(arm, { visibility: 'hidden', transform: 'translate(0 90) rotate(180)' });
+    sketch(g, rrect(-12, -7, 24, 44, 5), { hatch: C.ink, gap: 1.8, width: 1.5 });
+    sketch(g, rrect(-9, -1, 18, 30, 2), { fill: C.blueSoft, stroke: C.ink, width: 1, still: true });
+    stroke(g, 'M-4 -4L4 -4', C.paper, 1.6, true);
+    sketch(g, circle(0, 33, 1.6), { fill: C.paper, stroke: null, still: true });
+    return g;
+  }
+  /* Closed, the plan is a book: the compendium, made to measure. A real one: a back cover, a block of pages, a spine, a ribbon.
+     The cover carries the seal only once the plan has been sealed (the caller shows it); green is kept for the ending. */
+  function drawBook(cover, ending) {
+    const COVER = [250, 330];
+    sketch(cover, rrect(16, 13, COVER[0], COVER[1], 5), { hatch: C.ink, gap: 3, angle: 30 });
+    sketch(cover, rrect(9, 8, COVER[0] + 2, COVER[1] + 1, 3), { hatch: C.soft, gap: 2.2, angle: 0, weight: .8, width: 1.2 });
+    sketch(cover, poly([[176, COVER[1] + 6], [196, COVER[1] + 6], [196, COVER[1] + 44], [186, COVER[1] + 34], [176, COVER[1] + 44]]), { fill: C.blue, width: 1.1 });
+    sketch(cover, rrect(0, 0, COVER[0], COVER[1], 5), { width: 2 });
+    sketch(cover, rrect(0, 0, 32, COVER[1], 4), { fill: C.blueSoft, hatch: C.blue, gap: 5, angle: 70, weight: 1 });
+    stroke(cover, `M54 96L${COVER[0] - 22} 96`, C.ink, 1.4, true);
+    stroke(cover, `M54 ${COVER[1] - 24}L${COVER[0] - 22} ${COVER[1] - 24}`, C.line, 1.2, true);
+    // The title is fitted to the cover, whatever the words are.
+    ending.book.forEach((line, k) => {
+      const base = k ? 25 : 33, font = size => `${k ? 'italic' : '600'} ${size}px ${SERIF}`;
+      measure.font = font(base);
+      const size = Math.floor(base * Math.min(1, (COVER[0] - 54 - 26) / measure.measureText(line).width));
+      label(cover, line, 54, k ? 176 : 142, `font:${font(size)};fill:${C.ink}`);
+    });
+    label(cover, ending.label, 54, 78, `font:500 12.5px ${SANS};fill:${C.soft}`);
+    const coverSeal = seal(group(cover, { transform: `translate(${COVER[0] - 58} ${COVER[1] - 78}) rotate(-12)` }), 30);
+    return { COVER, coverSeal };
+  }
+  return { sketch, stroke, shade, tickMark, figure, seal, booklet, measure, wrap, label, sheet, speech, drawBed, drawBlanket, drawFridge, shout, handset, drawBook };
 }
 
 /* After the green button of the story: the hero stands on the contact card with his compendium. Decoration only. */

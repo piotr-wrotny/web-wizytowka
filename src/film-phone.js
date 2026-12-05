@@ -46,6 +46,45 @@ function pose(person, S, time) {
   });
 }
 
+/* Text on a phone frame is set larger than in the film: a frame 600 wide is about 340 px on the screen, so a 28 px font
+   reads at about 16 px. */
+const BLUE = { hatch: C.blue, gap: 3.4, angle: -50, weight: 1.15 };
+const TEAM = [
+  { hair: 'long', cloth: { hatch: C.soft, gap: 5, angle: 40 }, smile: true },
+  { hair: 'bald', glasses: true, cloth: { hatch: C.soft, gap: 4, angle: -60, weight: 1 }, smile: true },
+  { hair: 'bun', cloth: { hatch: C.ink, gap: 6, angle: 10, weight: 1 }, smile: true },
+];
+const pop = 'back.out(2)';
+const grow = (node, [x, y], s) => { show(node, s > .001); set(node, `translate(${x} ${y}) scale(${n(Math.max(.0001, s))}) translate(${-x} ${-y})`); };
+
+/* A speech bubble over whoever speaks: the body kept inside the frame, the tail down to the top of their head. */
+function bubble(k, parent, text, sx, tipY, bodyY, W = 600) {
+  const g = group(parent, { visibility: 'hidden' });
+  k.measure.font = `italic 30px ${SERIF}`;
+  const w = Math.ceil(k.measure.measureText(text).width) + 56, h = 84;
+  const x = Math.min(Math.max(sx - w / 2, 12), W - 12 - w);
+  const tx = Math.min(Math.max(sx, x + 40), x + w - 40);
+  k.sketch(g, poly([[tx - 16, bodyY + h - 6], [sx, tipY], [tx + 16, bodyY + h - 6]]), { width: 1.6 });
+  k.sketch(g, rrect(x, bodyY, w, h, 26), { width: 1.6 });
+  k.sketch(g, poly([[tx - 13, bodyY + h - 9], [tx + 13, bodyY + h - 9], [lerp(tx, sx, .12), bodyY + h + 8]]), { stroke: null, still: true });
+  k.label(g, text, x + w / 2, bodyY + 43, `font:italic 30px ${SERIF};fill:${C.ink}`, { 'text-anchor': 'middle', 'dominant-baseline': 'central' });
+  return { g, tip: [sx, tipY] };
+}
+
+/* A sheet of the consultation at phone size: the bar with its title (and its label, beside it or under it), the paper
+   behind whatever the caller draws. close(h) gives it its height once the content is laid out. */
+function paperSheet(k, parent, w, title, tag) {
+  const g = group(parent);
+  const back = group(g);
+  k.measure.font = `500 24px ${SANS}`;
+  const one = !tag || k.measure.measureText(`${title}    ${tag}`).width < w - 44;
+  const bar = one ? 56 : 92;
+  k.stroke(g, `M2 ${bar}L${w - 2} ${bar}`, C.line, 1.4, true);
+  k.label(g, title, 22, 37, `font:500 24px ${SANS};fill:${C.ink}`);
+  if (tag) k.label(g, tag, one ? w - 22 : 22, one ? 37 : 72, `font:500 24px ${SANS};fill:${C.soft}`, one ? { 'text-anchor': 'end' } : {});
+  return { g, bar, close: h => k.sketch(back, rrect(0, 0, w, h, 4), { width: 1.7 }) };
+}
+
 /* --- The frames. Each draws in its own viewBox and returns a timeline (seconds, paused) and a render for every frame. */
 const SCENES = {
   // The good world. The bedroom of the film, seen close: the bed, the window with the moon, the sleeper, the "z".
@@ -151,14 +190,250 @@ const SCENES = {
       };
     },
   },
+
+  // The turn. Alone in the quiet: "Muszę to uporządkować." Then the phone; the advisor answers in a round cut-out and asks
+  // the three questions of the first conversation, one under another above them; each is ticked when he has answered.
+  zwrot: {
+    view: [600, 750],
+    build({ svg, k, content }) {
+      const defs = el('defs', {}, svg);
+      const world = group(svg);
+      const shade = k.shade(world, 0, 726, 58);
+      const hero = k.figure(world, { tie: true });
+      const phone = k.handset(hero.arms[1]);
+      const VIG = [454, 520, 112];
+      const vig = group(world, { visibility: 'hidden' });
+      k.sketch(vig, circle(...VIG), { hatch: C.line, gap: 10, angle: -30, weight: .7, width: 1 });
+      el('circle', { cx: VIG[0], cy: VIG[1], r: VIG[2] }, el('clipPath', { id: 'kadr-vig' }, defs));
+      const caller = k.figure(group(group(vig, { 'clip-path': 'url(#kadr-vig)' }), { transform: `translate(${VIG[0]} ${VIG[1] + 210}) scale(1.04)` }), { beard: true, smile: true, cloth: BLUE });
+      caller.legGroup.forEach(leg => leg.setAttribute('visibility', 'hidden'));
+      k.handset(caller.arms[0]).setAttribute('visibility', 'visible');
+      caller.arms[0].setAttribute('transform', 'rotate(154) scale(1 .58)');
+      caller.arms[1].setAttribute('transform', 'rotate(-7)');
+      set(caller.face, 'translate(-5 1)');
+      k.stroke(vig, circle(...VIG), C.ink, 2.6);
+      const thought = bubble(k, world, content.say, 170, 452, 300);
+      const pills = content.questions.map((question, i) => {
+        const g = group(world, { visibility: 'hidden' });
+        const lines = k.wrap(question, `italic 28px ${SERIF}`, 470);
+        k.measure.font = `italic 28px ${SERIF}`;
+        const w = Math.ceil(Math.max(...lines.map(line => k.measure.measureText(line).width))) + 92, h = 26 + lines.length * 34;
+        k.sketch(g, rrect(0, -h / 2, w, h, Math.min(30, h / 2)), { width: 1.6 });
+        lines.forEach((line, j) => k.label(g, line, 66, (j - (lines.length - 1) / 2) * 34, `font:italic 28px ${SERIF};fill:${C.ink}`, { 'dominant-baseline': 'central' }));
+        return { g, y: 70 + i * 96, tick: k.tickMark(g, 22, 0, .95) };
+      });
+      const S = { mx: 170, my: 722, faceX: 0, decide: 0, call: 0, smile: 0, say: 0, vig: 0, q0: 0, q1: 0, q2: 0, t0: 0, t1: 0, t2: 0 };
+      const tl = gsap.timeline({ paused: true, defaults: { ease: 'sine.inOut' } });
+      const at = (t, d, vars) => tl.to(S, { duration: d, ...vars }, t);
+      at(.5, .4, { decide: 1, faceX: 4 });
+      at(.8, .35, { say: 1, ease: pop });
+      at(2.8, .25, { say: 0 });
+      at(2.9, .3, { decide: 0 });
+      at(3.0, .4, { call: 1, faceX: 6 });
+      at(3.35, .4, { vig: 1, ease: pop });
+      [0, 1, 2].forEach(i => {
+        at(4.0 + i * 1.1, .3, { [`q${i}`]: 1, ease: pop });
+        at(4.5 + i * 1.1, .25, { [`t${i}`]: 1, ease: 'none' });
+      });
+      at(7.0, .3, { smile: 1 });
+      at(7.9, .01, {});
+      return {
+        tl,
+        render(time) {
+          pose(hero, S, time);
+          show(phone, S.call > .5);
+          set(shade, `translate(${S.mx} 0)`);
+          grow(vig, VIG, S.vig);
+          caller.eyes.forEach(eye => eye.setAttribute('ry', n(3.3 * blink(time, 5))));
+          grow(thought.g, thought.tip, S.say);
+          pills.forEach(({ g, y, tick }, i) => {
+            const on = S[`q${i}`];
+            show(g, on > .001);
+            set(g, `translate(24 ${y}) scale(${n(Math.max(.0001, on))})`);
+            tick.setAttribute('stroke-dashoffset', n(1 - S[`t${i}`]));
+          });
+        },
+      };
+    },
+  },
+
+  // The meeting in the company. The advisor at the screen asks; three people answer about their own work, and each answer is
+  // written on the slide as a task of their own. The slide comes down as the book, the advisor hands it over and goes.
+  spotkanie: {
+    view: [600, 750],
+    build({ svg, k, content }) {
+      const world = group(svg);
+      const GROUND = 735, K = .78, HEAD = GROUND - 262 * K;
+      const SCR = [24, 22, 552, 318];
+      k.sketch(world, rrect(SCR[0] - 8, SCR[1] - 8, SCR[2] + 16, SCR[3] + 16, 6), { hatch: C.ink, gap: 2.6, angle: 35 });
+      k.sketch(world, rrect(...SCR, 3), { width: 1.4 });
+      // The slide: its title and heading, then a numbered row with a hairline for each task, written in when it is said.
+      const slide = group(world);
+      const SW = 520, sheet = paperSheet(k, slide, SW, content.slide.title);
+      const head = k.wrap(content.slide.heading, `600 28px ${SERIF}`, SW - 44);
+      head.forEach((line, j) => k.label(slide, line, 22, sheet.bar + 40 + j * 34, `font:600 28px ${SERIF};fill:${C.ink}`));
+      const rowY = i => sheet.bar + 40 + head.length * 34 + 24 + i * 50;
+      const rows = content.talk.tasks.map((task, i) => {
+        const row = group(slide, { opacity: 0 });
+        k.stroke(row, `M22 ${rowY(i) - 24}L${SW - 22} ${rowY(i) - 24}`, C.line, 1, true);
+        k.label(row, String(i + 1), 24, rowY(i), `font:500 28px ${SERIF};fill:${C.blue}`, { 'dominant-baseline': 'central' });
+        k.label(row, task, 58, rowY(i), `font:600 26px ${SANS};fill:${C.ink}`, { 'dominant-baseline': 'central' });
+        return row;
+      });
+      const SH = rowY(2) + 30;
+      sheet.close(SH);
+      const SLIDE_K = Math.min(1, (SCR[3] - 16) / SH);
+      const slideAt = [SCR[0] + SCR[2] / 2, SCR[1] + SCR[3] / 2];
+      // People: three of his team, the hero, and the advisor in blue by the screen.
+      const xs = [64, 172, 280, 388, 516];
+      const shades = xs.map(() => k.shade(world, 0, GROUND + 3, 46));
+      const team = TEAM.map(opts => k.figure(world, opts));
+      const hero = k.figure(world, { tie: true });
+      const advisor = k.figure(world, { beard: true, smile: true, cloth: BLUE, trousers: { hatch: C.ink, gap: 3.2, weight: 1.25 } });
+      const people = [...team, hero, advisor];
+      const P = xs.map((x, i) => ({ id: i, mx: x, my: GROUND, k: K * (i < 3 ? [.95, .97, .92][i] : 1), smile: i === 3 ? 0 : 1, faceX: i === 4 ? -5 : 5, walk: 0, present: 0, give: 0, wave: 0, hold: 0 }));
+      const V = P[4], H = P[3];
+      // Who speaks: the advisor asks, then the three of them answer.
+      const says = [bubble(k, world, content.talk.ask, xs[4], HEAD - 8, 404), ...content.talk.answers.map((text, i) => bubble(k, world, text, xs[i], HEAD - 8, 404))];
+      const cover = group(world, { visibility: 'hidden' });
+      const { COVER, coverSeal } = k.drawBook(cover, content.ending);
+      coverSeal.parentNode.setAttribute('visibility', 'hidden');
+      const S = { say0: 0, say1: 0, say2: 0, say3: 0, r0: 0, r1: 0, r2: 0, bind: 0, bk: 0, take: 0 };
+      const tl = gsap.timeline({ paused: true, defaults: { ease: 'sine.inOut' } });
+      const at = (t, d, vars, target = S) => tl.to(target, { duration: d, ...vars }, t);
+      at(.3, .4, { present: 1 }, V);
+      at(.7, .35, { say0: 1, ease: pop });
+      at(2.3, .2, { say0: 0 });
+      [0, 1, 2].forEach(i => {
+        const t0 = 2.6 + i * 2.1;
+        at(t0, .35, { [`say${i + 1}`]: 1, ease: pop });
+        at(t0 + 1.25, .4, { [`r${i}`]: 1 });
+        at(t0 + 1.75, .2, { [`say${i + 1}`]: 0 });
+      });
+      // The finished slide is held; then it comes down over their heads and is the book the advisor hands over.
+      at(9.5, .3, { present: 0 }, V);
+      at(9.6, 1.0, { bind: 1 });
+      at(10.3, .3, { bk: 1, ease: pop });
+      at(10.3, .35, { give: 1 }, V);
+      at(11.0, .5, { take: 1 });
+      at(11.0, .5, { hold: 1, smile: 1 }, H);
+      at(11.1, .3, { give: 0, wave: 1, faceX: 3 }, V);
+      at(11.8, 1.2, { mx: 700, walk: 1, wave: 0, faceX: 5 }, V);
+      at(13.4, .01, {});
+      // Where the book is: in the advisor's hand, then held up in the hero's.
+      const giveAt = [xs[4] - 120 * K, GROUND - 156 * K], holdAt = [xs[3] + 82 * K, GROUND - 330 * K];
+      return {
+        tl,
+        render(time) {
+          people.forEach((person, i) => { pose(person, P[i], time); set(shades[i], `translate(${n(P[i].mx)} 0) scale(${n(P[i].k)} 1)`); });
+          says.forEach(({ g, tip }, i) => grow(g, tip, S[`say${i}`]));
+          rows.forEach((row, i) => row.setAttribute('opacity', n(S[`r${i}`])));
+          // The slide leaves the screen over their heads, small by the time it is above them, and fades into the book.
+          const u = S.bind, x = lerp(slideAt[0], giveAt[0], u), y = lerp(slideAt[1], giveAt[1], u * u) - Math.sin(u * Math.PI) * 40;
+          show(slide, S.bk < .999);
+          slide.setAttribute('opacity', n(1 - seg(S.bk, 0, .6)));
+          set(slide, `translate(${n(x)} ${n(y)}) rotate(${n(u * -5)}) scale(${n(lerp(SLIDE_K, .14, u))}) translate(${-SW / 2} ${-SH / 2})`);
+          const bx = lerp(giveAt[0], holdAt[0], S.take), by = lerp(giveAt[1], holdAt[1], S.take);
+          show(cover, S.bk > .001);
+          set(cover, `translate(${n(bx)} ${n(by)}) rotate(${n(lerp(4, -3, S.take))}) scale(${n(Math.max(.0001, S.bk) * .26)}) translate(${-COVER[0] / 2} ${-COVER[1] / 2})`);
+        },
+      };
+    },
+  },
+
+  // The better world. The compendium open on its recommendation (the synthetic sample, labelled), ticked and sealed in green;
+  // it closes into the book, which comes to the hero's raised hand, and his team celebrates around him.
+  koniec: {
+    view: [600, 750],
+    build({ svg, k, content }) {
+      const world = group(svg);
+      const GROUND = 735, K = .7, HEAD = GROUND - 262 * K;
+      const { ending, team: lines } = content;
+      const xs = [92, 196, 318, 492];
+      // The team stays off the stage while the open compendium fills it: documents never cover the figures.
+      const crowd = group(world, { opacity: 0 });
+      const shades = xs.map(() => k.shade(crowd, 0, GROUND + 3, 46));
+      const team = TEAM.map(opts => k.figure(crowd, opts));
+      const hero = k.figure(crowd, { tie: true });
+      const people = [team[0], team[1], hero, team[2]];
+      const P = xs.map((x, i) => ({ id: i, mx: x, my: GROUND, k: K * [.95, .97, 1, .92][i], smile: i === 2 ? 0 : 1, faceX: x < 318 ? 5 : -5, hold: 0, cheer: 0, bob: 0 }));
+      const H = P[2];
+      const says = [bubble(k, world, lines[0], xs[0], HEAD - 8, 180), bubble(k, world, lines[1], xs[3], HEAD - 8, 296)];
+      // The compendium, open on its last page.
+      const comp = group(world);
+      const CW = 548, sheet = paperSheet(k, comp, CW, ending.title, ending.label);
+      k.label(comp, ending.part, 22, sheet.bar + 38, `font:500 24px ${SANS};letter-spacing:.04em;fill:${C.soft}`);
+      let y = sheet.bar + 78;
+      const ticks = ending.rows.map((row, i) => {
+        const text = k.wrap(row.text, `28px ${SERIF}`, CW - 88), from = y;
+        k.label(comp, row.label, 66, from + 12, `font:700 27px ${SANS};fill:${C.ink}`, { 'dominant-baseline': 'central' });
+        text.forEach((line, j) => k.label(comp, line, 66, from + 48 + j * 34, `font:28px ${SERIF};fill:${C.ink}`, { 'dominant-baseline': 'central' }));
+        y += 48 + text.length * 34 + 16;
+        if (i < ending.rows.length - 1) k.stroke(comp, `M22 ${y - 12}L${CW - 22} ${y - 12}`, C.line, 1, true);
+        return k.tickMark(comp, 22, from + 12);
+      });
+      const CH = y + 58;
+      sheet.close(CH);
+      const compSeal = k.seal(group(comp), 32);
+      const compAt = [300, 20 + CH / 2];
+      const cover = group(world, { visibility: 'hidden' });
+      const { COVER, coverSeal } = k.drawBook(cover, ending);
+      const S = { comp: 0, c0: 0, c1: 0, c2: 0, seal: 0, close: 0, crowd: 0, bk: 0, take: 0, b0: 0, b1: 0, cheer: 0 };
+      const tl = gsap.timeline({ paused: true, defaults: { ease: 'sine.inOut' } });
+      const at = (t, d, vars, target = S) => tl.to(target, { duration: d, ...vars }, t);
+      at(.2, .5, { comp: 1, ease: 'power2.out' });
+      [0, 1, 2].forEach(i => at(1.0 + i * .6, .35, { [`c${i}`]: 1, ease: 'none' }));
+      at(2.9, .35, { seal: 1, ease: 'back.out(2.6)' });
+      // The sealed recommendation is held before it closes into the book.
+      at(4.7, .5, { close: 1, ease: 'power2.in' });
+      at(4.95, .4, { crowd: 1, ease: 'power1.out' });
+      at(5.0, .35, { bk: 1, ease: pop });
+      at(5.4, .6, { take: 1 });
+      at(5.4, .6, { hold: 1, smile: 1 }, H);
+      P.forEach((p, i) => at(6.0 + i * .08, .4, { cheer: 1, ease: pop }, p));
+      at(6.0, .4, { cheer: 1 });
+      at(6.5, .35, { b0: 1, ease: pop });
+      at(7.0, .35, { b1: 1, ease: pop });
+      at(8.0, .01, {});
+      const holdAt = [xs[2] + 98 * K, GROUND - 368 * K];
+      return {
+        tl,
+        render(time) {
+          crowd.setAttribute('opacity', n(S.crowd));
+          show(crowd, S.crowd > .001);
+          people.forEach((person, i) => {
+            P[i].bob = S.cheer * Math.abs(Math.sin(time * 4 + i)) * 4;
+            pose(person, P[i], time);
+            set(shades[i], `translate(${n(P[i].mx)} 0) scale(${n(P[i].k)} 1)`);
+          });
+          says.forEach(({ g, tip }, i) => grow(g, tip, S[`b${i}`]));
+          ticks.forEach((tick, i) => tick.setAttribute('stroke-dashoffset', n(1 - S[`c${i}`])));
+          set(compSeal, `translate(${CW - 58} ${CH - 46}) rotate(-12) scale(${n(Math.max(.0001, S.seal))})`);
+          coverSeal.parentNode.setAttribute('visibility', S.seal > .5 ? 'visible' : 'hidden');
+          // The open plan closes towards where the book appears, then the book goes up in his hand.
+          const shut = S.close, open = S.comp * (1 - shut);
+          show(comp, open > .001);
+          comp.setAttribute('opacity', n(Math.min(1, S.comp * 2) * (1 - seg(shut, .5, 1))));
+          set(comp, `translate(${n(compAt[0])} ${n(lerp(compAt[1], 470, shut))}) scale(${n(lerp(lerp(.92, 1, S.comp), .2, shut))}) translate(${-CW / 2} ${-CH / 2})`);
+          const bx = lerp(300, holdAt[0], S.take), by = lerp(470, holdAt[1], S.take);
+          show(cover, S.bk > .001);
+          set(cover, `translate(${n(bx)} ${n(by)}) rotate(${n(lerp(0, -4, S.take))}) scale(${n(Math.max(.0001, S.bk) * lerp(.5, .4, S.take))}) translate(${-COVER[0] / 2} ${-COVER[1] / 2})`);
+        },
+      };
+    },
+  },
 };
 
-const players = new Set();   // while developing: the players that are alive, for window.__kadr
+let current = null;          // one player at a time: a new one stops the one before (React may start two)
 
 /* The player: builds each frame when it comes near, plays it when it is mostly on the screen, pauses it when it is not.
    One ticker for all of them, and only while a frame is on the screen; only that frame's pencil line "boils". */
 export async function startPhoneFilm({ slots, content }) {
-  await Promise.all([`800 52px Archivo`, `600 26px Archivo`, `italic 30px "Brygada 1918"`, `26px "Brygada 1918"`].map(f => document.fonts.load(f, 'AIąż?'))).catch(() => {});
+  current?.stop?.();
+  const token = {};
+  current = token;
+  await Promise.all([`800 52px Archivo`, `700 24px Archivo`, `600 26px Archivo`, `500 22px Archivo`, `italic 30px "Brygada 1918"`, `600 28px "Brygada 1918"`, `500 28px "Brygada 1918"`, `26px "Brygada 1918"`].map(f => document.fonts.load(f, 'AIąż?'))).catch(() => {});
+  if (current !== token) return () => {};
   const frames = slots.map(slot => ({ slot, name: slot.dataset.kadr, scene: null, svg: null, ratio: 0 })).filter(f => SCENES[f.name]);
   const start = performance.now();
   let boil = 0, boilAt = 0, ticking = false;
@@ -211,25 +486,26 @@ export async function startPhoneFilm({ slots, content }) {
   }, { threshold: [0, .3, .6, 1] });
   const debug = (name, t) => { const f = frames.find(x => x.name === name); build(f); f.scene.tl.pause().seek(t, false); f.scene.render(t); f.svg.classList.toggle('boil'); return f.scene.tl.duration(); };
   // Only a slot with a frame to draw is shown, and only its screen gives up its flat sheet (see the stylesheet).
-  // A slot belongs to the player that took it last: a player stopped late (React may start two) leaves it alone.
-  frames.forEach(frame => { frame.slot.dataset.on = ''; frame.slot.kadrOwner = debug; near.observe(frame.slot); seen.observe(frame.slot); });
+  frames.forEach(frame => { frame.slot.dataset.on = ''; near.observe(frame.slot); seen.observe(frame.slot); });
   // While developing: show any frame at any second, without waiting for the clock (window.__kadr('lodowka', 4)).
-  if (import.meta.env.DEV) { players.add(debug); window.__kadr = (...args) => [...players].at(-1)?.(...args); }
+  if (import.meta.env.DEV) window.__kadr = debug;
 
-  return () => {
+  const dispose = () => {
+    if (dead) return;
     dead = true;
-    players.delete(debug);
+    if (current === token) current = null;
+    if (window.__kadr === debug) delete window.__kadr;
     near.disconnect();
     seen.disconnect();
     if (ticking) gsap.ticker.remove(tick);
     frames.forEach(frame => {
       frame.scene?.tl.kill();
       frame.svg?.remove();
-      if (frame.slot.kadrOwner !== debug) return;
-      delete frame.slot.kadrOwner;
       delete frame.slot.dataset.on;
       const s = section(frame.slot);
       delete s.dataset.burst; delete s.dataset.played; delete s.dataset.passed;
     });
   };
+  token.stop = dispose;
+  return dispose;
 }

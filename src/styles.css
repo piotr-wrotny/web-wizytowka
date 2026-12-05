@@ -1053,7 +1053,7 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .phone-film .beat-stawka:not([data-burst],[data-passed]) .slide-copy>*{opacity:0}
 /* The green way out of the happy ending, as on a wide screen, once the last frame has played. */
 .phone-film .beat-koniec:has(.kadr[data-on]) .story-go{display:block;margin-top:28px;opacity:0;translate:0 14px;transition:opacity .5s ease,translate .5s var(--ease)}
-.phone-film .beat-koniec[data-played] .story-go,.phone-film .beat-koniec[data-passed] .story-go{opacity:1;translate:0 0}
+.phone-film .beat-koniec:is([data-played],[data-passed]):has(.kadr[data-on]) .story-go{opacity:1;translate:0 0}
 .phone-film .beat-koniec .story-go .btn{width:100%}
 
 @media(max-width:1100px){.market-pile{grid-column:7/-1}}

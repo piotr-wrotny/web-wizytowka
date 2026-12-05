@@ -34,7 +34,7 @@ import { C, SERIF, SANS, clamp01, seg, lerp, rand, n, pulse, el, group, rrect, p
 export async function startFilm({ root, sections, papers, paperLabel, say, card: cardContent, slide: slideContent, ending, team: teamSays, talk }) {
   await Promise.all([`700 19px Archivo`, `800 52px Archivo`, `500 13px Archivo`, `italic 30px "Brygada 1918"`, `17px "Brygada 1918"`].map(f => document.fonts.load(f, 'AIąż?')));
   const svg = el('svg', { viewBox: '0 0 1000 800', preserveAspectRatio: 'xMaxYMid meet', focusable: 'false' });
-  const { sketch, stroke, shade, tickMark, figure, seal, booklet, measure, wrap, label, sheet, speech, drawBed, drawBlanket, drawFridge, shout } = kit(svg);
+  const { sketch, stroke, shade, tickMark, figure, seal, booklet, measure, wrap, label, sheet, speech, drawBed, drawBlanket, drawFridge, shout, handset, drawBook } = kit(svg);
 
   const defs = el('defs', {}, svg);
   const world = group(svg);          // the room, seen by a camera (scale and shift)
@@ -87,15 +87,6 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   const blue = { hatch: C.blue, gap: 3.4, angle: -50, weight: 1.15 };
   const advisor = figure(world, { beard: true, smile: true, cloth: blue, trousers: { hatch: C.ink, gap: 3.2, weight: 1.25 } });
   // A phone, in a hand.
-  const handset = arm => {
-    const g = group(arm, { visibility: 'hidden', transform: 'translate(0 90) rotate(180)' });
-    // A smartphone that reads as one at this size: a dark body, a lit screen, the line of the speaker and a camera dot.
-    sketch(g, rrect(-12, -7, 24, 44, 5), { hatch: C.ink, gap: 1.8, width: 1.5 });
-    sketch(g, rrect(-9, -1, 18, 30, 2), { fill: C.blueSoft, stroke: C.ink, width: 1, still: true });
-    stroke(g, 'M-4 -4L4 -4', C.paper, 1.6, true);
-    sketch(g, circle(0, 33, 1.6), { fill: C.paper, stroke: null, still: true });
-    return g;
-  };
   const phone = handset(hero.arms[1]);
   // The other end of the call: the advisor in a round cut-out, phone at his ear.
   const VIG = [884, 462, 140];
@@ -166,26 +157,8 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   }
   const compSeal = seal(group(comp), 32);
   // Closed, the plan is a book: the compendium, made to measure. A real one: a back cover, a block of pages, a spine, a ribbon.
-  const COVER = [250, 330];
   const cover = group(top, { visibility: 'hidden' });
-  sketch(cover, rrect(16, 13, COVER[0], COVER[1], 5), { hatch: C.ink, gap: 3, angle: 30 });
-  sketch(cover, rrect(9, 8, COVER[0] + 2, COVER[1] + 1, 3), { hatch: C.soft, gap: 2.2, angle: 0, weight: .8, width: 1.2 });
-  sketch(cover, poly([[176, COVER[1] + 6], [196, COVER[1] + 6], [196, COVER[1] + 44], [186, COVER[1] + 34], [176, COVER[1] + 44]]), { fill: C.blue, width: 1.1 });
-  sketch(cover, rrect(0, 0, COVER[0], COVER[1], 5), { width: 2 });
-  sketch(cover, rrect(0, 0, 32, COVER[1], 4), { fill: C.blueSoft, hatch: C.blue, gap: 5, angle: 70, weight: 1 });
-  stroke(cover, `M54 96L${COVER[0] - 22} 96`, C.ink, 1.4, true);
-  stroke(cover, `M54 ${COVER[1] - 24}L${COVER[0] - 22} ${COVER[1] - 24}`, C.line, 1.2, true);
-  // The title is fitted to the cover, whatever the words are.
-  ending.book.forEach((line, k) => {
-    const base = k ? 25 : 33, font = size => `${k ? 'italic' : '600'} ${size}px ${SERIF}`;
-    measure.font = font(base);
-    const size = Math.floor(base * Math.min(1, (COVER[0] - 54 - 26) / measure.measureText(line).width));
-    label(cover, line, 54, k ? 176 : 142, `font:${font(size)};fill:${C.ink}`);
-  });
-  label(cover, ending.label, 54, 78, `font:500 12.5px ${SANS};fill:${C.soft}`);
-  // The cover carries the seal only once the plan has been sealed: while the four steps play the book has no sign on it,
-  // and green is kept for the ending.
-  const coverSeal = seal(group(cover, { transform: `translate(${COVER[0] - 58} ${COVER[1] - 78}) rotate(-12)` }), 30);
+  const { COVER, coverSeal } = drawBook(cover, ending);
   // The consultation is a conversation: the advisor asks from the screen, each of them answers about their own work,
   // and what they say goes onto the shared slide as a task of their own.
   const chips = team.map(() => {
