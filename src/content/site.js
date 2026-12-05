@@ -6,8 +6,8 @@ export const site = {
   // DRAFT 2026-12-04: the line under the name in "O mnie". Both halves were already on the page (the descriptor and the job
   // named in the bio); the wording as one line awaits the founder.
   aboutRole: 'Niezależny doradca AI. Technical Product Manager.',
-  // The founder's portrait for "O mnie": a path under /public once he supplies one. Until then the sheet says it is missing.
-  portrait: null,
+  // The founder's portrait for "O mnie" and the author line of the guide (supplied 2026-12-05). Without it the sheet says it is missing.
+  portrait: '/portret.webp',
   // The head of the service page (/konsultacja/). Headline approved by the founder on 2026-11-10; since 2026-11-23 it names
   // the offer there, and the home page opens with the visitor's situation instead (`story.hero`).
   // DRAFT 2026-11-22: `lead` re-written by the assistant as one statement of the offer; the path itself follows on the next screens.

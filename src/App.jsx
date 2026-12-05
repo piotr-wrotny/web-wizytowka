@@ -569,7 +569,7 @@ function About() {
       <figure className="about-photo sheet">
         <div className="sheet-bar"><p>{site.name}</p><p>Zdjęcie</p></div>
         {site.portrait
-          ? <img src={site.portrait} alt={`${site.name}, portret`} loading="lazy" />
+          ? <img src={site.portrait} alt={`${site.name}, portret`} width="800" height="1000" loading="lazy" />
           : <div className="about-photo-empty">
               <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false"><path d="M60 22c-15 0-25 12-25 28s10 30 25 30 25-14 25-30-10-28-25-28z" /><path d="M8 150c2-30 20-48 52-48s50 18 52 48" /></svg>
               <Pending>portret.</Pending>
