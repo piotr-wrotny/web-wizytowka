@@ -34,7 +34,7 @@ import { C, SERIF, SANS, clamp01, seg, lerp, rand, n, pulse, el, group, rrect, p
 export async function startFilm({ root, sections, papers, paperLabel, say, card: cardContent, slide: slideContent, ending, team: teamSays, talk }) {
   await Promise.all([`700 19px Archivo`, `800 52px Archivo`, `500 13px Archivo`, `italic 30px "Brygada 1918"`, `17px "Brygada 1918"`].map(f => document.fonts.load(f, 'AIąż?')));
   const svg = el('svg', { viewBox: '0 0 1000 800', preserveAspectRatio: 'xMaxYMid meet', focusable: 'false' });
-  const { sketch, stroke, shade, tickMark, figure, seal, booklet, measure, wrap, label, sheet, speech } = kit(svg);
+  const { sketch, stroke, shade, tickMark, figure, seal, booklet, measure, wrap, label, sheet, speech, drawBed, drawBlanket, drawFridge, shout } = kit(svg);
 
   const defs = el('defs', {}, svg);
   const world = group(svg);          // the room, seen by a camera (scale and shift)
@@ -44,37 +44,13 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
 
   // --- Act I, the bedroom: a bed on the left under a window with the moon, a fridge on the right. It leaves when order arrives.
   const bed = group(world);
-  sketch(bed, rrect(236, 268, 132, 132, 5), { fill: C.blueSoft, hatch: C.blue, gap: 7, angle: 40, weight: .8 });
-  stroke(bed, 'M302 270L302 398M238 334L366 334', C.ink, 1.5);
-  sketch(bed, 'M322 288A17 17 0 1 0 344 312A13 13 0 1 1 322 288Z', { width: 1.2 });
-  for (const [x, y] of [[262, 296], [280, 362], [348, 366], [256, 318]]) sketch(bed, circle(x, y, 2.6), { width: 1, still: true });
-  shade(bed, 250, 643, 215);
-  sketch(bed, rrect(84, 612, 14, 30, 3), { hatch: C.soft, gap: 3 });
-  sketch(bed, rrect(404, 612, 14, 30, 3), { hatch: C.soft, gap: 3 });
-  sketch(bed, rrect(56, 468, 18, 148, 6), { hatch: C.soft, gap: 4 });
-  sketch(bed, rrect(70, 574, 362, 42, 6), { hatch: C.soft, gap: 6, angle: 30 });
-  sketch(bed, rrect(78, 544, 350, 34, 10));
-  sketch(bed, rrect(90, 520, 104, 30, 13));
+  drawBed(bed);
   const manSlot = group(world);      // asleep, the man lies between the mattress and the blanket
   const bedTop = group(world);
-  sketch(bedTop, 'M210 572L210 486Q211 462 238 461L410 457Q433 459 434 484L434 572Z', { fill: C.blueSoft, hatch: C.blue, gap: 9, angle: 60, weight: .9 });
+  drawBlanket(bedTop);
 
   const fridge = group(world);
-  shade(fridge, 830, 643, 95);
-  const fridgeBody = group(fridge);
-  sketch(fridgeBody, rrect(760, 330, 140, 310, 8));
-  sketch(fridgeBody, rrect(769, 339, 122, 292, 4), { fill: C.red, stroke: C.ink, hatch: '#7d160a', gap: 7, angle: 70 });
-  const gapLight = stroke(fridgeBody, 'M761 344L761 628', C.glow, 3.5);
-  const door = group(fridgeBody);
-  sketch(door, rrect(760, 330, 140, 310, 8));
-  stroke(door, 'M762 432L898 432', C.ink, 1.6);
-  sketch(door, rrect(771, 452, 9, 66, 4), { hatch: C.ink, gap: 2.5 });
-  sketch(door, rrect(771, 366, 9, 40, 4), { hatch: C.ink, gap: 2.5 });
-  sketch(door, 'M812 478L846 474L850 514L815 519Z', { width: 1.3 });
-  stroke(door, 'M820 488L840 485M821 497L842 494M822 506L835 504', C.soft, 1.1);
-  sketch(door, circle(831, 478, 4), { fill: C.blue, stroke: C.ink, width: 1 });
-  const rays = group(fridge);
-  for (const [a, b] of [[[752, 360], [724, 348]], [[751, 420], [718, 418]], [[752, 500], [722, 508]], [[752, 580], [726, 596]], [[780, 322], [770, 296]], [[832, 320], [834, 290]], [[884, 322], [896, 296]], [[908, 380], [934, 370]], [[908, 520], [936, 528]]]) stroke(rays, `M${a.join(' ')}L${b.join(' ')}`, C.glow, 3.6);
+  const { fridgeBody, gapLight, door, rays } = drawFridge(fridge);
 
   // The burst itself: a ring of the fridge's light that runs out through the room.
   const blast = el('circle', { cx: 830, cy: 486, r: 10, fill: 'none', stroke: C.glow, visibility: 'hidden' }, fridge);
@@ -145,14 +121,7 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
     [[1190, 660], [1000, 588], .85, -1],
     [[1150, -260], [930, 196], .78, -1],
   ];
-  const shouts = shoutPlan.map(([, , , dir]) => {
-    const g = group(world, { visibility: 'hidden' });
-    const inner = group(g);
-    sketch(inner, poly([[-30 * dir, 28], [-46 * dir, 64], [2 * dir, 28]]), { fill: C.red, stroke: C.red, width: 1 });
-    sketch(inner, rrect(-66, -46, 132, 78, 24), { fill: C.red, stroke: C.red, hatch: '#8f1c0c', gap: 8, angle: 60, weight: .8 });
-    label(inner, 'AI!', 0, -7, `font:800 52px ${SANS};font-stretch:112%;fill:${C.paper}`, { 'text-anchor': 'middle', 'dominant-baseline': 'central' });
-    return { g, inner };
-  });
+  const shouts = shoutPlan.map(([, , , dir]) => shout(world, dir));
 
   // --- What the consultation is made of. The three questions of the first conversation are asked on the phone: they stack up
   // between the two of them, and each gets its tick when he has answered.

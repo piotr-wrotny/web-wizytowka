@@ -153,7 +153,51 @@ export function kit(svg) {
     label(inner, text, w / 2, 43, `font:italic 30px ${SERIF};fill:${C.ink}`, { 'text-anchor': 'middle', 'dominant-baseline': 'central' });
     return g;
   }
-  return { sketch, stroke, shade, tickMark, figure, seal, booklet, measure, wrap, label, sheet, speech };
+  /* The bedroom of the first act: a bed under a window with the moon (in the film's own coordinates, ground at 643). */
+  function drawBed(bed) {
+    sketch(bed, rrect(236, 268, 132, 132, 5), { fill: C.blueSoft, hatch: C.blue, gap: 7, angle: 40, weight: .8 });
+    stroke(bed, 'M302 270L302 398M238 334L366 334', C.ink, 1.5);
+    sketch(bed, 'M322 288A17 17 0 1 0 344 312A13 13 0 1 1 322 288Z', { width: 1.2 });
+    for (const [x, y] of [[262, 296], [280, 362], [348, 366], [256, 318]]) sketch(bed, circle(x, y, 2.6), { width: 1, still: true });
+    shade(bed, 250, 643, 215);
+    sketch(bed, rrect(84, 612, 14, 30, 3), { hatch: C.soft, gap: 3 });
+    sketch(bed, rrect(404, 612, 14, 30, 3), { hatch: C.soft, gap: 3 });
+    sketch(bed, rrect(56, 468, 18, 148, 6), { hatch: C.soft, gap: 4 });
+    sketch(bed, rrect(70, 574, 362, 42, 6), { hatch: C.soft, gap: 6, angle: 30 });
+    sketch(bed, rrect(78, 544, 350, 34, 10));
+    sketch(bed, rrect(90, 520, 104, 30, 13));
+  }
+  /* The safe blanket, laid over the sleeper. */
+  const drawBlanket = top => sketch(top, 'M210 572L210 486Q211 462 238 461L410 457Q433 459 434 484L434 572Z', { fill: C.blueSoft, hatch: C.blue, gap: 9, angle: 60, weight: .9 });
+  /* The fridge: a body, a red inside, a door that opens, the light in its gap, the rays and the ring of the burst. */
+  function drawFridge(fridge) {
+    shade(fridge, 830, 643, 95);
+    const fridgeBody = group(fridge);
+    sketch(fridgeBody, rrect(760, 330, 140, 310, 8));
+    sketch(fridgeBody, rrect(769, 339, 122, 292, 4), { fill: C.red, stroke: C.ink, hatch: '#7d160a', gap: 7, angle: 70 });
+    const gapLight = stroke(fridgeBody, 'M761 344L761 628', C.glow, 3.5);
+    const door = group(fridgeBody);
+    sketch(door, rrect(760, 330, 140, 310, 8));
+    stroke(door, 'M762 432L898 432', C.ink, 1.6);
+    sketch(door, rrect(771, 452, 9, 66, 4), { hatch: C.ink, gap: 2.5 });
+    sketch(door, rrect(771, 366, 9, 40, 4), { hatch: C.ink, gap: 2.5 });
+    sketch(door, 'M812 478L846 474L850 514L815 519Z', { width: 1.3 });
+    stroke(door, 'M820 488L840 485M821 497L842 494M822 506L835 504', C.soft, 1.1);
+    sketch(door, circle(831, 478, 4), { fill: C.blue, stroke: C.ink, width: 1 });
+    const rays = group(fridge);
+    for (const [a, b] of [[[752, 360], [724, 348]], [[751, 420], [718, 418]], [[752, 500], [722, 508]], [[752, 580], [726, 596]], [[780, 322], [770, 296]], [[832, 320], [834, 290]], [[884, 322], [896, 296]], [[908, 380], [934, 370]], [[908, 520], [936, 528]]]) stroke(rays, `M${a.join(' ')}L${b.join(' ')}`, C.glow, 3.6);
+    return { fridgeBody, gapLight, door, rays };
+  }
+  /* "AI!" in red: a bubble with its tail to one side (dir 1 or -1). */
+  function shout(parent, dir) {
+    const g = group(parent, { visibility: 'hidden' });
+    const inner = group(g);
+    sketch(inner, poly([[-30 * dir, 28], [-46 * dir, 64], [2 * dir, 28]]), { fill: C.red, stroke: C.red, width: 1 });
+    sketch(inner, rrect(-66, -46, 132, 78, 24), { fill: C.red, stroke: C.red, hatch: '#8f1c0c', gap: 8, angle: 60, weight: .8 });
+    label(inner, 'AI!', 0, -7, `font:800 52px ${SANS};font-stretch:112%;fill:${C.paper}`, { 'text-anchor': 'middle', 'dominant-baseline': 'central' });
+    return { g, inner };
+  }
+  return { sketch, stroke, shade, tickMark, figure, seal, booklet, measure, wrap, label, sheet, speech, drawBed, drawBlanket, drawFridge, shout };
 }
 
 /* After the green button of the story: the hero stands on the contact card with his compendium. Decoration only. */

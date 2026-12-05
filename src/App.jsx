@@ -446,9 +446,12 @@ function Story() {
   const { story, flow, compendium } = site;
   const deck = useRef(null);
   useScenes(deck);
+  // On a phone the screens of the story carry an upright frame of the film (see film-phone.js); elsewhere the slot is empty.
+  const frames = { stawka: 'lodowka', zwrot: 'zwrot', spotkanie: 'spotkanie', koniec: 'koniec' };
   const scene = (id, theme, index, beat, visual, action, after) => <section className={`slide slide-stage beat beat-${id}`} id={`historia-${id}`} data-theme={theme} data-index={index} aria-labelledby={`historia-${id}-title`}>
     <div className="slide-pin">
       <div className="wrap slide-grid">
+        {frames[id] && <div className={`kadr kadr-${frames[id]}`} data-kadr={frames[id]} aria-hidden="true" />}
         <div className="slide-copy">
           <h2 id={`historia-${id}-title`}><span className="slide-title-inner">{beat.title}</span></h2>
           <Underline />
@@ -616,6 +619,31 @@ function Home() {
     wide.addEventListener('change', sync);
     return () => { cancelled = true; wide.removeEventListener('change', sync); off(); };
   }, []);
+  // On a phone (founder, 2026-12-05) the story is told in five upright frames drawn with the same pencil, each between the
+  // real text of its screen and played on its own when it is on the screen. Nothing is pinned; without motion or JavaScript
+  // the page is as it was.
+  useEffect(() => {
+    const html = document.documentElement;
+    if (!html.classList.contains('js-motion')) return;
+    const narrow = window.matchMedia('(max-width: 900px)');
+    let stop = null, starting = false, cancelled = false;
+    const off = () => { stop?.(); stop = null; html.classList.remove('phone-film'); };
+    const on = async () => {
+      if (stop || starting) return;
+      starting = true;
+      try {
+        const { startPhoneFilm } = await import('./film-phone.js');
+        const dispose = await startPhoneFilm({ slots: [...document.querySelectorAll('.kadr')], content: { say: story.turn.say, questions: flow.stages[1].sheet.items, slide: flow.stages[3].sheet, talk: story.meeting.talk, ending: { ...story.ending.sheet, rows: site.compendium.recommendation, book: story.ending.book }, team: story.ending.team } });
+        if (cancelled || !narrow.matches) dispose();
+        else { stop = dispose; html.classList.add('phone-film'); }
+      } catch { /* the flat page stays */ }
+      starting = false;
+    };
+    const sync = () => { if (narrow.matches) on(); else off(); };
+    sync();
+    narrow.addEventListener('change', sync);
+    return () => { cancelled = true; narrow.removeEventListener('change', sync); off(); };
+  }, []);
   return <main id="tresc" tabIndex="-1">
     <div className="film" ref={film} aria-hidden="true" />
     <section className="hero theme-blue story-hero" aria-labelledby="hero-title">
@@ -625,6 +653,7 @@ function Home() {
             <HeroTitle lines={story.hero.lines} />
             <p className="hero-lead">{story.hero.lead}</p>
             <div className="hero-actions"><Button href="#kontakt">{flow.cta.button}</Button></div>
+            <div className="kadr kadr-sen" data-kadr="sen" aria-hidden="true" />
           </div>
           {/* The visitor's desk as it is today: the market's papers in a pile. Decorative here; the next screen lays them out. */}
           <div className="market-pile" aria-hidden="true">
