@@ -476,7 +476,7 @@ function Story() {
     wipe.style.setProperty('--x', `${Math.round(box.left + box.width / 2)}px`);
     wipe.style.setProperty('--y', `${Math.round(box.top + box.height / 2)}px`);
     document.body.appendChild(wipe);
-    import('./film.js').then(film => film.drawGuest(document.querySelector('.contact-guest'))).catch(() => {});
+    import('./film-kit.js').then(film => film.drawGuest(document.querySelector('.contact-guest'))).catch(() => {});
     setTimeout(() => {
       document.documentElement.classList.add('from-story');
       // Land with the hero on the card fully in view, not under the header.
