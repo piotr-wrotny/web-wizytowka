@@ -562,10 +562,11 @@ function Formats() {
 
 /* The person behind the consultation, after the story. The site advertises a person, so the section opens with the name
    and the role, beside the portrait; the three fields of expertise follow in the same column. Until the founder supplies a
-   portrait (`site.portrait`), its sheet says so in red pencil. */
+   portrait (`site.portrait`), its sheet says so in red pencil. On a phone the photograph is the card itself (`.about-card`):
+   edge to edge, with the name and the role standing on it. */
 function About() {
   return <section className="section about wrap" id="o-mnie" aria-labelledby="about-title">
-    <div className="about-grid">
+    <div className={`about-grid${site.portrait ? ' about-card' : ''}`}>
       <figure className="about-photo sheet">
         <div className="sheet-bar"><p>{site.name}</p><p>Zdjęcie</p></div>
         {site.portrait
