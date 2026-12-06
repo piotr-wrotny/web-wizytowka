@@ -292,10 +292,14 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 
 /* Person */
 .about{border-top:1px solid var(--line)}
-/* The person first: the portrait as a sheet on the left, the name as the section's heading on the right. */
+/* The person first: the portrait on the left, the name as the section's heading on the right. The photograph is shown whole,
+   in its own 4:5, and without a frame: no sheet, no bar. `height:auto` matters: without it the height attribute of the image
+   (1000) wins over the ratio and the picture becomes a tall slice of the face. */
 .about-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:start}
 .about-photo{grid-column:1/span 4}
-.about-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.about-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.about-card .about-photo{grid-column:1/span 5}
+.about-card .about-bio{grid-column:7/-1}
 /* No portrait yet: a head and shoulders in two pencil strokes, nobody in particular, with the query under it. */
 .about-photo-empty{position:relative;aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center;padding:0 20px 18px;overflow:hidden;background:repeating-linear-gradient(135deg,transparent 0 9px,var(--line-soft) 9px 10px)}
 .about-photo-empty>svg{position:absolute;left:12%;right:12%;bottom:0;width:76%;height:auto;fill:var(--sheet);stroke:var(--field-line);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
@@ -621,12 +625,15 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
   .contact .btn{width:100%}
   /* The person on a phone: the photograph is the card itself, not a sheet with a photograph on it. It runs from edge to edge
      and from the top of the section; the name and the role stand on its lower part, over the shirt, on a darkening of ink.
-     The bio's children become rows of the same grid, so the name and the role can share the photograph's cell. */
+     The bio's children become rows of the same grid, so the name and the role can share the photograph's cell.
+     The photograph fills exactly the screen under the header, so the hair at its top and the name at its bottom are seen
+     together; it is cut to the face at the sides. The founder wants it this large (2026-12-05, 2026-12-06): do not bring it
+     back to 4:5 on a phone, and do not let it grow taller than the screen (the name then arrives under a forehead). */
   .about:has(.about-card){border-top:0;padding-top:0}
   .about-card{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto}
   .about-card .about-bio{display:contents}
-  .about-card .about-photo{grid-area:1/1/4/2;position:relative;max-width:none;margin:0 calc(var(--gutter)*-1);border:0;border-radius:0;box-shadow:none;background:var(--ink)}
-  .about-card .about-photo .sheet-bar{display:none}
+  .about-card .about-photo{grid-area:1/1/4/2;position:relative;max-width:none;margin:0 calc(var(--gutter)*-1);background:#14161a}
+  .about-card .about-photo img{height:clamp(30rem,100vh - var(--header-h),62.5rem);height:clamp(30rem,100svh - var(--header-h),62.5rem);aspect-ratio:auto;object-position:50% 0;border-radius:0}
   .about-card .about-photo::after{content:'';position:absolute;inset:auto 0 0;height:58%;background:linear-gradient(to top,rgba(20,22,26,.9),rgba(20,22,26,.55) 38%,rgba(20,22,26,0));pointer-events:none}
   .about-card .about-bio>h2,.about-card .about-role{grid-column:1;position:relative;z-index:1;color:#fcfdfb}
   .about-card .about-bio>h2{grid-row:2;font-size:clamp(2.5rem,11vw,3.25rem)}

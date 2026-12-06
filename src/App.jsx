@@ -561,20 +561,23 @@ function Formats() {
 }
 
 /* The person behind the consultation, after the story. The site advertises a person, so the section opens with the name
-   and the role, beside the portrait; the three fields of expertise follow in the same column. Until the founder supplies a
-   portrait (`site.portrait`), its sheet says so in red pencil. On a phone the photograph is the card itself (`.about-card`):
-   edge to edge, with the name and the role standing on it. */
+   and the role, beside the portrait; the three fields of expertise follow in the same column. The photograph is shown as a
+   photograph, whole and without a frame (`.about-card`); on a phone it is the card itself, edge to edge, with the name and
+   the role standing on it. Only the missing portrait is a sheet: until the founder supplies one (`site.portrait`), it says so
+   in red pencil. */
 function About() {
   return <section className="section about wrap" id="o-mnie" aria-labelledby="about-title">
     <div className={`about-grid${site.portrait ? ' about-card' : ''}`}>
-      <figure className="about-photo sheet">
-        <div className="sheet-bar"><p>{site.name}</p><p>Zdjęcie</p></div>
+      <figure className={`about-photo${site.portrait ? '' : ' sheet'}`}>
         {site.portrait
-          ? <img src={site.portrait} alt={`${site.name}, portret`} width="800" height="1000" loading="lazy" />
-          : <div className="about-photo-empty">
-              <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false"><path d="M60 22c-15 0-25 12-25 28s10 30 25 30 25-14 25-30-10-28-25-28z" /><path d="M8 150c2-30 20-48 52-48s50 18 52 48" /></svg>
-              <Pending>portret.</Pending>
-            </div>}
+          ? <img src={site.portrait} alt={`${site.name}, portret`} width="800" height="1000" loading="lazy" decoding="async" />
+          : <>
+              <div className="sheet-bar"><p>{site.name}</p><p>Zdjęcie</p></div>
+              <div className="about-photo-empty">
+                <svg viewBox="0 0 120 150" aria-hidden="true" focusable="false"><path d="M60 22c-15 0-25 12-25 28s10 30 25 30 25-14 25-30-10-28-25-28z" /><path d="M8 150c2-30 20-48 52-48s50 18 52 48" /></svg>
+                <Pending>portret.</Pending>
+              </div>
+            </>}
       </figure>
       <div className="about-bio">
         <h2 id="about-title">{site.name}</h2>
