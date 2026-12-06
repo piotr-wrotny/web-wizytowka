@@ -570,7 +570,7 @@ function About() {
     <div className={`about-grid${site.portrait ? ' about-card' : ''}`}>
       <figure className={`about-photo${site.portrait ? '' : ' sheet'}`}>
         {site.portrait
-          ? <img src={site.portrait} alt={`${site.name}, portret`} width="800" height="1000" loading="lazy" decoding="async" />
+          ? <img src={site.portrait} alt={`${site.name}, portret`} width="880" height="1100" loading="lazy" decoding="async" />
           : <>
               <div className="sheet-bar"><p>{site.name}</p><p>Zdjęcie</p></div>
               <div className="about-photo-empty">

@@ -294,7 +294,7 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 .about{border-top:1px solid var(--line)}
 /* The person first: the portrait on the left, the name as the section's heading on the right. The photograph is shown whole,
    in its own 4:5, and without a frame: no sheet, no bar. `height:auto` matters: without it the height attribute of the image
-   (1000) wins over the ratio and the picture becomes a tall slice of the face. */
+   wins over the ratio and the picture becomes a tall slice of the face. */
 .about-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:start}
 .about-photo{grid-column:1/span 4}
 .about-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
@@ -378,7 +378,7 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 @media(max-width:1100px){.guide-cover{grid-column:3/span 8;grid-row:2;width:min(15rem,70%);margin-top:40px}}
 @media(max-width:900px){.scene-intro .scene-grid{display:flex;flex-direction:column}.guide-cover{order:2;width:min(13rem,62%)}}
 .guide-author{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:var(--t-small);color:var(--ink-soft)}
-.guide-author img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.guide-author img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:1px solid var(--line)}
 .guide-more{margin-top:clamp(20px,2.4vw,30px)}
 .mail-next{margin-top:10px}
 .mail-next a{color:var(--blue);text-decoration:underline;text-underline-offset:.2em}
