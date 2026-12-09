@@ -637,6 +637,9 @@ function Home() {
       starting = true;
       try {
         const { startPhoneFilm } = await import('./film-phone.js');
+        // An effect that was cleaned up while the module loaded must not start a player: it would take the frames from the
+        // live one and then dispose of them (seen in development, where React runs the effect twice).
+        if (cancelled) return;
         const dispose = await startPhoneFilm({ slots: [...document.querySelectorAll('.kadr')], content: { say: story.turn.say, questions: flow.stages[1].sheet.items, slide: flow.stages[3].sheet, talk: story.meeting.talk, ending: { ...story.ending.sheet, rows: site.compendium.recommendation, book: story.ending.book }, team: story.ending.team } });
         if (cancelled || !narrow.matches) dispose();
         else { stop = dispose; html.classList.add('phone-film'); }

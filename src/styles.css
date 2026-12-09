@@ -1068,13 +1068,21 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .phone-film .beat:has(.kadr[data-on]) .kadr{order:1}
 .phone-film .beat:has(.kadr[data-on]) .slide-action{order:2}
 .phone-film .beat:has(.kadr[data-on]) .slide-visual{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.phone-film .beat-stawka .kadr{order:-1;margin:0 auto 28px}
+.phone-film .beat-stawka:has(.kadr[data-on]) .kadr{order:-1;margin:0 auto 28px}
 .phone-film .beat-stawka:is([data-burst],[data-passed]) .slide-copy>*{transition:opacity .6s ease}
-.phone-film .beat-stawka:not([data-burst],[data-passed]) .slide-copy>*{opacity:0}
+.phone-film .beat-stawka:has(.kadr[data-on]):not([data-burst],[data-passed]) .slide-copy>*{opacity:0}
 /* The green way out of the happy ending, as on a wide screen, once the last frame has played. */
 .phone-film .beat-koniec:has(.kadr[data-on]) .story-go{display:block;margin-top:28px;opacity:0;translate:0 14px;transition:opacity .5s ease,translate .5s var(--ease)}
 .phone-film .beat-koniec:is([data-played],[data-passed]):has(.kadr[data-on]) .story-go{opacity:1;translate:0 0}
 .phone-film .beat-koniec .story-go .btn{width:100%}
+/* The green button is the reward for the story, so it comes first under the celebrating team and the link to the sample
+   after it. The button lies outside the grid, so on this screen the grid dissolves and the pin orders all of it. */
+.phone-film .beat-koniec:has(.kadr[data-on]) .slide-pin{display:flex;flex-direction:column}
+.phone-film .beat-koniec:has(.kadr[data-on]) .slide-grid{display:contents}
+.phone-film .beat-koniec:has(.kadr[data-on]) .slide-copy>*{margin-inline:var(--gutter)}
+.phone-film .beat-koniec:has(.kadr[data-on]) .kadr{width:min(100% - var(--gutter)*2,calc(66svh*.8))}
+.phone-film .beat-koniec:has(.kadr[data-on]) .story-go{order:2}
+.phone-film .beat-koniec:has(.kadr[data-on]) .slide-action{order:3;margin-top:20px}
 
 @media(max-width:1100px){.market-pile{grid-column:7/-1}}
 @media(max-width:900px){
