@@ -170,7 +170,7 @@ export const site = {
     ],
     link: { label: 'Więcej o mnie', href: '/o-mnie/' },
   },
-  closing: { title: 'Opowiedz mi, jak to wygląda u Ciebie.', text: 'Pierwsza rozmowa jest bezpłatna. Na końcu powiem Ci, czy w ogóle jestem potrzebny.' },
+  closing: { title: 'Opowiedz mi, jak to wygląda u Ciebie.', text: 'Pierwsza rozmowa jest bezpłatna. Na końcu powiem Ci, czy w ogóle jestem potrzebny.' },
 
   // ------------------------------------------------------------------ /audyt/
   audit: {
@@ -237,9 +237,11 @@ export const site = {
     lead: 'To pierwsza strona dokumentu. Właściciel czyta ją w kilka minut i wie, gdzie AI już może pomóc, co zrobić, a czego nie kupować.',
     note: 'Firma, osoby i liczby są zmyślone. Układ i sposób pracy są prawdziwe.',
     file: '/przykladowa-opinia.pdf',
-    fileLabel: 'Otwórz całą opinię (PDF, 4 strony)',
+    fileLabel: 'Otwórz całą opinię (PDF,\u00a04 strony)',
     image: '/przykladowa-opinia-strona-1.webp',
-    imageAlt: 'Pierwsza strona przykładowej opinii: werdykt w czterech grupach: Już możecie, Teraz, Odłożyć, Nie kupować albo zrezygnować. Tę samą treść w skrócie czytasz niżej.',
+    imageAlt: 'Pierwsza strona przykładowej opinii: werdykt w czterech grupach: Już możecie, Teraz, Odłożyć, Nie kupować albo zrezygnować.',
+    // Only where the page of the document stands above the verdict; on the phone it follows it.
+    imageAltAbove: ' Tę samą treść w skrócie czytasz niżej.',
     verdict: {
       title: 'Splot Serwis, obsługa techniczna lokali, 60 osób',
       rows: [
@@ -375,7 +377,7 @@ export const site = {
   // The card is the first conversation's three questions. It opens a ready message in the visitor's own mail program: the site
   // itself sends and stores nothing, so no server, no provider and no consent form is needed.
   contact: {
-    title: 'Opowiedz mi, jak to wygląda u Ciebie.',
+    title: 'Opowiedz mi, jak to wygląda u Ciebie.',
     lead: 'Pierwsza rozmowa jest bezpłatna i do niczego nie zobowiązuje.',
     call: 'Zadzwoń',
     write: 'Napisz',

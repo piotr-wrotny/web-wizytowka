@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowLeft, CaretDown, Copy, Check, Phone, EnvelopeSimple } from '@phosphor-icons/react';
 import { formatDate, readingMinutes } from './content/articles';
 import { consent } from './content/site';
-import { site, articles, glossary, Mark, Note, TextLink, Button, Talk, PageHead, Section, Rows, Cells, Sources, Closing, verdictMarks } from './ui';
+import { pl, site, articles, glossary, Mark, Note, TextLink, Button, Talk, PageHead, Section, Rows, Cells, Sources, Closing, verdictMarks } from './ui';
 import { isPinnedScene, sceneEnd } from './scenes';
 import { Home } from './Home';
 
@@ -78,7 +78,7 @@ function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <p className="colophon">Bez śledzenia i analityki. Fonty Brygada 1918, Archivo i IBM Plex Mono wczytują się z tej strony.</p>
+        <p className="colophon">{pl('Bez śledzenia i analityki. Fonty Brygada 1918, Archivo i IBM Plex Mono wczytują się z tej strony.')}</p>
         <a className="motion-on" href="?motion">Włącz animacje</a>
         <a href="/prywatnosc/">Prywatność</a>
         <a href="#gora">Na początek</a>
@@ -116,11 +116,11 @@ function SamplePage() {
   const { sample, closing } = site;
   // The full opinion opens with "Już możecie" (so does the one in the film); the assessment of one matter keeps three rubrics.
   const marks = ['tick', ...verdictMarks];
-  const page = <a className="sheet opinion-page" href={sample.file}><img src={sample.image} alt={sample.imageAlt} width="1100" height="1556" /></a>;
+  const page = alt => <a className="sheet opinion-page" href={sample.file}><img src={sample.image} alt={alt} width="1100" height="1556" /></a>;
   const open = <Button href={sample.file}>{sample.fileLabel}</Button>;
   // On the phone the page of the document is too small to read, so there it and its button follow the readable verdict.
   return <main id="tresc" tabIndex="-1" className="sample">
-    <PageHead title={sample.title} lead={sample.lead} visual={page}>
+    <PageHead title={sample.title} lead={sample.lead} visual={page(sample.imageAlt + sample.imageAltAbove)}>
       <Note>{sample.note}</Note>
       <div className="page-actions">{open}</div>
     </PageHead>
@@ -132,7 +132,7 @@ function SamplePage() {
         </div>)}</dl>
         <div className="sheet-foot"><p>Przykład fikcyjny</p></div>
       </div>
-      <div className="sample-phone">{page}{open}</div>
+      <div className="sample-phone">{page(sample.imageAlt)}{open}</div>
     </Section>
     <Section id="etykiety" title={sample.labels.title}><Sources rows={sample.labels.rows} /></Section>
     <Section id="dalej" title={sample.rest.title} theme="desk"><Cells items={sample.rest.items} /></Section>
@@ -309,7 +309,7 @@ function ArticleFrame({ kind, title, lead, meta, theses, terms, children, backHr
         <div className={`article-reading ${dropcap ? 'has-dropcap' : ''}`}>{children}</div>
         <Marginalia terms={terms} />
       </div>
-      {contact && <aside className="article-contact"><h2>Masz podobne pytanie w swojej firmie?</h2><Talk /></aside>}
+      {contact && <aside className="article-contact"><h2>{pl('Masz podobne pytanie w swojej firmie?')}</h2><Talk /></aside>}
     </div>
   </main>;
 }
@@ -344,7 +344,7 @@ function PrivacyPage() {
     <p>Dostaję to, co sam podasz: adres e-mail albo numer telefonu, imię, nazwę firmy i treść wiadomości. Używam tego tylko po to, żeby odpowiedzieć i przygotować ewentualną współpracę. Podstawą jest przygotowanie umowy na Twoją prośbę, a w pozostałych sprawach mój prawnie uzasadniony interes, czyli odpowiedź na wiadomość.</p>
     <p>Wiadomości trafiają do skrzynki w Proton Mail. Usuwam je, gdy przestają być potrzebne do rozmowy, współpracy albo rozliczeń. Nie wysyłam newslettera i nie przekazuję danych do reklam.</p>
     <p>Nie przysyłaj danych swoich klientów ani poufnych dokumentów. Najpierw podpisujemy umowę o poufności.</p>
-    <h2>Formularz z trzema pytaniami</h2>
+    <h2>{pl('Formularz z trzema pytaniami')}</h2>
     <p>Odpowiedzi zostają w Twojej przeglądarce. Przycisk otwiera gotową wiadomość w Twoim programie pocztowym i dopiero Ty ją wysyłasz. Po zamknięciu strony odpowiedzi znikają.</p>
     <h2>Odwiedziny strony</h2>
     <p>Nie ma tu cookies, statystyk, reklam ani fontów pobieranych od innych firm. Stronę udostępnia Cloudflare, które technicznie przetwarza adres IP i dane żądania, żeby ją wyświetlić i chronić przed atakami.</p>
