@@ -175,7 +175,7 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   const lines = [speech(top, talk.ask, true), ...talk.answers.map((text, i) => speech(top, text, i > 1))];
   const bubble = speech(top, say);
   // The first of the two stands over its speaker with the tail under its right part, so both keep inside the picture.
-  const teamBubbles = teamSays.map((text, i) => speech(top, text, i % 2 === 0, i ? 85 : 290));
+  const teamBubbles = teamSays.map((text, i) => speech(top, text, i % 2 === 0, i ? 62 : 290));
 
   // --- The market's papers: a stream of small sheets, and four that can be read.
   // The small sheets belong to the trouble only (founder, 2026-11-28): they stream past and are gone when the shouting stops.
