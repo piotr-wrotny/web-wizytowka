@@ -817,7 +817,7 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .examples li{padding-block:18px;border-bottom:1px solid var(--line-soft)}
 .examples li:last-child{border-bottom:0}
 .examples h3{font-size:1.3125rem;line-height:1.25}
-.examples li p{margin-top:6px;line-height:1.55;color:var(--ink-soft)}
+.examples li p{margin-top:6px;line-height:1.55;color:var(--ink-soft);max-width:60ch}
 
 /* Texts */
 .texts-part{padding-top:0}
