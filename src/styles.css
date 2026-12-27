@@ -724,6 +724,9 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .page-lead{margin-top:clamp(20px,2.4vw,32px);font-size:clamp(1.1875rem,1.7vw,1.5rem);line-height:1.48;max-width:44ch}
 .page-lead+.page-lead{margin-top:.9em}
 .page-price{margin-top:clamp(20px,2.4vw,30px);padding-top:16px;border-top:1px solid var(--line);font-family:var(--serif);font-size:var(--t-h3);line-height:1.35;max-width:36ch}
+.page-price p+p{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:var(--t-lead)}
+/* Under 390 px the first price would break in two and push the button off the screen. */
+@media(max-width:389px){.page-price{font-size:var(--t-lead)}}
 .page-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px;margin-top:clamp(24px,3vw,40px)}
 .page-head .note{margin-top:22px}
 .page-head-grid.has-visual{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:center}

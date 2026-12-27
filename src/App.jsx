@@ -92,7 +92,7 @@ function AuditPage() {
   const { audit, closing } = site;
   return <main id="tresc" tabIndex="-1">
     <PageHead title={audit.title} lead={audit.lead} theme="blue" className="page-head-tall">
-      <p className="page-price">{audit.price}</p>
+      <div className="page-price">{audit.price.map(p => <p key={p}>{p}</p>)}</div>
       <div className="page-actions"><Talk /><TextLink href={audit.link.href}>{audit.link.label}</TextLink></div>
     </PageHead>
     <Section id="pytania" title={audit.questions.title}><Rows numbered items={audit.questions.items} /></Section>

@@ -174,7 +174,7 @@ export const site = {
   audit: {
     title: 'Zanim wydasz na AI więcej, sprawdźmy, co już masz.',
     lead: 'Audyt kończy się opinią na piśmie: gdzie AI może pomóc już teraz, czego do tego brakuje, jakie są zagrożenia, co zrobić od ręki i czego nie kupować. Wiesz też, skąd pochodzi każdy ważny wniosek.',
-    price: '9850 zł netto, do czterech tygodni. Jedno pytanie ocenię za 3450 zł netto, w dziesięć dni roboczych.',
+    price: ['9850 zł netto, do czterech tygodni.', 'Jedno pytanie ocenię za 3450 zł netto, w dziesięć dni roboczych.'],
     link: { label: 'Zobacz przykładową opinię', href: '/przykladowa-opinia/' },
     questions: {
       title: 'Sześć pytań, na które odpowiada opinia',
