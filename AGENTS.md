@@ -2,7 +2,24 @@
 
 Visual direction, typography, colour, layout and motion are deliberately not prescribed here. Only content and business rules are binding.
 
-## Content and business rules
+## Current state (2026-12-27): read this first
+
+The founder's decisions of 2026-12-27. Where an older entry below says something else, this section wins. The older entries stay as the history of the decisions; those about the film's drawing, the portrait, the phone and the releases still hold.
+
+- **Message over visuals.** The site has to carry one coherent message; the visuals support it and do not build their own. His values: value for the client, communication, reliability.
+- **Companies start with an audit.** The main service is "Audyt AI z pisemną opinią" (9850 zł netto, up to four weeks); the smaller way in is "Ocena jednej sprawy" (3450 zł netto, up to three meetings, ten working days). **The prices are public.** This replaces "konsultacje AI szyte na miarę", the three formats, the compendium, the free guide and "no public prices". The client never sees the word "diagnoza".
+- **He does not sell trainings.** A training or an implementation is possible only after he has assessed the company. "Prowadzę, wdrażam, wspieram" is off the site.
+- **The document has value without him**: the client can carry the opinion out alone, with him or with anyone else.
+- **The story animation stays** (he considers it very good). Two things in it changed with the message: at the meeting the advisor listens and takes notes instead of presenting, and the book is the opinion with Teraz / Odłożyć / Nie kupować.
+- **Pages:** `/`, `/audyt/`, `/przykladowa-opinia/`, `/po-audycie/`, `/o-mnie/`, `/teksty/`, `/rozmowa/`, `/prywatnosc/` and the two analyses. One action everywhere: "Umów bezpłatną rozmowę". Old addresses redirect (`public/_redirects`).
+- **Source of truth:** `wiedza/komunikacja/strona/` in the knowledge base `ekspert-folder-assety` (this replaces `~/Work/ai-ekspert`). Change the text there first.
+- **Contact details are real now** (phone and a temporary Proton address; one in the domain is planned). The contact card opens a ready message in the visitor's own mail program; the site still sends and stores nothing and must never claim that a message has been sent.
+- **Waiting for consent, do not switch on yourself** (`consent` in `src/content/site.js`): the story of the folder (the client's written consent), "Nie biorę prowizji od dostawców", the sentence about full-time employment, "to rozmowy o pracy, nie kontrola pracowników".
+- **The employer and its client are never named.** Real client companies are not named either.
+- The sample opinion is fictional and labelled so on the page, on the sheet and in the PDF.
+- `noindex` stays until the founder accepts the privacy page and asks for Google to be let in.
+
+## Content and business rules (history and rules still in force)
 
 - 2026-11-22, founder: production is deployed only from `deploy/cloudflare`. Branches move fast-forward only: `dev` → `main` → `deploy/cloudflare`; the deploy branch always equals what is live. Never deploy without the founder's go-ahead.
 - 2026-11-22, founder: the visual standard (colour, type, elements, layout, motion) is documented in `docs/standard-wizualny.md`. It describes the approved `redesign/reimagined` direction as built; keep it in sync with `src/styles.css` when the look changes.

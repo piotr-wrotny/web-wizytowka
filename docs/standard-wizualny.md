@@ -1,6 +1,6 @@
 # Standard wizualny strony
 
-Stan na 2026-11-23 (strona główna opowiada historię odwiedzającego; ścieżka klienta jest na stronie usługi `/konsultacja/`). Dokument opisuje kierunek z gałęzi `redesign/reimagined`, zaakceptowany przez założyciela 2026-11-10, w postaci wdrożonej w `src/styles.css` i `src/App.jsx`. Gdy kod i dokument się rozjadą, rozstrzyga decyzja założyciela; dokument trzeba wtedy poprawić razem z kodem.
+Stan na 2026-12-27 (nowy podział na podstrony, usługą jest audyt). Dokument opisuje kierunek zaakceptowany przez założyciela 2026-11-10, w postaci wdrożonej w `src/styles.css`, `src/ui.jsx`, `src/Home.jsx` i `src/App.jsx`. Od 2026-12-27 przekaz stoi nad wyglądem: wygląd ma go wspierać, a nie budować własny. Gdy kod i dokument się rozjadą, rozstrzyga decyzja założyciela; dokument trzeba wtedy poprawić razem z kodem.
 
 Zasady treści (co wolno napisać, co jest DRAFT, czego nie wymyślać) są w `AGENTS.md`. Ten dokument dotyczy wyłącznie wyglądu i zachowania.
 
@@ -61,15 +61,15 @@ Motyw podmienia tokeny, a nie poszczególne elementy, dlatego każdy komponent d
 | Motyw | Gdzie | Co się zmienia |
 |---|---|---|
 | `paper` | domyślny | — |
-| `desk` | etapy ścieżki na stronie głównej | `--paper` → `#e2e6e2` |
-| `ink` | etapy ścieżki na stronie głównej | tło tusz, tekst papier, niebieski rozjaśniony `#a9b8ff` |
-| `blue` | hero (`.theme-blue`), nagłówek nad hero, ekran zamykający ścieżkę | tło `#2340c8`, tekst `#fcfdfb`, „niebieski” staje się biały |
+| `desk` | sceny historii, co druga sekcja podstron (`.band.theme-desk`), `/rozmowa/` | `--paper` → `#e2e6e2` |
+| `ink` | sceny historii; sekcje o tym, czego nie robię albo nie sprzedaję (`.band.theme-ink`) | tło tusz, tekst papier, niebieski rozjaśniony `#a9b8ff` |
+| `blue` | hero (`.theme-blue`), nagłówek nad hero, hero `/audyt/`, ekran zamykający każdą podstronę (`.closing`) | tło `#2340c8`, tekst `#fcfdfb`, „niebieski” staje się biały |
 
-Strona „Czego nie robię” i stopka mają tło `--ink` i tekst `--paper`; linie na nich to `--paper` z 24% krycia.
+Stopka ma tło `--ink` i tekst `--paper`; linie na nich to `--paper` z 24% krycia.
 
 **Kartka jest zawsze papierem i tuszem**, niezależnie od otaczającego motywu (`.sheet`, `.proof` przywracają tokeny jasne). Dzięki temu teczka w niebieskim hero i karty na ciemnym slajdzie wyglądają jak ten sam papier.
 
-Każda z dwóch stron ze scenami ma dokładnie **dwa niebieskie pola**. Strona główna: hero i scena zwrotu („Zacznij od swojej pracy, nie od rynku”), czyli miejsce, w którym pojawia się oferta. Strona usługi: hero i ekran zamykający ścieżkę (`.slide-end`). Pozostałe sceny używają tylko motywów `paper`, `desk` i `ink`. Trzeciego niebieskiego pola nie dodajemy. Czerwony ołówek nie pisze na niebieskim tle. Uwaga poprzedniego ekranu bywa jednak jeszcze widoczna, gdy tło strony przechodzi na niebieskie: motyw `blue` ustawia wtedy `--red` na jasny odcień `#ffcfc4`, żeby dało się ją doczytać. To nie jest zgoda na czerwone uwagi w niebieskich scenach.
+Niebieskie pole to zaproszenie. Podstrona ma najwyżej dwa: pierwszy ekran (`/audyt/`) i ekran zamykający. Strona główna ma trzy: hero, scenę zwrotu i ekran zamykający. Czerwony ołówek nie pisze na niebieskim tle. Uwaga poprzedniego ekranu bywa jednak jeszcze widoczna, gdy tło strony przechodzi na niebieskie: motyw `blue` ustawia wtedy `--red` na jasny odcień `#ffcfc4`, żeby dało się ją doczytać. To nie jest zgoda na czerwone uwagi w niebieskich scenach.
 
 ### 2.4 Wyjątki od tokenów
 
@@ -101,7 +101,7 @@ Zasady:
 
 | Token | Wartość | Użycie |
 |---|---|---|
-| `--t-display` | `clamp(2.6rem, 6.9vw, 6rem)` | nagłówek hero, tytuł strony przewodnika |
+| `--t-display` | `clamp(2.6rem, 6.9vw, 6rem)` | nagłówek hero, ekran zamykający podstron |
 | `--t-title` | `clamp(2.2rem, 4.7vw, 4rem)` | tytuł artykułu, tytuły etapów ścieżki, ekran zamykający |
 | `--t-h2` | `clamp(1.9rem, 3.2vw, 2.875rem)` | nagłówek sekcji, etap przebiegu |
 | `--t-h3` | `clamp(1.375rem, 1.9vw, 1.75rem)` | pytanie klienta, zasady, podtytuł hero |
@@ -148,19 +148,20 @@ Jedyny zestaw grafik własnych: SVG 18×18, kreska `1.7`, zaokrąglone końce, k
 |---|---|
 | `tick` ✓ | sprawdzone, jest w źródle, warunek spełniony |
 | `bar` ⊢ | uwaga na marginesie, poprawka |
-| `caret` ^ | wstawka (zarezerwowany) |
-| `query` ? | otwarte pytanie, brak do uzupełnienia |
+| `query` ? | otwarte pytanie, „nie ustalono” |
+| `wait` ‖ | poczekaj: rubryka „Odłożyć” |
+| `cross` ✕ | nie: rubryka „Nie kupować”, „Czego nie robię”, „Kiedy audytu nie potrzebujesz” |
 
 Nowe znaki muszą być znakami korektorskimi rysowanymi jedną kreską. Ścieżki mają `pathLength="1"`, żeby dało się je „rysować” w animacji.
 
 ### 5.2 Ikony interfejsu
 
-Tylko `@phosphor-icons/react`, wariant regular: `ArrowRight`, `ArrowLeft`, `CaretDown`, `Copy`, `Check`. Ikona zawsze towarzyszy tekstowi i ma `aria-hidden`. Ikon nie używamy jako ilustracji sekcji.
+Tylko `@phosphor-icons/react`, wariant regular: `ArrowRight`, `ArrowLeft`, `CaretDown`, `Copy`, `Check`, `Phone`, `EnvelopeSimple`. Ikona zawsze towarzyszy tekstowi i ma `aria-hidden`. Ikon nie używamy jako ilustracji sekcji.
 
 ### 5.3 Uwagi na marginesie
 
 - `Note`: niebieska kursywa szeryfowa ze znakiem `bar`, max 46 ch. **Jedno zastrzeżenie na kontekst** (sekcję, kartę, stronę).
-- `Pending`: czerwona, ze znakiem `query`, zaczyna się od „**Do uzupełnienia:**”. Oznacza fakt, który założyciel musi dostarczyć. Nie usuwamy jej, dopóki fakt nie zostanie dostarczony.
+- Braków nie pokazujemy na stronie. Zdanie, które czeka na zgodę, jest wyłączone w `consent` (`src/content/site.js`).
 
 ### 5.4 Kartka (`.sheet`)
 
@@ -169,18 +170,18 @@ Kartka leżąca na biurku: tło `--sheet`, krawędź `--line`, promień 3 px, ci
 - Pasek u góry (`.sheet-bar`): tytuł po lewej w tuszu, licznik lub status po prawej („2 z 5”, „Formularz demonstracyjny”), Archivo `--t-meta`, zwężony.
 - Opcjonalna stopka (`.sheet-foot`) w tym samym stylu.
 - Wewnątrz: wiersze `dt/dd` lub listy oddzielone `--line-soft`.
-- Kartką są: kartki etapów ścieżki (teczka), karta pierwszej rozmowy (formularz kontaktowy, p. 5.9), spis treści przewodnika, kartki komentarzy i list z analizą na stronie przewodnika (p. 5.12), spis treści i fragment przykładowego kompendium, panel sytuacji, przykład standardu, szkic do sprawdzenia, rozwijane menu na telefonie.
-- Kartka nie jest „kafelkiem” do układania w siatce. Nie stawiamy obok siebie rzędu równych kartek. Kartki leżą pojedynczo albo w **stosie** (teczka: każda kolejna przesunięta o 48 px w dół, widać paski poprzednich).
+- Kartką są: papiery z rynku, płaskie kartki scen historii, etykiety źródeł (`.sources`), werdykt (`.verdict`), dwie wielkości usługi (`.offer-sheet`), przykłady szkoleń, karta z trzema pytaniami, rozwijane menu na telefonie.
+- Kartka nie jest „kafelkiem” do układania w siatce. Nie stawiamy obok siebie rzędu równych kartek (jedyny wyjątek: audyt i ocena jednej sprawy, bo mają być porównane). Kartki leżą pojedynczo albo w **stosie** (teczka: każda kolejna przesunięta o 48 px w dół, widać paski poprzednich).
 
-Rodzaje treści kartek etapów (`FlowSheet`): `card` (wiersze i skala 1–5), `questions`/`list` (pozycje ze znakiem), `slide` (tytuł i trzy numerowane punkty), `contents` (spis z kropkami i numerami stron), `links` (prawdziwy spis z linkami: tylko etap 0; cały wiersz jest celem kliknięcia, metadana po prawej). Kartki etapów 1–5 noszą w pasku „n z 5”, kartka etapu 0 nie należy do teczki.
 
-### 5.5 Listy i wiersze zamiast kafelków
+### 5.5 Sekcja, listy i wiersze zamiast kafelków
 
-Domyślny sposób pokazania zbioru rzeczy to **wiersze rozdzielone liniami** w siatce 12 kolumn:
+Każda sekcja podstrony (`Section`) ma ten sam układ: nagłówek w kolumnach 1–4, treść w 6–12, na telefonie jedno pod drugim. Wariant `part-wide` ma treść na całą szerokość.
 
-- sytuacje: na szerokim ekranie z JS pionowe zakładki i kartka-panel; na wąskim i bez JS rozwijane pytania (`<details>`: rola w Archivo, pytanie w szeryfie h3, po rozwinięciu opis i dwa fakty);
-- formaty: zwarte wiersze, szczegóły w rozwijanych sekcjach;
-- warunki konsultacji (`terms`), mapa etapów w hero (`.path-index`): kolumny z linią tuszu u góry (ekspertyza w „O mnie” to wiersze pod bio, p. 6); warunki ze znakiem ✓, mapa z cyfrą etapu nad nazwą i wartością etapu pod nią (na telefonie cyfra obok nazwy, dwie kolumny).
+- `Rows`: wiersze rozdzielone liniami, nagłówek i zdanie. Z numerem, gdy kolejność albo liczba coś znaczy; ze znakiem ołówka, gdy znak coś mówi.
+- `Cells`: krótkie fakty w dwóch kolumnach, z linią tuszu u góry.
+- `.says`: sytuacje słowami odwiedzającego, kursywą szeryfową, trzy kolumny.
+- `Sources`: ustalenia z etykietą pochodzenia: „Sprawdzone w dokumencie” (niebieska, ✓), „Wiemy z rozmowy” (tusz, ⊢), „Nie ustalono” (czerwona, przerywana, ?). Kształt i słowo niosą znaczenie także bez koloru.
 
 ### 5.6 Przyciski i linki
 
@@ -191,46 +192,20 @@ Domyślny sposób pokazania zbioru rzeczy to **wiersze rozdzielone liniami** w s
 
 ### 5.7 Wezwania do działania
 
-- **Przycisk** stoi tylko tam, gdzie zaczyna się rozmowa albo pobranie: hero obu stron, ekran zamykający ścieżkę, panel sytuacji, strona „Czego nie robię”, przewodnik, kontakt.
-- **Działanie etapu** to link tekstowy ze strzałką pod uwagą o wartości (`.slide-action`), najwyżej jeden na etap. Etapy bez naturalnego działania (2, 3) go nie mają.
-- **`CallToAction`** (linia tuszu u góry, tytuł szeryfowy po lewej, przycisk i ewentualnie link po prawej) zamyka stronę przewodnika.
-- Działanie nosi tę samą nazwę w całej drodze: „Opisz swoją sytuację” na przycisku, w linku etapu 1 i w tytule sekcji kontaktu; „Pobierz przewodnik” w etapie 0 i na przycisku przewodnika, gdy plik istnieje (do tego czasu przycisk prowadzi do spisu treści).
+Jedno działanie na całej stronie, zawsze tymi samymi słowami: **„Umów bezpłatną rozmowę”** (`Talk`), do `/rozmowa/`. Stoi w hero, na niebieskim ekranie zamykającym (`Closing`) i pod zespołem w filmie (na zielono). Inne przejścia są linkami tekstowymi. Wyjątek: na `/przykladowa-opinia/` przycisk otwiera PDF, na `/rozmowa/` otwiera wiadomość.
 
-### 5.8 Rozwijane sekcje (`Disclosure`)
+### 5.9 Formularz
 
-Natywne `<details>`, min. 56 px, strzałka `CaretDown` obraca się o 180°, wysokość animowana przez `::details-content`. Tekst wewnątrz w `--t-small`, `--ink-soft`.
+Jest jeden: **karta z trzema pytaniami** na `/rozmowa/`. Mówi wprost, że niczego nie wysyła.
 
-### 5.9 Formularze
-
-Formularz nie jest zbiorem pól obok treści. **Jest dokumentem, który odwiedzający wypełnia albo dostaje**, leżącym na kartce: w kontakcie to karta pierwszej rozmowy, na stronie przewodnika to analiza: kartki komentarzy i list (p. 5.12). Formularz zawsze mówi wprost, że niczego nie wysyła.
-
-- **Pole to linia do pisania**: bez ramki, sama dolna krawędź `--field-line` (kontrast ≥ 3:1; podpowiedź w polu jest tekstem, więc ma kolor `--ink-soft`), hover: tusz, fokus: niebieska i pogrubiona do 2 px, błąd: czerwona. Min. 44 px. Pól w pełnej ramce nie używamy.
-- **Adres** stoi w wierszu nagłówka w mono („Do:”, „Odpowiedź na:”), bo to surowa linia listu.
-- **Karta pierwszej rozmowy (`Contact`)**: trzy pytania z kartki etapu 1, każde jako etykieta w kursywie szeryfowej nad linią do pisania (`.card-q`). Otwarte pytanie ma znak `query` w `--ink-soft`; gdy pojawia się odpowiedź, znak zmienia się w niebieski ✓, który się rysuje. Wymagane jest pierwsze pytanie i adres; pozostałe mają dopisek „(opcjonalne)”. Pole rośnie z tekstem (`field-sizing: content`, w starszych przeglądarkach uchwyt zmiany rozmiaru).
-- **Błędy**: komunikat pod polem, przy nieudanym sprawdzeniu zbiorcze podsumowanie u góry z fokusem i linkami do pól; adres jest sprawdzany przy opuszczeniu pola. Wpisane wartości zostają.
-- **Podgląd** gotowej karty: mono na papierze, ze znakiem ✓ i przyciskiem kopiowania.
-
-**Pole do odhaczenia (`Pick`).** Kwadrat 20 px z krawędzią `--field-line` na tle kartki, jak na papierowym formularzu. Zaznaczenie rysuje niebieski znak ✓ większy niż kwadrat (27 px, wychodzi poza krawędź), krawędź robi się niebieska, a etykieta przechodzi z `--ink-soft` w tusz. Pod spodem jest natywny checkbox: działa z klawiatury, fokus pokazuje kontur wokół kwadratu, cel ma min. 48 px. Wybór narzędzia to nazwa w szeryfie (`clamp(1.375rem, 2.2vw, 1.75rem)`); zgoda i „nie wiem” to wariant `pick-plain` w Archivo. Nie używamy natywnie rysowanych checkboxów ani przełączników-pigułek.
+- **Pole to linia do pisania**: bez ramki, sama dolna krawędź `--field-line`, hover: tusz, fokus: niebieska i pogrubiona do 2 px, błąd: czerwona. Min. 44 px.
+- Pytanie jest etykietą w kursywie szeryfowej (`.card-q`). Otwarte ma znak `query` w `--ink-soft`; po odpowiedzi rysuje się niebieski ✓. Wystarczy odpowiedź na jedno.
+- Przycisk otwiera gotową wiadomość w programie pocztowym odwiedzającego. Pod spodem pojawia się jej treść z przyciskiem kopiowania, bo nie każdy ma program pocztowy. Wiadomość dłuższa niż ok. 1900 znaków adresu jest tylko do skopiowania.
+- Obok, przed kartą, stoją telefon i e-mail.
 
 ### 5.10 Tabele danych
 
 Linia tuszu u góry, wiersze `--line`, liczby wyrównane do prawej i tabularne, ostatni wiersz (suma) pogrubiony z linią tuszu. Podpis pod tabelą w `--t-meta`.
-
-### 5.11 Szkic sprawdzany względem źródła (`Proof`)
-
-Tekst szkicu w mono, poprawki na marginesie czerwoną kursywą, skreślenie czerwoną kreską 1.5 px (nie `line-through`). Przełącznik „Z poprawkami / Po sprawdzeniu” to segmentowany przełącznik na tle biurka. Wersja po sprawdzeniu przechodzi na szeryf z niebieskim ✓ i cytatem źródła.
-
-### 5.12 Analiza, która odpowiada od razu (`GuideAnalysis`)
-
-Od 2026-11-27 przewodnik nie wymaga adresu, a formularz na jego stronie jest osobną ofertą: analizą własnych narzędzi. Nie jest zbiorem pól obok treści. **Najpierw odpowiada na stronie, potem prosi o adres**:
-
-- Nad kartką grupy pól do odhaczenia (p. 5.9), rozdzielone liniami; pierwsza linia tuszem.
-- Pod polami każde odhaczone narzędzie rozwija własną kartkę (`tool-card`): pasek z nazwą szeryfem i stanem („Stan na …” albo „Komentarz w przygotowaniu”), pod nim wiersze komentarza (etykieta półgruba, treść obok). Kartka bez napisanego komentarza pokazuje jego budowę miękkim tuszem. Przy dwóch i więcej dochodzi kartka zestawu: tytuł niebieską kursywą szeryfową i podpis, że jest wygenerowana.
-- List pojawia się dopiero, gdy coś jest zaznaczone, i od 2026-12-04 jest jedną linią pod ostatnią kartką komentarza. Kartka: pasek („Twoja analiza: 2 komentarze + zestaw razem” / „Podgląd, nic nie jest wysyłane”), linia „Do:” w mono z polem adresu i przyciskiem w tym samym wierszu (na telefonie przycisk pod polem, na pełną szerokość), pod nią zgoda. List nie wylicza ponownie komentarzy: odpowiedzią są kartki nad nim, a pasek mówi, co zostałoby wysłane.
-- Pole adresu to linia do pisania w wierszu „Do:” (p. 5.9), pod nim zdanie o tym, do czego adres służy.
-- Pusty stan nad listem mówi, co zrobić; „Nie wiem albo nie korzystam” odsyła do spisu treści i nie pokazuje listu.
-- Na ekranie ≤ 900 px list jest pod zgięciem w chwili wyboru, więc do dołu ekranu przykleja się jedna linia „W analizie: 2 komentarze + zestaw razem” (tło biurka, linia tuszu u góry). To też komunikat `role="status"` dla czytników.
-- Po sprawdzeniu adresu kartka dostaje dolny wiersz z dużym ✓ i zdaniem, że nic nie wysłano.
 
 Zasada ogólna dla interakcji: **efekt ma być odpowiedzią na działanie czytelnika i ma pokazywać, co się zmieniło.** Element, który tylko się rusza, nie wchodzi.
 
@@ -238,20 +213,13 @@ Zasada ogólna dla interakcji: **efekt ma być odpowiedzią na działanie czytel
 
 ## 6. Strony i ich prezencja
 
-- **Strona główna — historia odwiedzającego, ekran po ekranie.** Kolejność: hero (niebieski; sytuacja odwiedzającego i sterta papierów z rynku) → rynek (biurko; cztery papiery i pytania czerwonym ołówkiem) → dwa odruchy (tusz; skreślony szkic planu) → zwrot (niebieski; karta pierwszej rozmowy) → spotkanie w firmie (papier; slajd z zadaniami zespołu) → zakończenie (biurko; rekomendacja z przykładowego kompendium) → sytuacje → o mnie → kontakt (tło biurka) z listą lektur → stopka. Ekrany problemu niosą uwagę czerwonym ołówkiem ze znakiem „?”, ekrany rozwiązania niebieskie odhaczenie.
+- **Strona główna.** Hero (niebieski) → rynek (biurko) → lodówka (tusz) → zwrot (niebieski) → „Najpierw słucham.” (papier) → „Potem mówię wprost, na piśmie.” (biurko) → poprawione zaproszenie na szkolenie (papier) → sytuacje (biurko) → dlaczego nie zaczynam od szkolenia (tusz) → skąd to wiadomo (papier) → pytania do mnie (biurko) → o mnie → ekran zamykający (niebieski) → stopka.
 - **Papier z rynku (`.paper`).** Kartka z paskiem (rodzaj papieru, etykieta „Przykład”) i jednym zdaniem obietnicy. Obietnica jest złożona głośno: Archivo 700, szerokość 110%, interlinia 1,3. To jedyne miejsce, w którym bezszeryf krzyczy; głos doradcy pozostaje szeryfową kursywą ołówka. Papiery są ilustracją i zawsze mają etykietę oraz uwagę „Papiery przykładowe”.
-- **Strona usługi `/konsultacja/` — ścieżka klienta, ekran po ekranie.** Kolejność: hero (niebieski; nagłówek oferty, teczka, mapa etapów) → etapy 0–5 → ekran zamykający ścieżkę (niebieski) → formaty jako wiersze → stopka.
-  - **Hero** (niebieskie pole, dokładnie jeden ekran razem z nagłówkiem): nagłówek w dwóch liniach, druga kursywą; jedno zdanie; jeden przycisk; obok teczka czterech kart z kompendium na wierzchu; u dołu mapa sześciu etapów. Od 2026-12-04 pod nazwą każdego etapu stoi jego wartość: to samo zdanie, które odhacza ekran etapu, w Archivo `--t-meta` miękkim tuszem, ze znakiem ✓. Teczka oddaje mapie wysokość (jest niższa), żeby hero nadal mieściło się na jednym ekranie; sprawdzone przy 1440×900, 1366×700, 1280×720 i 1024×768. Podkreślenie przy najechaniu obejmuje tylko nazwę etapu. Nic więcej.
-  - **Etap** (`.slide-stage`): zawsze ten sam układ, tekst w kolumnach 1–6, kartka w 8–12. Cyfra etapu (do 9 rem), tytuł w `--t-title` z podkreśleniem ołówkiem, jedno–dwa zdania, wartość ze znakiem ✓, najwyżej jeden link. Etapy nie są odwracane na przemian.
-  - **Ekran zamykający** (`.slide-end`): tytuł, zdanie, przycisk, „Konsultacja w skrócie” w czterech kolumnach, jedna uwaga.
+- **Podstrony** zaczynają się od `PageHead`: tytuł w `--t-title` i jedno zdanie. `/audyt/` ma pierwszy ekran niebieski, na pełną wysokość, z ceną pod linią. `/przykladowa-opinia/` pokazuje obok prawdziwą pierwszą stronę dokumentu, lekko obróconą. `/o-mnie/` pokazuje portret. Dalej idą sekcje na przemian na papierze i biurku, jedna sekcja na tuszu i ekran zamykający.
 - **Film, drobny ruch od 2026-12-04.** Przy otwarciu lodówki obraz drga przez chwilę (kamera ±9 px) i od lodówki rozchodzi się cienki pierścień w kolorze jej światła. Każda postać ma pod stopami cień ołówkiem (kreskowanie tuszem, krycie 0,3). Postacie mrugają, każda we własnym rytmie (co ok. 3 s), a zespół wchodzi każdy swoim krokiem. To ruch z zegara, bramkowany stanem sceny, jak pozostały ruch tła.
-- **`/przewodnik/`, pierwszy ekran od 2026-12-04.** Jeden przycisk; pod nim wiersz autora (małe okrągłe zdjęcie 40 px, gdy istnieje `site.portrait`). Link do analizy stoi na końcu ekranu „Co jest w środku”.
-- **Etap 5 ścieżki, kartka „Po kompendium” (`.fs-next`), od 2026-12-04.** Ta sama kartka-wiersze co Karta rozpoznania (`.fs-card`), bez skali. W lewej kolumnie czasownik kursywą szeryfową 19 px na niebiesko („Prowadzę”, „Wdrażam”, „Wspieram”), w prawej jedno zdanie; ostatni wiersz („Albo nic więcej”) ma etykietę miękkim tuszem. Wiersze wchodzą po kolei jak na pozostałych kartkach.
-- **„O mnie” (strona główna), od 2026-12-04: najpierw osoba.** Po lewej (kolumny 1–5) portret: od 2026-12-06 samo zdjęcie, całe, w proporcjach 4:5, bez kartki, paska i cienia, z promieniem 3 px (kartką z paskiem jest już tylko brakujący portret, w kolumnach 1–4); obraz ma `height:auto`, inaczej atrybut wysokości obrazka wygrywa z proporcją i ze zdjęcia zostaje wysoki wycinek twarzy; po prawej (kolumny 7–12) nazwisko jako nagłówek sekcji w `--t-title`, pod nim rola kursywą szeryfową w `--t-h3` miękkim tuszem, dwa akapity, trzy wiersze kompetencji z linią tuszu u góry, link „Czego nie robię”. Dopóki portretu nie ma (`site.portrait`), kartka jest zakreskowana i niesie czerwoną uwagę „Do uzupełnienia: portret.”; na ekranie ≤ 900 px pusta kartka jest niska (16:9). **Na telefonie (≤ 767 px), od 2026-12-06, zdjęcie jest wizytówką, nie zdjęciem w ramce** (`.about-card`): biegnie od krawędzi do krawędzi i od góry sekcji, wypełnia dokładnie ekran pod nagłówkiem (`100svh − --header-h`, nie mniej niż 30 rem i nie więcej niż 62,5 rem), przycięte po bokach do twarzy i zaczepione od góry, tak żeby włosy u góry i nazwisko u dołu były widoczne razem (założyciel, 2026-12-06: wyższe niż ekran dawało czoło bez włosów nad nazwiskiem); nie wracać do 4:5 na telefonie; nazwisko (`clamp(2.5rem,11vw,3.25rem)`, `#fcfdfb`) i rola (`#d9ddd9`) stoją na jego dolnej części, na przyciemnieniu tuszem (gradient od dołu, 58% wysokości zdjęcia); akapity i kompetencje idą pod zdjęciem w zwykłej kolumnie. Portret to jedyne zdjęcie na stronie i wyjątek od zasady „bez zdjęć” z p. 1: zdjęcie założyciela, nigdy stockowe.
-- **`/czego-nie-robie/`** — strona na tle tuszu: tytuł i jedno zdanie po lewej (przyklejone), pięć zasad po prawej ze słowem „Nie” czerwoną kursywą, na końcu zdanie i przycisk.
-- **`/przewodnik/`** — strona czytana z góry na dół, **jedno pytanie na ekran**: co to jest (tytuł w `--t-display`, lead, jeden przycisk; od 2026-12-04 na marginesie po lewej, w kolumnach 1–3, leży okładka przewodnika: kartka z niebieskim grzbietem, dwiema stronami pod spodem i obrotem −1,5°, na niej nazwa szeryfem i fakty o pliku pod linią tuszu; poniżej 1100 px okładka schodzi pod przyciski i jest mała), co jest w środku (kartka ze spisem treści na tle biurka; data stanu i aktualizacje w stopce kartki), jak to dostać (list z p. 5.12, potem jedno wezwanie). Wszystko stoi w jednej kolumnie siatki (kolumny 4–10; 3–10 poniżej 1100 px; pełna szerokość poniżej 900 px), więc oko idzie tylko w dół. Sceny (`.scene`) mają na szerokim ekranie co najmniej wysokość ekranu. Bez nadtytułów, bez wejść przy przewijaniu: jedyny ruch to list odpowiadający na wybór.
-- **Analizy, przykład standardu i przykładowe kompendium** — kolumna do czytania (43 rem) w szeryfie, obok margines z pojęciami ze słownika (przyklejony), na górze trzy tezy. Przykład standardu i przykładowe kompendium zawsze z podpisem o materiale syntetycznym.
-- **Stopka** zawiera kolofon z nazwami krojów i link „Włącz animacje”.
+- **„O mnie” (strona główna), od 2026-12-04: najpierw osoba.** Po lewej (kolumny 1–5) portret: od 2026-12-06 samo zdjęcie, całe, w proporcjach 4:5, bez kartki, paska i cienia, z promieniem 3 px (kartką z paskiem jest już tylko brakujący portret, w kolumnach 1–4); obraz ma `height:auto`, inaczej atrybut wysokości obrazka wygrywa z proporcją i ze zdjęcia zostaje wysoki wycinek twarzy; po prawej (kolumny 7–12) nazwisko jako nagłówek sekcji w `--t-title`, pod nim rola kursywą szeryfową w `--t-h3` miękkim tuszem, dwa akapity i link „Więcej o mnie”. Dopóki portretu nie ma (`site.portrait`), kartka jest zakreskowana i niesie czerwoną uwagę „Do uzupełnienia: portret.”; na ekranie ≤ 900 px pusta kartka jest niska (16:9). **Na telefonie (≤ 767 px), od 2026-12-06, zdjęcie jest wizytówką, nie zdjęciem w ramce** (`.about-card`): biegnie od krawędzi do krawędzi i od góry sekcji, wypełnia dokładnie ekran pod nagłówkiem (`100svh − --header-h`, nie mniej niż 30 rem i nie więcej niż 62,5 rem), przycięte po bokach do twarzy i zaczepione od góry, tak żeby włosy u góry i nazwisko u dołu były widoczne razem (założyciel, 2026-12-06: wyższe niż ekran dawało czoło bez włosów nad nazwiskiem); nie wracać do 4:5 na telefonie; nazwisko (`clamp(2.5rem,11vw,3.25rem)`, `#fcfdfb`) i rola (`#d9ddd9`) stoją na jego dolnej części, na przyciemnieniu tuszem (gradient od dołu, 58% wysokości zdjęcia); akapity i kompetencje idą pod zdjęciem w zwykłej kolumnie. Portret to jedyne zdjęcie na stronie i wyjątek od zasady „bez zdjęć” z p. 1: zdjęcie założyciela, nigdy stockowe.
+- **Teksty** — kolumna do czytania (43 rem) w szeryfie, obok margines z pojęciami ze słownika (przyklejony), na górze trzy tezy. Ten sam układ ma `/prywatnosc/`.
+- **Stopka** zawiera telefon, e-mail, kolofon z nazwami krojów i link „Włącz animacje”.
 
 ---
 
@@ -291,14 +259,13 @@ Jeden język: **ołówek stawia znaki, kartki są kładzione na biurku, tusz wyp
 
 ### 7.4 Sceny sterowane przewijaniem
 
-- **Słowa rozświetlane przewijaniem** (`Words`): w etapach ścieżki słowa zdania przechodzą z krycia 0.22 do 1.
-- **Etapy ścieżki** (strona usługi, ≥ 901 px i ≥ 560 px wysokości): każdy etap przypięty na 220 vh. Scena rozgrywa się na pierwszych 80% przewijania etapu, a gotowy ekran stoi jeszcze ok. 40% wysokości ekranu, zanim odjedzie. Kartka etapu jest widziana w tej samej perspektywie co sceny strony głównej (`--cam`). Na ostatnim etapie zakładki wcześniejszych kartek należą do wysokości wizualizacji, więc na niskim oknie nie wchodzą pod nagłówek. Postęp `--sp` (0→1) rozkłada się na zmienne pochodne: `--a` kartka kładziona na biurko, `--t` cyfra wypełnia się tuszem i tytuł wyjeżdża, `--u` podkreślenie ołówkiem, `--w` zdanie czytane słowo po słowie, `--r` kartka wypełniana wiersz po wierszu, `--v` wartość odhaczona i link etapu. Scena cofa się przy przewijaniu w górę. Na ostatnim etapie spod kartki wysuwają się zakładki poprzednich czterech. Motyw etapu przechodzi na całą stronę razem z nagłówkiem i wraca do papieru po wyjściu ze ścieżki. Po prawej kropki etapów, widoczne tylko w obrębie ścieżki.
-- **Sceny historii** (strona główna, ten sam mechanizm `useScenes`; ≥ 901 px i ≥ 560 px wysokości: każda scena przypięta na 200 vh). Tytuł, podkreślenie, zdanie i uwaga działają jak w etapach ścieżki. Własny ruch scen: pytania czerwonym ołówkiem dopisują się do papierów po kolei (`--q`), skreślenia planu rysują się od lewej, wiersze slajdu ze spotkania wchodzą po kolei, odhaczenia rekomendacji rysują się wiersz po wierszu.
-- **Głębia (CSS 3D, tylko szeroki ekran).** Biurko leży w perspektywie (1600–1700 px). Zmienna `--cam` (0→1) to kamera: przy 0 patrzy wzdłuż biurka (kartka odchylona o 60°, 380 px w głąb), przy 1 patrzy prosto na kartkę. Połowa ruchu kamery dzieje się po przypięciu sceny; ołówek zaczyna pracę, gdy kartka jest już czytelna. Papiery z rynku unoszą się na różnych wysokościach i osiadają, karta pierwszej rozmowy leży grzbietem do góry i jest odwracana (`--flip`), pod kompendium leżą głębiej dwie wcześniejsze kartki. Kartki to prawdziwy tekst na płaszczyznach CSS: bez canvasu i WebGL, bez nowych zależności. Element z `preserve-3d` nie dostaje `opacity`; przenikanie robią liście.
-- **Film (strona główna, `src/film.js`).** Rysunek 2D ołówkiem na papierze: jeden SVG przyklejony za tekstem pierwszych ekranów, sterowany jedną osią czasu `T` (numer sekcji, której górna krawędź minęła górę ekranu, plus ułamek jej przewinięcia). Kształty szkicuje rough.js: każdy to wycinanka z papieru (`#fcfdfb`) z konturem tuszem i kreskowaniem ołówkiem zamiast wypełnień; garnitur i rama łóżka są kreskowane gęsto, kołdra niebiesko. Każdy kształt jest narysowany dwa razy inną ręką i oba rysunki zmieniają się co ok. 0,2 s, więc kreska „drga” jak w animacji rysunkowej. Ruch prowadzi jedna oś czasu GSAP przewijana razem ze stroną (z krótkim opóźnieniem); ruch tła (drżenie lodówki, kołysanie dymków, „z” nad śpiącym) idzie z zegara. Paleta strony: papierowa biel, tusz, niebieski krawat i kołdra, czerwień tylko dla lodówki i krzyku „AI!”. Wycinanki są czytelne na każdym motywie (niebieskim, biurku, tuszu), bo niosą własny papier; tło rysunku jest przezroczyste, więc motyw strony przechodzi pod sceną. Rysunek trzyma się prawych 60% ekranu. Bez WebGL. Film ma cztery akty: dobry świat (sen pod kołdrą, księżyc w oknie), trudność (papiery, cisza, coraz wolniejsze podejście do lodówki z najazdem kamery, stuknięcie, wybuch „AI!”), rozwiązanie (bez mebli i, od 2026-11-28, bez papierów: gdy krzyk cichnie, papiery znikają, sypialnia odjeżdża, bohater zostaje sam w ciszy i dopiero wtedy mówi „Muszę to uporządkować.”; potem dzwoni do doradcy, który w okrągłym wycięciu zadaje trzy pytania pierwszej rozmowy, każda odpowiedź dostaje ptaszek; potem jedna scena spotkania w firmie: rozmowa się kończy, zespół wchodzi na prezentację przy rzutniku, doradca w niebieskim pyta, każdy odpowiada w dymku, a jego odpowiedź zostaje zapisana na slajdzie słowami jako własne zadanie; slajd schodzi z ekranu i staje się książką, którą doradca wręcza i odchodzi) i lepszy świat (kompendium otwiera się na rekomendacji, dostaje zieloną pieczęć i zamyka się w książkę „Kompendium szyte na miarę”; bohater stoi na środku z książką w ręce, zespół świętuje wokół niego, w oknie dzień, kamera najeżdża na bohatera). Otwarte dokumenty stają nad głowami postaci i ich nie zasłaniają. Sceny grają na pierwszym planie. Ekran spotkania jest zwykłą sceną historii przypiętą na 420 vh: każdy dymek stoi około jednej trzeciej ekranu, a link do strony usługi wchodzi dopiero po wręczeniu książki. Małe papiery rynku należą tylko do kłopotu: płyną przez ekran do końca burzy i potem ich nie ma (decyzja założyciela 2026-11-28; wcześniej wisiały nad bohaterem jako czerwona chmura). Scena lodówki ma 360 vh, zakończenie 420 vh (plan z pieczęcią stoi ponad pół ekranu, zanim się zamknie); film kończy się z ostatnim ekranem historii i odjeżdża razem z nim. **Zieleń (`--green: #1f7a4d`) jest jedynym wyjątkiem od reguły dwóch ołówków** i występuje tylko tutaj: pieczęć na kompendium, przycisk „Opisz swoją sytuację” pod zespołem (tylko gdy gra film), zielone zalanie ekranu prowadzące do kontaktu i panel kontaktu otwarty tą drogą (zielone tło, bohater z książką na karcie). Pól formularza zieleń nie oznacza.
-- **Film na telefonie (od 2026-12-05, `src/film-phone.js`).** Na ekranach do 900 px historia nie jest jednym przypiętym filmem, tylko pięcioma pionowymi kadrami (4:5, sen 6:5) rysowanymi tym samym zestawem co desktop (`src/film-kit.js`: ta sama wycinanka, kreska rough.js narysowana dwa razy i „drgająca” co ok. 0,24 s). Kadry: sen (w hero, pod przyciskiem), lodówka z wybuchem (kadr nad tekstem, tytuł ekranu odsłania się dopiero z wybuchem), „Muszę to uporządkować.” i telefon z trzema pytaniami, spotkanie przy rzutniku (slajd, dymki, książka, doradca wychodzi), koniec (kompendium z pieczęcią, potem zespół z książką). Każdy kadr buduje się przy zbliżeniu, gra raz z zegara, gdy jest w 60% widoczny, pauzuje poniżej 30% i zostaje na ostatniej klatce; nic nie jest przypinane, wysokość w `svh`. Gdy kadr jest na ekranie, płaska kartka tego ekranu jest ukryta wizualnie (zostaje dla czytników). Papiery rynku zostają płaskimi kartkami. Zielony przycisk wchodzi pod kadr końca dopiero po jego zagraniu. Tekst w kadrach ma na telefonie ok. 13–17 px. Bez JS, przy ograniczonym ruchu i na telefonie poziomo strona jest płaska jak dotąd.
+- **Słowa rozświetlane przewijaniem** (`Words`): w scenach historii słowa zdania przechodzą z krycia 0.22 do 1.
+- **Sceny historii** (strona główna, ten sam mechanizm `useScenes`; ≥ 901 px i ≥ 560 px wysokości: każda scena przypięta na 200 vh). Tytuł, podkreślenie, zdanie i uwaga idą kolejno: tytuł wyjeżdża (`--t`), rysuje się podkreślenie (`--u`), zdanie jest czytane słowo po słowie (`--w`), na końcu wchodzi uwaga albo link (`--v`). Własny ruch scen: pytania czerwonym ołówkiem dopisują się do papierów po kolei (`--q`), skreślenia planu rysują się od lewej, wiersze slajdu ze spotkania wchodzą po kolei, odhaczenia rekomendacji rysują się wiersz po wierszu.
+- **Głębia (CSS 3D, tylko szeroki ekran).** Biurko leży w perspektywie (1600–1700 px). Zmienna `--cam` (0→1) to kamera: przy 0 patrzy wzdłuż biurka (kartka odchylona o 60°, 380 px w głąb), przy 1 patrzy prosto na kartkę. Połowa ruchu kamery dzieje się po przypięciu sceny; ołówek zaczyna pracę, gdy kartka jest już czytelna. Papiery z rynku unoszą się na różnych wysokościach i osiadają, karta pierwszej rozmowy leży grzbietem do góry i jest odwracana (`--flip`), pod opinią leżą głębiej dwie wcześniejsze kartki. Kartki to prawdziwy tekst na płaszczyznach CSS: bez canvasu i WebGL, bez nowych zależności. Element z `preserve-3d` nie dostaje `opacity`; przenikanie robią liście.
+- **Film (strona główna, `src/film.js`).** Rysunek 2D ołówkiem na papierze: jeden SVG przyklejony za tekstem pierwszych ekranów, sterowany jedną osią czasu `T` (numer sekcji, której górna krawędź minęła górę ekranu, plus ułamek jej przewinięcia). Kształty szkicuje rough.js: każdy to wycinanka z papieru (`#fcfdfb`) z konturem tuszem i kreskowaniem ołówkiem zamiast wypełnień; garnitur i rama łóżka są kreskowane gęsto, kołdra niebiesko. Każdy kształt jest narysowany dwa razy inną ręką i oba rysunki zmieniają się co ok. 0,2 s, więc kreska „drga” jak w animacji rysunkowej. Ruch prowadzi jedna oś czasu GSAP przewijana razem ze stroną (z krótkim opóźnieniem); ruch tła (drżenie lodówki, kołysanie dymków, „z” nad śpiącym) idzie z zegara. Paleta strony: papierowa biel, tusz, niebieski krawat i kołdra, czerwień tylko dla lodówki i krzyku „AI!”. Wycinanki są czytelne na każdym motywie (niebieskim, biurku, tuszu), bo niosą własny papier; tło rysunku jest przezroczyste, więc motyw strony przechodzi pod sceną. Rysunek trzyma się prawych 60% ekranu. Bez WebGL. Film ma cztery akty: dobry świat (sen pod kołdrą, księżyc w oknie), trudność (papiery, cisza, coraz wolniejsze podejście do lodówki z najazdem kamery, stuknięcie, wybuch „AI!”), rozwiązanie (bez mebli i, od 2026-11-28, bez papierów: gdy krzyk cichnie, papiery znikają, sypialnia odjeżdża, bohater zostaje sam w ciszy i dopiero wtedy mówi „Muszę to uporządkować.”; potem dzwoni do doradcy, który w okrągłym wycięciu zadaje trzy pytania pierwszej rozmowy, każda odpowiedź dostaje ptaszek; potem jedna scena spotkania w firmie: rozmowa się kończy, zespół wchodzi, doradca w niebieskim pyta i słucha z notatnikiem w ręce, każdy odpowiada w dymku, a na kartce z notesu pojawia się, co trzeba sprawdzić; notatki stają się opinią, którą doradca wręcza i odchodzi) i lepszy świat (opinia otwiera się na werdykcie, dostaje zieloną pieczęć i zamyka się w książkę „Opinia po audycie”; bohater stoi na środku z książką w ręce, zespół świętuje wokół niego, w oknie dzień, kamera najeżdża na bohatera). Otwarte dokumenty stają nad głowami postaci i ich nie zasłaniają. Sceny grają na pierwszym planie. Ekran spotkania jest zwykłą sceną historii przypiętą na 420 vh: każdy dymek stoi około jednej trzeciej ekranu, a link do `/audyt/` wchodzi dopiero po wręczeniu książki. Małe papiery rynku należą tylko do kłopotu: płyną przez ekran do końca burzy i potem ich nie ma (decyzja założyciela 2026-11-28; wcześniej wisiały nad bohaterem jako czerwona chmura). Scena lodówki ma 360 vh, zakończenie 420 vh (plan z pieczęcią stoi ponad pół ekranu, zanim się zamknie); film kończy się z ostatnim ekranem historii i odjeżdża razem z nim. **Zieleń (`--green: #1f7a4d`) jest jedynym wyjątkiem od reguły dwóch ołówków** i występuje tylko tutaj: pieczęć na opinii, przycisk „Umów bezpłatną rozmowę” pod zespołem (tylko gdy gra film), zielone zalanie ekranu prowadzące do kontaktu i `/rozmowa/` otwarta tą drogą (zielone tło, bohater z książką na karcie). Pól formularza zieleń nie oznacza.
+- **Film na telefonie (od 2026-12-05, `src/film-phone.js`).** Na ekranach do 900 px historia nie jest jednym przypiętym filmem, tylko pięcioma pionowymi kadrami (4:5, sen 6:5) rysowanymi tym samym zestawem co desktop (`src/film-kit.js`: ta sama wycinanka, kreska rough.js narysowana dwa razy i „drgająca” co ok. 0,24 s). Kadry: sen (w hero, pod przyciskiem), lodówka z wybuchem (kadr nad tekstem, tytuł ekranu odsłania się dopiero z wybuchem), „Muszę to uporządkować.” i telefon z trzema pytaniami, spotkanie, na którym doradca słucha (dymki, kartka z notesu, opinia, doradca wychodzi), koniec (opinia z pieczęcią, potem zespół z książką). Każdy kadr buduje się przy zbliżeniu, gra raz z zegara, gdy jest w 60% widoczny, pauzuje poniżej 30% i zostaje na ostatniej klatce; nic nie jest przypinane, wysokość w `svh`. Gdy kadr jest na ekranie, płaska kartka tego ekranu jest ukryta wizualnie (zostaje dla czytników). Papiery rynku zostają płaskimi kartkami. Zielony przycisk wchodzi pod kadr końca dopiero po jego zagraniu. Tekst w kadrach ma na telefonie ok. 13–17 px. Bez JS, przy ograniczonym ruchu i na telefonie poziomo strona jest płaska jak dotąd.
 - **Zatrzymanie sceny.** Scena historii ma 240 vh: wszystkie jej animacje kończą się przy ok. 80% postępu, a gotowy ekran stoi jeszcze prawie pół ekranu przewijania. Scena nieprzypięta jest gotowa, gdy jej górna krawędź jest jeszcze ćwierć ekranu poniżej góry.
-- **Link do przypiętej sceny** (mapa etapów, kropki, adres z kotwicą) przewija do końca sceny, czyli do miejsca, w którym kartka jest już wypełniona.
+- **Link do przypiętej sceny** (adres z kotwicą) przewija do końca sceny, czyli do miejsca, w którym kartka jest już wypełniona.
 - **Nagłówek**: przy przewijaniu dostaje dolną linię (`animation-timeline: scroll()`, jeśli przeglądarka wspiera).
 - Przejścia między stronami: `@view-transition` (tylko bez preferencji ograniczenia ruchu).
 
@@ -313,8 +280,8 @@ Podkreślenie dorysowuje się od lewej, strzałka przesuwa się o 4–8 px, tytu
 - Strona w pełni czytelna bez JS (prerender) i z `prefers-reduced-motion`.
 - Cel kliknięcia min. 44 px.
 - Focus: niebieski kontur 2 px z odstępem 3 px (biały na niebieskim i ciemnym tle).
-- Link „Przejdź do treści”, `aria-current` w nawigacji i na kropkach etapów, zakładki sytuacji obsługiwane strzałkami, Home i End. Tytuł etapu ma dla czytników dopisek „Etap n:”.
-- Elementy dekoracyjne (teczka i sterta papierów w hero, stos kartek, znaki) mają `aria-hidden`; ta sama treść jest dostępna w tekście.
+- Link „Przejdź do treści” i `aria-current` w nawigacji.
+- Elementy dekoracyjne (sterta papierów w hero, film, znaki) mają `aria-hidden`; ta sama treść jest dostępna w tekście.
 - Kontrast tekstu co najmniej WCAG AA; obramowanie pól co najmniej 3:1.
 
 ---
@@ -329,9 +296,3 @@ Podkreślenie dorysowuje się od lewej, strzałka przesuwa się o 4–8 px, tytu
 6. Czy bez JS i bez ruchu jest w stanie końcowym?
 7. Czy ma jedno zastrzeżenie na kontekst i co najwyżej jedno działanie? Na jakie pytanie odwiedzającego odpowiada i czy nic innego już na nie nie odpowiada?
 8. Czy wygląda dobrze przy 320, 390, 900, 1280 i 1440 px?
-
----
-
-## 10. Porządki do zrobienia w kodzie
-
-W `src/styles.css` zostały reguły po wcześniejszych układach, które nie mają już odpowiedników w `App.jsx`: `.offer*`, `.exhibit*`, `.method-steps`, `.step-numeral`, `.method-closing` oraz część `.format-grid`/`.format-primary`/`.format-side`. Reguły po dawnej sekcji przebiegu, analizach, pełnych polach formularza i osobnej prezentacji usunięto 2026-11-22.
