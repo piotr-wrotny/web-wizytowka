@@ -17,6 +17,8 @@ The founder's decisions of 2026-12-27. Where an older entry below says something
 - **Waiting for consent, do not switch on yourself** (`consent` in `src/content/site.js`): the story of the folder (the client's written consent), "Nie biorę prowizji od dostawców", the sentence about full-time employment, "to rozmowy o pracy, nie kontrola pracowników".
 - **The employer and its client are never named.** Real client companies are not named either.
 - The sample opinion is fictional and labelled so on the page, on the sheet and in the PDF.
+- Released to production on 2026-12-27 on the founder's word (branch `claude/przekaz-audyt`).
+- Open, for a separate conversation (founder's idea of 2026-12-27, do not build before it): the film branches by the visitor's industry, named in the link he sends (for example `?branza=produkcja`), with a choice of the industry on the page. Typical situations only, never a company's name on the page or in the link.
 - `noindex` stays until the founder accepts the privacy page and asks for Google to be let in.
 
 ## Content and business rules (history and rules still in force)
