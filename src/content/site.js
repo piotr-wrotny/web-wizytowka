@@ -168,7 +168,7 @@ export const site = {
     ],
     link: { label: 'Więcej o mnie', href: '/o-mnie/' },
   },
-  closing: { title: 'Opowiedz mi, jak to wygląda u Ciebie.', text: 'Pierwsza rozmowa jest bezpłatna. Na końcu powiem Ci, czy w ogóle jestem potrzebny.' },
+  closing: { title: 'Opowiedz mi, jak to wygląda u Ciebie.', text: 'Pierwsza rozmowa jest bezpłatna. Na końcu powiem Ci, czy w ogóle jestem potrzebny.' },
 
   // ------------------------------------------------------------------ /audyt/
   audit: {
@@ -375,7 +375,7 @@ export const site = {
   // The card is the first conversation's three questions. It opens a ready message in the visitor's own mail program: the site
   // itself sends and stores nothing, so no server, no provider and no consent form is needed.
   contact: {
-    title: 'Opowiedz mi, jak to wygląda u Ciebie.',
+    title: 'Opowiedz mi, jak to wygląda u Ciebie.',
     lead: 'Pierwsza rozmowa jest bezpłatna i do niczego nie zobowiązuje.',
     call: 'Zadzwoń',
     write: 'Napisz',
