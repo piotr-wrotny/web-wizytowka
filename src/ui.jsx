@@ -69,11 +69,12 @@ export function Underline() {
    ------------------------------------------------------------------ */
 
 /* The first screen of a page. */
-export function PageHead({ title, lead, children, visual, theme, className = '' }) {
+export function PageHead({ title, role, lead, children, visual, theme, className = '' }) {
   return <section className={`page-head${theme ? ` band theme-${theme}` : ''} ${className}`} aria-labelledby="page-title">
     <div className={`wrap page-head-grid${visual ? ' has-visual' : ''}`}>
       <div className="page-head-copy">
         <h1 id="page-title">{title}</h1>
+        {role && <p className="about-role page-role">{role}</p>}
         {[].concat(lead).map(p => <p className="page-lead" key={p}>{p}</p>)}
         {children}
       </div>

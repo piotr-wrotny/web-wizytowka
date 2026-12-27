@@ -723,6 +723,8 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .page-head-tall h1{font-size:clamp(2.4rem,min(5.6vw,10vh),5rem)}
 .page-lead{margin-top:clamp(20px,2.4vw,32px);font-size:clamp(1.1875rem,1.7vw,1.5rem);line-height:1.48;max-width:44ch}
 .page-lead+.page-lead{margin-top:.9em}
+/* His role stands in the header; where the header has no room for it, it stands under the title. */
+.page-role{display:none;margin-top:14px}
 .page-price{margin-top:clamp(20px,2.4vw,30px);padding-top:16px;border-top:1px solid var(--line);font-family:var(--serif);font-size:var(--t-h3);line-height:1.35;max-width:36ch}
 .page-price p+p{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:var(--t-lead)}
 /* Under 390 px the first price would break in two and push the button off the screen. */
@@ -852,7 +854,7 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .footer-side p+p{margin-top:4px}
 .footer-side a{display:inline-block;padding-block:8px;margin-block:-4px;color:var(--paper);overflow-wrap:anywhere}
 
-@media(max-width:1180px){.header-role{visibility:hidden}}
+@media(max-width:1180px){.header-role{visibility:hidden}.page-role{display:block}}
 @media(max-width:1000px){.site-nav{gap:16px}.header-role{display:none}.wordmark{margin-right:auto}}
 @media(max-width:900px){
   .part-grid,.part-wide .part-head,.page-head-grid.has-visual,.learn-grid{display:block}

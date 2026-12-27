@@ -165,7 +165,7 @@ function AfterPage() {
 function AboutPage() {
   const { about, caseStory, closing } = site;
   return <main id="tresc" tabIndex="-1">
-    <PageHead title={about.title} lead={about.lead} visual={<img className="page-portrait" src={site.portrait} alt={`${site.name}, portret`} width="880" height="1100" />} />
+    <PageHead title={about.title} role={site.descriptor} lead={about.lead} visual={<img className="page-portrait" src={site.portrait} alt={`${site.name}, portret`} width="880" height="1100" />} />
     <Section id="skad" title={about.background.title} theme="desk"><div className="prose">{about.background.text.map(p => <p key={p}>{p}</p>)}</div></Section>
     {consent.story && <Section id="historia" title={caseStory.title}><div className="prose">{caseStory.full.map(p => <p key={p}>{p}</p>)}</div></Section>}
     <Section id="jak" title={about.how.title}><Rows items={about.how.items} /></Section>
