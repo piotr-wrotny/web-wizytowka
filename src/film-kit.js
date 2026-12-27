@@ -1,5 +1,6 @@
 // The drawing kit of the story: pencil on cut-out paper (rough.js), shared by the film on wide screens (film.js) and the
-// frames of the story on a phone (film-phone.js). Every shape is sketched twice so the line can "boil".
+// frames of the story on a phone (film-phone.js). Every shape is one sure pencil line (founder, 2026-12-27: tidier; until
+// then each was sketched twice and the two drawings alternated, so the line "boiled").
 import rough from 'roughjs';
 
 export const NS = 'http://www.w3.org/2000/svg';
@@ -28,21 +29,17 @@ export function kit(svg) {
   const rc = rough.svg(svg);
   let seed = 7;
 
-  /* One sketched shape: a paper-coloured cut-out with a pencil outline and, if asked, pencil hatching over it. Drawn twice with
-     different hands; the two drawings alternate a few times a second. */
-  function sketch(parent, d, { fill = C.paper, stroke = C.ink, width = 1.9, hatch, gap = 5, angle = -41, weight = 1.1, rough: r = 1.1, still = false } = {}) {
+  /* One sketched shape: a paper-coloured cut-out with a pencil outline and, if asked, pencil hatching over it. One line of
+     a steady width, drawn once by a sure hand: a little bowed, never doubled, and it does not move. The hatching is even. */
+  function sketch(parent, d, { fill = C.paper, stroke = C.ink, width = 1.9, hatch, gap = 5, angle = -41, weight = 1.1, rough: r = .5 } = {}) {
     const g = group(parent);
-    const id = seed += 2;
-    for (const b of still ? [0] : [0, 1]) {
-      const frame = group(g, still ? {} : { class: `b${b}` });
-      const base = { roughness: r, bowing: 1.1, seed: id + b, preserveVertices: true };
-      if (fill || stroke) frame.appendChild(rc.path(d, { ...base, fill: fill || undefined, fillStyle: 'solid', stroke: stroke || 'none', strokeWidth: width }));
-      if (hatch) frame.appendChild(rc.path(d, { ...base, stroke: 'none', fill: hatch, fillStyle: 'hachure', hachureGap: gap, hachureAngle: angle, fillWeight: weight }));
-    }
+    const base = { roughness: r, bowing: .7, seed: seed += 2, preserveVertices: true, disableMultiStroke: true, disableMultiStrokeFill: true };
+    if (fill || stroke) g.appendChild(rc.path(d, { ...base, fill: fill || undefined, fillStyle: 'solid', stroke: stroke || 'none', strokeWidth: width + .2 }));
+    if (hatch) g.appendChild(rc.path(d, { ...base, roughness: r * .7, stroke: 'none', fill: hatch, fillStyle: 'hachure', hachureGap: gap, hachureAngle: angle, fillWeight: weight }));
     return g;
   }
-  const stroke = (parent, d, color = C.ink, width = 1.9, still = false) => sketch(parent, d, { fill: null, stroke: color, width, still });
-  const shade = (parent, cx, cy, rx) => { const g = sketch(parent, `M${cx - rx} ${cy}Q${cx} ${cy - 12} ${cx + rx} ${cy}Q${cx} ${cy + 12} ${cx - rx} ${cy}Z`, { fill: null, stroke: null, hatch: C.ink, gap: 4, angle: -20, weight: 1, still: true }); g.setAttribute('opacity', '.3'); return g; };
+  const stroke = (parent, d, color = C.ink, width = 1.9) => sketch(parent, d, { fill: null, stroke: color, width });
+  const shade = (parent, cx, cy, rx) => { const g = sketch(parent, `M${cx - rx} ${cy}Q${cx} ${cy - 12} ${cx + rx} ${cy}Q${cx} ${cy + 12} ${cx - rx} ${cy}Z`, { fill: null, stroke: null, hatch: C.ink, gap: 4, angle: -20, weight: 1 }); g.setAttribute('opacity', '.3'); return g; };
 
   const tickMark = (parent, x, y, k = 1, color = C.blue) => el('path', { d: `M${x} ${y + 1 * k}L${x + 9 * k} ${y + 11 * k}L${x + 26 * k} ${y - 12 * k}`, fill: 'none', stroke: color, 'stroke-width': 3.4 * Math.sqrt(k), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 }, parent);
   /* The pencil's verdict beside a row of the opinion, by the order of the rows: do it now (a blue tick), put it off (a clock
@@ -59,9 +56,9 @@ export function kit(svg) {
   function pencil(parent, k = 1) {
     const g = group(parent);
     const inner = group(g, { transform: `scale(${k})` });
-    sketch(inner, rrect(-3.2, -33, 6.4, 25, 1.5), { fill: C.blue, width: 1, still: true });
-    sketch(inner, poly([[-3.2, -8.5], [3.2, -8.5], [0, 0]]), { width: 1, still: true });
-    sketch(inner, poly([[-1.2, -3.2], [1.2, -3.2], [0, 0]]), { fill: C.ink, stroke: null, still: true });
+    sketch(inner, rrect(-3.2, -33, 6.4, 25, 1.5), { fill: C.blue, width: 1 });
+    sketch(inner, poly([[-3.2, -8.5], [3.2, -8.5], [0, 0]]), { width: 1 });
+    sketch(inner, poly([[-1.2, -3.2], [1.2, -3.2], [0, 0]]), { fill: C.ink, stroke: null });
     return g;
   }
   /* The rings of a notebook along the top edge of a sheet w wide: it is a page of notes, not a slide. */
@@ -69,8 +66,8 @@ export function kit(svg) {
     const count = Math.floor((w - 36) / step), x0 = (w - count * step) / 2;
     for (let i = 0; i <= count; i++) {
       const x = x0 + i * step;
-      sketch(parent, circle(x, 9, 2.6), { fill: C.line, stroke: null, still: true });
-      stroke(parent, `M${x - 2.5} 10Q${x - 6} -9 ${x} -9Q${x + 6} -9 ${x + 2.5} 10`, C.ink, 1.5, true);
+      sketch(parent, circle(x, 9, 2.6), { fill: C.line, stroke: null });
+      stroke(parent, `M${x - 2.5} 10Q${x - 6} -9 ${x} -9Q${x + 6} -9 ${x + 2.5} 10`, C.ink, 1.5);
     }
   }
   /* The advisor listens: a notebook in one hand, a pencil in the other. The caller says where his arms would be without
@@ -81,7 +78,7 @@ export function kit(svg) {
     person.g.insertBefore(pad, person.arms[0].parentNode);
     sketch(pad, rrect(-19, -25, 38, 50, 2), { width: 1.4 });
     sketch(pad, rrect(-19, -25, 38, 8, 2), { hatch: C.ink, gap: 2, width: 1.2 });
-    const marks = [[-8, 9], [2, 12], [12, 6]].map(([y, to]) => stroke(pad, `M-12 ${y}L${to} ${y}`, C.ink, 1.4, true));
+    const marks = [[-8, 9], [2, 12], [12, 6]].map(([y, to]) => stroke(pad, `M-12 ${y}L${to} ${y}`, C.ink, 1.4));
     const pen = pencil(person.g, .8);
     const rad = Math.PI / 180;
     let at = [0, -128];
@@ -123,8 +120,8 @@ export function kit(svg) {
     // The advisor wears a shirt, collar open and no tie: collar points, a placket down the front and its buttons.
     if (beard) {
       [-1, 1].forEach(side => sketch(g, poly([[side * 13, -194], [side * 2, -177], [side * 17, -171]]), { ...cloth, width: 1.3 }));
-      stroke(g, 'M0 -176L0 -92', C.ink, 1.2, true);
-      for (const y of [-160, -138, -116]) sketch(g, circle(0, y, 2.2), { width: 1, still: true });
+      stroke(g, 'M0 -176L0 -92', C.ink, 1.2);
+      for (const y of [-160, -138, -116]) sketch(g, circle(0, y, 2.2), { width: 1 });
     }
     const head = group(group(g, { transform: 'translate(0 -224)' }));
     const ink = { hatch: C.ink, gap: 2.4, angle: 20, weight: 1.3 };
@@ -194,21 +191,22 @@ export function kit(svg) {
   function sheet(parent, w, h, title, tag) {
     const g = group(parent);
     sketch(g, rrect(0, 0, w, h, 4), { width: 1.7 });
-    stroke(g, `M2 46L${w - 2} 46`, C.line, 1.4, true);
-    label(g, title, 22, 29, `font:500 14px ${SANS};fill:${C.ink}`);
-    if (tag) label(g, tag, w - 22, 29, `font:500 14px ${SANS};fill:${C.soft}`, { 'text-anchor': 'end' });
+    stroke(g, `M2 46L${w - 2} 46`, C.line, 1.4);
+    label(g, title, 22, 30, `font:600 17px ${SANS};fill:${C.ink}`);
+    if (tag) label(g, tag, w - 22, 30, `font:500 15px ${SANS};fill:${C.soft}`, { 'text-anchor': 'end' });
     return g;
   }
   /* A speech bubble; the origin is the tip of its tail, at the bottom left (or at the bottom right, mirrored). */
-  function speech(parent, text, mirrored = false) {
+  function speech(parent, text, mirrored = false, t = 34) {
     const g = group(parent, { visibility: 'hidden' });
     measure.font = `italic 30px ${SERIF}`;
     const w = Math.ceil(measure.measureText(text).width) + 56;
-    const inner = group(g, { transform: `translate(${mirrored ? 36 - w : -36} -128)` });
+    // t: how far along the body the tail stands, so a bubble can keep inside the picture and still point at its speaker.
+    const inner = group(g, { transform: `translate(${mirrored ? t + 2 - w : -t - 2} -128)` });
     const x = v => (mirrored ? w - v : v);
-    sketch(inner, poly([[x(44), 80], [x(34), 126], [x(104), 80]]), { width: 1.6 });
+    sketch(inner, poly([[x(t + 10), 80], [x(t), 126], [x(t + 70), 80]]), { width: 1.6 });
     sketch(inner, rrect(0, 0, w, 84, 26), { width: 1.6 });
-    sketch(inner, poly([[x(47), 78], [x(40), 112], [x(98), 78]]), { stroke: null, still: true });
+    sketch(inner, poly([[x(t + 13), 78], [x(t + 6), 112], [x(t + 64), 78]]), { stroke: null });
     label(inner, text, w / 2, 43, `font:italic 30px ${SERIF};fill:${C.ink}`, { 'text-anchor': 'middle', 'dominant-baseline': 'central' });
     return g;
   }
@@ -217,7 +215,7 @@ export function kit(svg) {
     sketch(bed, rrect(236, 268, 132, 132, 5), { fill: C.blueSoft, hatch: C.blue, gap: 7, angle: 40, weight: .8 });
     stroke(bed, 'M302 270L302 398M238 334L366 334', C.ink, 1.5);
     sketch(bed, 'M322 288A17 17 0 1 0 344 312A13 13 0 1 1 322 288Z', { width: 1.2 });
-    for (const [x, y] of [[262, 296], [280, 362], [348, 366], [256, 318]]) sketch(bed, circle(x, y, 2.6), { width: 1, still: true });
+    for (const [x, y] of [[262, 296], [280, 362], [348, 366], [256, 318]]) sketch(bed, circle(x, y, 2.6), { width: 1 });
     shade(bed, 250, 643, 215);
     sketch(bed, rrect(84, 612, 14, 30, 3), { hatch: C.soft, gap: 3 });
     sketch(bed, rrect(404, 612, 14, 30, 3), { hatch: C.soft, gap: 3 });
@@ -260,9 +258,9 @@ export function kit(svg) {
   function handset(arm) {
     const g = group(arm, { visibility: 'hidden', transform: 'translate(0 90) rotate(180)' });
     sketch(g, rrect(-12, -7, 24, 44, 5), { hatch: C.ink, gap: 1.8, width: 1.5 });
-    sketch(g, rrect(-9, -1, 18, 30, 2), { fill: C.blueSoft, stroke: C.ink, width: 1, still: true });
-    stroke(g, 'M-4 -4L4 -4', C.paper, 1.6, true);
-    sketch(g, circle(0, 33, 1.6), { fill: C.paper, stroke: null, still: true });
+    sketch(g, rrect(-9, -1, 18, 30, 2), { fill: C.blueSoft, stroke: C.ink, width: 1 });
+    stroke(g, 'M-4 -4L4 -4', C.paper, 1.6);
+    sketch(g, circle(0, 33, 1.6), { fill: C.paper, stroke: null });
     return g;
   }
   /* Closed, the opinion is a book (its cover wording comes with the content). A real one: a back cover, a block of pages, a
@@ -275,8 +273,8 @@ export function kit(svg) {
     sketch(cover, poly([[176, COVER[1] + 6], [196, COVER[1] + 6], [196, COVER[1] + 44], [186, COVER[1] + 34], [176, COVER[1] + 44]]), { fill: C.blue, width: 1.1 });
     sketch(cover, rrect(0, 0, COVER[0], COVER[1], 5), { width: 2 });
     sketch(cover, rrect(0, 0, 32, COVER[1], 4), { fill: C.blueSoft, hatch: C.blue, gap: 5, angle: 70, weight: 1 });
-    stroke(cover, `M54 96L${COVER[0] - 22} 96`, C.ink, 1.4, true);
-    stroke(cover, `M54 ${COVER[1] - 24}L${COVER[0] - 22} ${COVER[1] - 24}`, C.line, 1.2, true);
+    stroke(cover, `M54 96L${COVER[0] - 22} 96`, C.ink, 1.4);
+    stroke(cover, `M54 ${COVER[1] - 24}L${COVER[0] - 22} ${COVER[1] - 24}`, C.line, 1.2);
     // The title is fitted to the cover, whatever the words are.
     ending.book.forEach((line, k) => {
       const base = k ? 25 : 33, font = size => `${k ? 'italic' : '600'} ${size}px ${SERIF}`;

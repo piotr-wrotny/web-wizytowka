@@ -114,7 +114,7 @@ function AuditPage() {
 /* ------------------------------------------------------------------ /przykladowa-opinia/ */
 function SamplePage() {
   const { sample, closing } = site;
-  // The full opinion opens with "Już możecie"; the assessment of one matter and the film keep the three rubrics.
+  // The full opinion opens with "Już możecie" (so does the one in the film); the assessment of one matter keeps three rubrics.
   const marks = ['tick', ...verdictMarks];
   const page = <a className="sheet opinion-page" href={sample.file}><img src={sample.image} alt={sample.imageAlt} width="1100" height="1556" /></a>;
   const open = <Button href={sample.file}>{sample.fileLabel}</Button>;

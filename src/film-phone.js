@@ -41,13 +41,13 @@ function pose(person, S, time) {
     const side = i ? -1 : 1;
     const swing = walking ? -stride * 14 * (i ? (1 - reach) * (1 - hold) : 1) : 0;
     const acting = i
-      ? -reach * 76 - decide * 168 * (1 - call) - startle * 30 - call * 152 - hold * 150 - cheer * (1 - hold) * 128 - (S.wave || 0) * (150 + Math.sin(time * 9) * 14)
-      : decide * 10 + startle * 30 + cheer * (128 + Math.sin(time * 6 + 2) * 10) + (S.give || 0) * 62;
+      ? -reach * 76 - decide * 168 * (1 - call) - startle * 30 - call * 179 - hold * 150 - cheer * (1 - hold) * 164 - (S.wave || 0) * (150 + Math.sin(time * 9) * 14)
+      : decide * 10 + startle * 30 + cheer * (164 + Math.sin(time * 6 + 2) * 6) + (S.give || 0) * 62;
     return side * (7 + panic * (150 + Math.sin(time * 13 + i) * 9)) + acting + swing;
   });
   // Whoever carries the notebook (the advisor) holds it and the pencil in front of him while he listens.
   if (person.notes) person.notes.pose(turns[0], turns[1], S.listen || 0, S.write || 0, time, S.written, S.gone);
-  else person.arms.forEach((arm, i) => set(arm, `rotate(${n(turns[i])}) scale(1 ${n(i ? lerp(1, .58, call) : 1)})`));
+  else person.arms.forEach((arm, i) => set(arm, `rotate(${n(turns[i])}) scale(1 ${n(i ? lerp(1, .54, call) : 1)})`));
 }
 
 /* Text on a phone frame is set larger than in the film: a frame 600 wide is about 340 px on the screen, so a 28 px font
@@ -70,7 +70,7 @@ function bubble(k, parent, text, sx, tipY, bodyY, W = 600) {
   const tx = Math.min(Math.max(sx, x + 40), x + w - 40);
   k.sketch(g, poly([[tx - 16, bodyY + h - 6], [sx, tipY], [tx + 16, bodyY + h - 6]]), { width: 1.6 });
   k.sketch(g, rrect(x, bodyY, w, h, 26), { width: 1.6 });
-  k.sketch(g, poly([[tx - 13, bodyY + h - 9], [tx + 13, bodyY + h - 9], [lerp(tx, sx, .12), bodyY + h + 8]]), { stroke: null, still: true });
+  k.sketch(g, poly([[tx - 13, bodyY + h - 9], [tx + 13, bodyY + h - 9], [lerp(tx, sx, .12), bodyY + h + 8]]), { stroke: null });
   k.label(g, text, x + w / 2, bodyY + 43, `font:italic 30px ${SERIF};fill:${C.ink}`, { 'text-anchor': 'middle', 'dominant-baseline': 'central' });
   return { g, tip: [sx, tipY] };
 }
@@ -83,7 +83,7 @@ function paperSheet(k, parent, w, title, tag) {
   k.measure.font = `500 24px ${SANS}`;
   const one = !tag || k.measure.measureText(`${title}    ${tag}`).width < w - 44;
   const bar = one ? 56 : 92;
-  k.stroke(g, `M2 ${bar}L${w - 2} ${bar}`, C.line, 1.4, true);
+  k.stroke(g, `M2 ${bar}L${w - 2} ${bar}`, C.line, 1.4);
   k.label(g, title, 22, 37, `font:500 24px ${SANS};fill:${C.ink}`);
   if (tag) k.label(g, tag, one ? w - 22 : 22, one ? 37 : 72, `font:500 24px ${SANS};fill:${C.soft}`, one ? { 'text-anchor': 'end' } : {});
   return { g, bar, close: h => k.sketch(back, rrect(0, 0, w, h, 4), { width: 1.7 }) };
@@ -212,7 +212,7 @@ const SCENES = {
       const caller = k.figure(group(group(vig, { 'clip-path': 'url(#kadr-vig)' }), { transform: `translate(${VIG[0]} ${VIG[1] + 210}) scale(1.04)` }), { beard: true, smile: true, cloth: BLUE });
       caller.legGroup.forEach(leg => leg.setAttribute('visibility', 'hidden'));
       k.handset(caller.arms[0]).setAttribute('visibility', 'visible');
-      caller.arms[0].setAttribute('transform', 'rotate(154) scale(1 .58)');
+      caller.arms[0].setAttribute('transform', 'rotate(186) scale(1 .54)');
       caller.arms[1].setAttribute('transform', 'rotate(-7)');
       set(caller.face, 'translate(-5 1)');
       k.stroke(vig, circle(...VIG), C.ink, 2.6);
@@ -224,7 +224,8 @@ const SCENES = {
         const w = Math.ceil(Math.max(...lines.map(line => k.measure.measureText(line).width))) + 92, h = 26 + lines.length * 34;
         k.sketch(g, rrect(0, -h / 2, w, h, Math.min(30, h / 2)), { width: 1.6 });
         lines.forEach((line, j) => k.label(g, line, 66, (j - (lines.length - 1) / 2) * 34, `font:italic 28px ${SERIF};fill:${C.ink}`, { 'dominant-baseline': 'central' }));
-        return { g, y: 70 + i * 96, tick: k.tickMark(g, 22, 0, .95) };
+        // They are the advisor's questions: they stand on his side of the frame, flush with its right edge.
+        return { g, x: 588 - w, y: 70 + i * 96, tick: k.tickMark(g, 22, 0, .95) };
       });
       const S = { mx: 170, my: 722, faceX: 0, decide: 0, call: 0, smile: 0, say: 0, vig: 0, q0: 0, q1: 0, q2: 0, t0: 0, t1: 0, t2: 0 };
       const tl = gsap.timeline({ paused: true, defaults: { ease: 'sine.inOut' } });
@@ -250,10 +251,10 @@ const SCENES = {
           grow(vig, VIG, S.vig);
           caller.eyes.forEach(eye => eye.setAttribute('ry', n(3.3 * blink(time, 5))));
           grow(thought.g, thought.tip, S.say);
-          pills.forEach(({ g, y, tick }, i) => {
+          pills.forEach(({ g, x, y, tick }, i) => {
             const on = S[`q${i}`];
             show(g, on > .001);
-            set(g, `translate(24 ${y}) scale(${n(Math.max(.0001, on))})`);
+            set(g, `translate(${x} ${y}) scale(${n(Math.max(.0001, on))})`);
             tick.setAttribute('stroke-dashoffset', n(1 - S[`t${i}`]));
           });
         },
@@ -282,7 +283,7 @@ const SCENES = {
         const reveal = el('rect', { x: 56, y: rowY(i) - 22, width: 0, height: 44 }, el('clipPath', { id: `kadr-row${i}` }, defs));
         k.measure.font = `600 26px ${SANS}`;
         const size = Math.min(26, 26 * (SW - 58 - 22) / k.measure.measureText(task).width), width = k.measure.measureText(task).width * size / 26;
-        k.stroke(row, `M22 ${rowY(i) - 24}L${SW - 22} ${rowY(i) - 24}`, C.line, 1, true);
+        k.stroke(row, `M22 ${rowY(i) - 24}L${SW - 22} ${rowY(i) - 24}`, C.line, 1);
         k.label(row, String(i + 1), 24, rowY(i), `font:500 28px ${SERIF};fill:${C.blue}`, { 'dominant-baseline': 'central' });
         k.label(row, task, 58, rowY(i), `font:600 ${n(size)}px ${SANS};fill:${C.ink}`, { 'dominant-baseline': 'central', 'clip-path': `url(#kadr-row${i})` });
         return { row, reveal, width };
@@ -306,7 +307,7 @@ const SCENES = {
       const cover = group(world, { visibility: 'hidden' });
       const { COVER, coverSeal } = k.drawBook(cover, content.ending);
       coverSeal.parentNode.setAttribute('visibility', 'hidden');
-      const S = { say0: 0, say1: 0, say2: 0, say3: 0, r0: 0, r1: 0, r2: 0, bind: 0, bk: 0, take: 0, left: 0 };
+      const S = { say0: 0, say1: 0, say2: 0, say3: 0, r0: 0, r1: 0, r2: 0, bind: 0, bk: 0, pass: 0, take: 0, left: 0 };
       const tl = gsap.timeline({ paused: true, defaults: { ease: 'sine.inOut' } });
       const at = (t, d, vars, target = S) => tl.to(target, { duration: d, ...vars }, t);
       at(.3, .4, { listen: 1 }, V);
@@ -319,17 +320,20 @@ const SCENES = {
         at(t0 + 1.75, .2, { [`say${i + 1}`]: 0 });
       });
       // The finished page is held; then it folds back into the notebook, and the notebook is the book the advisor hands over.
-      at(9.6, .8, { bind: 1 });
-      at(10.2, .3, { listen: 0 }, V);
-      at(10.2, .35, { give: 1 }, V);
-      at(10.4, .3, { bk: 1, ease: pop });
+      // The change is seen, in one place: the page comes down into the notebook, the notebook grows into the book, and only
+      // then does he hold it out.
+      at(9.6, .7, { bind: 1 });
+      at(10.1, .3, { bk: 1, ease: pop });
+      at(10.5, .3, { listen: 0 }, V);
+      at(10.5, .35, { give: 1 }, V);
+      at(10.5, .35, { pass: 1 });
       at(11.0, .5, { take: 1 });
       at(11.0, .5, { hold: 1, smile: 1 }, H);
       at(11.1, .3, { give: 0, wave: 1, left: 1 }, V);
       at(11.8, 1.2, { mx: 700, walk: 1, wave: 0 }, V);
       at(13.4, .01, {});
       // Where the book is: in the advisor's hand, then held up in the hero's.
-      const giveAt = [xs[4] - 120 * K, GROUND - 156 * K], holdAt = [xs[3] + 82 * K, GROUND - 330 * K];
+      const giveAt = [xs[4] - 96 * K, GROUND - 156 * K], holdAt = [xs[3] + 82 * K, GROUND - 330 * K];
       return {
         tl,
         render(time) {
@@ -338,7 +342,7 @@ const SCENES = {
           const line = [0, 1, 2].findIndex(i => S[`r${i}`] > 0 && S[`r${i}`] < 1);
           V.write = line < 0 ? 0 : pulse(S[`r${line}`], 0, 1);
           V.written = [S.r0, S.r1, S.r2];
-          V.gone = S.bk > .2;
+          V.gone = S.bk > .5;
           V.faceX = S.left ? (V.wave ? 3 : 5) : -5 - Math.min(1, heard);
           V.faceY = V.listen * (heard * (1 - V.write) * (.5 + .5 * Math.sin(time * 5.2)) * 2.4 + V.write * 4);
           P.forEach((p, i) => { if (i < 4) p.faceX = speaker >= 0 && speaker !== i && xs[speaker] < p.mx ? -5 : 5; });
@@ -350,14 +354,14 @@ const SCENES = {
           });
           show(writer, line >= 0);
           if (line >= 0) set(writer, `translate(${n(62 + S[`r${line}`] * rows[line].width + Math.sin(time * 27) * 2.5)} ${n(rowY(line) + 8 - Math.abs(Math.sin(time * 27)) * 4)}) rotate(140)`);
-          // The page folds back towards the notebook in his hands, small and gone before it reaches him; then the book.
+          // The page folds back into the notebook in his hands; there the notebook becomes the book.
           const u = S.bind, pad = [V.mx + advisor.notes.at()[0] * K, GROUND + advisor.notes.at()[1] * K];
           show(slide, u < .999);
-          slide.setAttribute('opacity', n(1 - seg(u, .45, .8)));
+          slide.setAttribute('opacity', n(1 - seg(u, .8, 1)));
           set(slide, `translate(${n(lerp(slideAt[0], pad[0], u))} ${n(lerp(slideAt[1], pad[1], u * u) - Math.sin(u * Math.PI) * 30)}) rotate(${n(lerp(-1.2, -7, u))}) scale(${n(lerp(1, .1, u))}) translate(${-SW / 2} ${-SH / 2})`);
-          const bx = lerp(giveAt[0], holdAt[0], S.take), by = lerp(giveAt[1], holdAt[1], S.take);
+          const bx = lerp(lerp(pad[0], giveAt[0], S.pass), holdAt[0], S.take), by = lerp(lerp(pad[1], giveAt[1], S.pass), holdAt[1], S.take);
           show(cover, S.bk > .001);
-          set(cover, `translate(${n(bx)} ${n(by)}) rotate(${n(lerp(4, -3, S.take))}) scale(${n(Math.max(.0001, S.bk) * .26)}) translate(${-COVER[0] / 2} ${-COVER[1] / 2})`);
+          set(cover, `translate(${n(bx)} ${n(by)}) rotate(${n(lerp(-7, lerp(4, -3, S.take), S.pass))}) scale(${n(Math.max(.0001, S.bk) * .26)}) translate(${-COVER[0] / 2} ${-COVER[1] / 2})`);
         },
       };
     },
@@ -366,10 +370,10 @@ const SCENES = {
   // The better world. The opinion open on its verdict (a labelled example), marked row by row and sealed in green;
   // it closes into the book, which comes to the hero's raised hand, and his team celebrates around him.
   koniec: {
-    view: [600, 750],
+    view: [600, 860],
     build({ svg, k, content }) {
       const world = group(svg);
-      const GROUND = 735, K = .7, HEAD = GROUND - 262 * K;
+      const GROUND = 845, K = .7, HEAD = GROUND - 262 * K;
       const { ending, team: lines } = content;
       const xs = [92, 196, 318, 492];
       // The team stays off the stage while the open opinion fills it: documents never cover the figures.
@@ -380,19 +384,21 @@ const SCENES = {
       const people = [team[0], team[1], hero, team[2]];
       const P = xs.map((x, i) => ({ id: i, mx: x, my: GROUND, k: K * [.95, .97, 1, .92][i], smile: i === 2 ? 0 : 1, faceX: x < 318 ? 5 : -5, hold: 0, cheer: 0, bob: 0 }));
       const H = P[2];
-      const says = [bubble(k, world, lines[0], xs[0], HEAD - 8, 180), bubble(k, world, lines[1], xs[3], HEAD - 8, 296)];
-      // The opinion, open on its verdict: now (a tick), put off (a clock), do not buy (a red cross).
+      const says = [bubble(k, world, lines[0], xs[0], HEAD - 8, 290), bubble(k, world, lines[1], xs[3], HEAD - 8, 406)];
+      // The opinion, open on its verdict: you already may (a blue tick and a blue label, since 2026-12-27), now (a tick),
+      // put off (a clock), do not buy (a red cross). Four groups need a taller frame than the others have.
       const comp = group(world);
       const CW = 548, sheet = paperSheet(k, comp, CW, ending.title, ending.label);
       k.label(comp, ending.part, 22, sheet.bar + 38, `font:500 24px ${SANS};letter-spacing:.04em;fill:${C.soft}`);
       let y = sheet.bar + 78;
+      const extra = ending.rows.length - 3;
       const ticks = ending.rows.map((row, i) => {
         const text = k.wrap(row.text, `28px ${SERIF}`, CW - 88), from = y;
-        k.label(comp, row.label, 66, from + 12, `font:700 27px ${SANS};fill:${C.ink}`, { 'dominant-baseline': 'central' });
+        k.label(comp, row.label, 66, from + 12, `font:700 27px ${SANS};fill:${i < extra ? C.blue : C.ink}`, { 'dominant-baseline': 'central' });
         text.forEach((line, j) => k.label(comp, line, 66, from + 48 + j * 34, `font:28px ${SERIF};fill:${C.ink}`, { 'dominant-baseline': 'central' }));
         y += 48 + text.length * 34 + 16;
-        if (i < ending.rows.length - 1) k.stroke(comp, `M22 ${y - 12}L${CW - 22} ${y - 12}`, C.line, 1, true);
-        return k.verdictMark(comp, 22, from + 12, Math.min(i, 2));
+        if (i < ending.rows.length - 1) k.stroke(comp, `M22 ${y - 12}L${CW - 22} ${y - 12}`, C.line, 1);
+        return k.verdictMark(comp, 22, from + 12, Math.max(0, i - extra));
       });
       const CH = y + 58;
       sheet.close(CH);
@@ -400,11 +406,11 @@ const SCENES = {
       const compAt = [300, 20 + CH / 2];
       const cover = group(world, { visibility: 'hidden' });
       const { COVER, coverSeal } = k.drawBook(cover, ending);
-      const S = { comp: 0, c0: 0, c1: 0, c2: 0, seal: 0, close: 0, crowd: 0, bk: 0, take: 0, b0: 0, b1: 0, cheer: 0 };
+      const S = { comp: 0, c0: 0, c1: 0, c2: 0, c3: 0, seal: 0, close: 0, crowd: 0, bk: 0, take: 0, b0: 0, b1: 0, cheer: 0 };
       const tl = gsap.timeline({ paused: true, defaults: { ease: 'sine.inOut' } });
       const at = (t, d, vars, target = S) => tl.to(target, { duration: d, ...vars }, t);
       at(.2, .5, { comp: 1, ease: 'power2.out' });
-      [0, 1, 2].forEach(i => at(1.0 + i * .6, .35, { [`c${i}`]: 1, ease: 'none' }));
+      ticks.forEach((_, i) => at(1.0 + i * 1.8 / ticks.length, .35, { [`c${i}`]: 1, ease: 'none' }));
       at(2.9, .35, { seal: 1, ease: 'back.out(2.6)' });
       // The sealed opinion is held before it closes into the book.
       at(4.7, .5, { close: 1, ease: 'power2.in' });
@@ -436,8 +442,8 @@ const SCENES = {
           const shut = S.close, open = S.comp * (1 - shut);
           show(comp, open > .001);
           comp.setAttribute('opacity', n(Math.min(1, S.comp * 2) * (1 - seg(shut, .5, 1))));
-          set(comp, `translate(${n(compAt[0])} ${n(lerp(compAt[1], 470, shut))}) scale(${n(lerp(lerp(.92, 1, S.comp), .2, shut))}) translate(${-CW / 2} ${-CH / 2})`);
-          const bx = lerp(300, holdAt[0], S.take), by = lerp(470, holdAt[1], S.take);
+          set(comp, `translate(${n(compAt[0])} ${n(lerp(compAt[1], 580, shut))}) scale(${n(lerp(lerp(.92, 1, S.comp), .2, shut))}) translate(${-CW / 2} ${-CH / 2})`);
+          const bx = lerp(300, holdAt[0], S.take), by = lerp(580, holdAt[1], S.take);
           show(cover, S.bk > .001);
           set(cover, `translate(${n(bx)} ${n(by)}) rotate(${n(lerp(0, -4, S.take))}) scale(${n(Math.max(.0001, S.bk) * lerp(.5, .4, S.take))}) translate(${-COVER[0] / 2} ${-COVER[1] / 2})`);
         },
@@ -449,7 +455,7 @@ const SCENES = {
 let current = null;          // one player at a time: a new one stops the one before (React may start two)
 
 /* The player: builds each frame when it comes near, plays it when it is mostly on the screen, pauses it when it is not.
-   One ticker for all of them, and only while a frame is on the screen; only that frame's pencil line "boils". */
+   One ticker for all of them, and only while a frame is on the screen. */
 export async function startPhoneFilm({ slots, content }) {
   current?.stop?.();
   const token = {};
@@ -458,7 +464,7 @@ export async function startPhoneFilm({ slots, content }) {
   if (current !== token) return () => {};
   const frames = slots.map(slot => ({ slot, name: slot.dataset.kadr, scene: null, svg: null, ratio: 0 })).filter(f => SCENES[f.name]);
   const start = performance.now();
-  let boil = 0, boilAt = 0, ticking = false;
+  let ticking = false;
   const section = slot => slot.closest('section') || slot.parentElement;
 
   let dead = false;
@@ -475,12 +481,9 @@ export async function startPhoneFilm({ slots, content }) {
   }
   function tick() {
     const now = performance.now(), time = (now - start) / 1000;
-    const flip = now - boilAt > 240;
-    if (flip) { boilAt = now; boil ^= 1; }
     for (const frame of frames) {
       if (!frame.scene || frame.ratio <= 0) continue;
       frame.scene.render(time);
-      if (flip) frame.svg.classList.toggle('boil', !!boil);
     }
   }
   function sync() {
@@ -506,7 +509,7 @@ export async function startPhoneFilm({ slots, content }) {
     }
     sync();
   }, { threshold: [0, .3, .6, 1] });
-  const debug = (name, t) => { const f = frames.find(x => x.name === name); build(f); f.scene.tl.pause().seek(t, false); f.scene.render(t); f.svg.classList.toggle('boil'); return f.scene.tl.duration(); };
+  const debug = (name, t) => { const f = frames.find(x => x.name === name); build(f); f.scene.tl.pause().seek(t, false); f.scene.render(t); return f.scene.tl.duration(); };
   // Only a slot with a frame to draw is shown, and only its screen gives up its flat sheet (see the stylesheet).
   frames.forEach(frame => { frame.slot.dataset.on = ''; near.observe(frame.slot); seen.observe(frame.slot); });
   // While developing: show any frame at any second, without waiting for the clock (window.__kadr('lodowka', 4)).

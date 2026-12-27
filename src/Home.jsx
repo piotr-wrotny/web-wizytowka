@@ -4,6 +4,9 @@ import { consent } from './content/site';
 import { site, Mark, Note, TextLink, Talk, Words, Underline, Section, Rows, Sources, Closing, verdictMarks } from './ui';
 import { useScenes } from './scenes';
 
+// The opinion of the story opens with "Już możecie", as the sample opinion does: a tick, like "Teraz".
+const endingMarks = ['tick', ...verdictMarks];
+
 /* A paper from the market: an offer, a newsletter, an invitation, a note. Illustrative, written for this page. In the story
    the red pencil asks the question the paper leaves out. */
 function Paper({ paper, index, query = false }) {
@@ -77,7 +80,7 @@ function Story() {
     {scene('koniec', 'desk', 4, story.ending, <div className="sheet flow-sheet">
       <div className="sheet-bar"><p>{story.ending.sheet.title}</p><p>{story.ending.sheet.label}</p></div>
       <p className="sheet-part-title">{story.ending.sheet.part}</p>
-      <dl className="fs-card rec">{story.ending.rows.map((row, i) => <div key={row.label}><dt className={`verdict-${verdictMarks[i]}`}><Mark kind={verdictMarks[i]} />{row.label}</dt><dd>{row.text}</dd></div>)}</dl>
+      <dl className="fs-card rec">{story.ending.rows.map((row, i) => <div key={row.label}><dt className={`verdict-${endingMarks[i]}`}><Mark kind={endingMarks[i]} />{row.label}</dt><dd>{row.text}</dd></div>)}</dl>
     </div>, <p className="story-go"><a className="btn btn-go" href={site.talk.href} onClick={fromStory}><span>{site.talk.label}</span><ArrowRight aria-hidden="true" /></a></p>)}
   </div>;
 }

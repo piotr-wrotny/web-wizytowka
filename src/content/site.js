@@ -88,9 +88,11 @@ export const site = {
       title: 'Potem mówię wprost, na piśmie.',
       text: 'Co zrobić teraz, co odłożyć i czego nie kupować. Przy każdym ważnym wniosku piszę, skąd to wiem.',
       action: { label: 'Zobacz przykładową opinię', href: '/przykladowa-opinia/' },
-      // The verdict of the fictional sample opinion (Splot Serwis), shortened.
+      // The verdict of the fictional sample opinion (Splot Serwis), shortened. Like that opinion it opens with what they may
+      // already do (2026-12-27); that row is word for word the one on /przykladowa-opinia/.
       sheet: { title: 'Opinia: Splot Serwis', label: 'Przykład fikcyjny', part: 'Werdykt' },
       rows: [
+        { label: 'Już możecie', text: 'Pisać z AI maile do klientów na firmowym koncie, bez danych osobowych klientów końcowych.' },
         { label: 'Teraz', text: 'Notatki z wizyt do firmowego formularza, nie na prywatne konta AI.' },
         { label: 'Odłożyć', text: 'AI przy prawdziwych protokołach, do czasu wyniku próby.' },
         { label: 'Nie kupować', text: 'Kolejnych miejsc w pakiecie i osobnej aplikacji do protokołów.' },
