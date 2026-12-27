@@ -123,11 +123,11 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   });
   // The page of the advisor's notebook, shown large beside him (never on a figure): what he writes while they speak. Where
   // the book is handed over, and the height of each row of the page.
-  const SLIDE = [320, 216], SLIDE_AT = [1026, 318, 1.19], HANDOVER = [714, 528], rowY = i => 134 + i * 29;
+  const SLIDE = [320, 216], SLIDE_AT = [1032, 318, 1.15], HANDOVER = [702, 528], rowY = i => 134 + i * 29;
   const slide = sheet(top, ...SLIDE, slideContent.title);
   rings(slide, SLIDE[0]);
   // Like a speech bubble, the page has a tail: it points at the notebook in his hands, so it reads as that page seen close.
-  const tail = [(810 - SLIDE_AT[0]) / SLIDE_AT[2] + SLIDE[0] / 2, (506 - SLIDE_AT[1]) / SLIDE_AT[2] + SLIDE[1] / 2];
+  const tail = [(796 - SLIDE_AT[0]) / SLIDE_AT[2] + SLIDE[0] / 2, (506 - SLIDE_AT[1]) / SLIDE_AT[2] + SLIDE[1] / 2];
   sketch(slide, poly([[14, SLIDE[1] - 4], tail, [58, SLIDE[1] - 4]]), { width: 1.6 });
   sketch(slide, poly([[17, SLIDE[1] - 9], [lerp(36, tail[0], .86), lerp(SLIDE[1] - 9, tail[1], .86)], [54, SLIDE[1] - 9]]), { stroke: null });
   wrap(slideContent.heading, `600 22px ${SERIF}`, SLIDE[0] - 44).forEach((line, k) => label(slide, line, 22, 86 + k * 27, `font:600 22px ${SERIF};fill:${C.ink}`));
@@ -175,14 +175,14 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   const lines = [speech(top, talk.ask, true), ...talk.answers.map((text, i) => speech(top, text, i > 1))];
   const bubble = speech(top, say);
   // The first of the two stands over its speaker with the tail under its right part, so both keep inside the picture.
-  const teamBubbles = teamSays.map((text, i) => speech(top, text, i % 2 === 0, i ? 34 : 290));
+  const teamBubbles = teamSays.map((text, i) => speech(top, text, i % 2 === 0, i ? 85 : 290));
 
   // --- The market's papers: a stream of small sheets, and four that can be read.
   // The small sheets belong to the trouble only (founder, 2026-11-28): they stream past and are gone when the shouting stops.
   // Nothing of the market hangs over him afterwards. Until then they gathered into a red cloud that the work quieted part by part.
-  // Tidier since 2026-12-27: fewer of them (16, were 24), each in its own lane, flying level from left to right with a
+  // Tidier since 2026-12-27: fewer of them (22, were 24), each in its own lane, flying level from left to right with a
   // slight sway; they do not tumble. In the market scene the lanes run between and under the four papers.
-  const N = 16;
+  const N = 22;
   const LANES = [[271, 558, 618, 676], [28, 118, 212, 304, 398, 486, 572, 664]];
   const sheets = Array.from({ length: N }, (_, i) => {
     const g = group(swarmLayer);
@@ -257,13 +257,12 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   // Quiet. He walks over to the fridge, slower with every step; the camera closes in and keeps closing.
   at(1.58, .2, { stream: 0 });
   at(1.58, .08, { faceX: 8 });
-  at(1.62, .38, { cs: 1.3, cx: -449, cy: -96 });
+  at(1.62, .38, { cs: .92, cx: 38, cy: 118 });
   at(1.62, .37, { mx: 652, walk: 1, ease: 'sine.out' });
-  // The camera closes in on the fridge, so the bed and the window would be cut by the edge of the picture: they step back
-  // into the dark instead, and are there again when the camera pulls away at the burst.
-  at(1.64, .2, { room: 0 });
+  // The camera closes in only a little (founder, 2026-12-27: the room is never empty): the bed, the window, he and the
+  // fridge all stay whole in the picture, from the market to the end of the storm.
   at(1.7, .3, { hint: .45 });
-  at(2.0, .27, { cs: 1.5, cx: -612, cy: -204, hint: 1, ease: 'none' });
+  at(2.0, .27, { cs: 1.02, cx: 30, cy: 48, hint: 1, ease: 'none' });
   // He reaches; it thumps; he flinches, looks back at us, and reaches again.
   at(2.03, .05, { reach: 1 });
   at(2.09, .012, { thump: 1, ease: 'power2.out' });
@@ -283,7 +282,6 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   at(BURST, .08, { storm: 1, panic: 1 });
   at(BURST, .11, { mx: 556, ease: 'power2.out' });
   at(BURST - .01, .14, { cs: .85, cx: 92, cy: 176, ease: 'power2.out' });
-  at(BURST + .09, .05, { room: 1 });
   at(BURST + .04, .12, { stream: 1 });
   at(BURST + .1, .1, { faceX: 0 });
   H.forEach((h, i) => {
@@ -331,7 +329,7 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   at(4.04, .08, { x: 219, walk: 1, ease: 'sine.out' }, M[0]);
   at(4.046, .08, { x: 345, walk: 1, ease: 'sine.out' }, M[1]);
   at(4.052, .08, { x: 471, walk: 1, ease: 'sine.out' }, M[2]);
-  at(4.085, .08, { x: 786, walk: 1, ease: 'sine.out' }, V);
+  at(4.085, .08, { x: 772, walk: 1, ease: 'sine.out' }, V);
   at(4.15, .02, { meet: 1, faceX: 6 });
   at(4.165, .025, { listen: 1 }, V);
   at(4.172, .03, { slideS: 1, ease: 'back.out(1.2)' });
@@ -589,16 +587,18 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
 
     // Small sheets: a stream from left to right while the trouble lasts. Each keeps to its lane, level, with a slight sway;
     // sheets in one lane fly at one speed, so they never run into each other. When the trouble ends they are gone.
-    const lanes = LANES[T < 2 ? 0 : 1], perLane = N / lanes.length;
+    const lanes = LANES[T < 2 ? 0 : 1], perLane = Math.ceil(N / lanes.length);
     for (let i = 0; i < N; i++) {
       const lane = i % lanes.length, s = rand(i + 99);
       const u = (T * .5 + time * .03 * (.85 + rand(lane + 50) * .3) + Math.floor(i / lanes.length) / perLane + rand(lane) + s * .06) % 1;
-      const fx = -60 + u * 1180, fy = lanes[lane] + Math.sin(u * 7 + i) * 5;
-      const scale = S.stream * (lanes[lane] === 271 ? .8 : .95 + s * .3);
+      // In the storm the lanes loosen: each sheet keeps its own height, size and tilt, so they do not read as columns.
+      const wild = T < 2 ? 0 : 1, q = rand(i + 50);
+      const fx = -60 + ((u + wild * q * .37) % 1) * 1180, fy = lanes[lane] + Math.sin(u * 7 + i) * (5 + wild * 12) + wild * (q - .5) * 64;
+      const scale = S.stream * (lanes[lane] === 271 ? .8 : .95 + s * .3 + wild * (q - .35) * .55);
       // They come out of the picture's own left edge, not out of the column of text.
       show(sheets[i], scale > .01 && fx > -30);
       sheets[i].setAttribute('opacity', n(seg(fx, -30, 70)));
-      set(sheets[i], `translate(${n(fx)} ${n(fy)}) rotate(${n((s - .5) * 14 + Math.sin(u * 11 + i * 2) * 7)}) scale(${n(scale)})`);
+      set(sheets[i], `translate(${n(fx)} ${n(fy)}) rotate(${n((s - .5) * (14 + wild * 36) + Math.sin(u * 11 + i * 2) * (7 + wild * 6))}) scale(${n(scale)})`);
     }
   }
   gsap.ticker.add(tick);
