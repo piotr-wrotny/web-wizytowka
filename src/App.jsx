@@ -96,15 +96,16 @@ function AuditPage() {
       <div className="page-actions"><Talk /><TextLink href={audit.link.href}>{audit.link.label}</TextLink></div>
     </PageHead>
     <Section id="pytania" title={audit.questions.title}><Rows numbered items={audit.questions.items} /></Section>
-    <Section id="przebieg" title={audit.steps.title} theme="desk"><Rows numbered items={audit.steps.items} /></Section>
-    <Section id="czas" title={audit.time.title}><Rows items={audit.time.items} /></Section>
     <Section id="rozmiar" title={audit.size.title} intro={audit.size.text} theme="desk" wide>
       <div className="offers">{audit.size.items.map(item => <article className="sheet offer-sheet" key={item.name}>
         <header><h3>{item.name}</h3><p className="offer-price">{item.price}</p></header>
         <dl className="fs-card">{item.rows.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
       </article>)}</div>
       <div className="prose offers-after">{audit.size.after.map(p => <p key={p}>{p}</p>)}</div>
+      <p className="part-link"><TextLink href={site.talk.href}>{site.talk.label}</TextLink></p>
     </Section>
+    <Section id="przebieg" title={audit.steps.title}><Rows numbered items={audit.steps.items} /></Section>
+    <Section id="czas" title={audit.time.title} theme="desk"><Rows items={audit.time.items} /></Section>
     <Section id="kiedy-nie" title={audit.notNeeded.title} theme="ink"><Rows mark="cross" items={audit.notNeeded.items} /></Section>
     <Closing {...closing} />
   </main>;
