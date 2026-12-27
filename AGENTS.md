@@ -19,7 +19,7 @@ The founder's decisions of 2026-12-27. Where an older entry below says something
 - The sample opinion is fictional and labelled so on the page, on the sheet and in the PDF.
 - Released to production on 2026-12-27 on the founder's word (branch `claude/przekaz-audyt`).
 - Open, for a separate conversation (founder's idea of 2026-12-27, do not build before it): the film branches by the visitor's industry, named in the link he sends (for example `?branza=produkcja`), with a choice of the industry on the page. Typical situations only, never a company's name on the page or in the link.
-- `noindex` stays until the founder accepts the privacy page and asks for Google to be let in.
+- **Open to search engines since 2026-12-27**, on the founder's word ("odblokuj stronę dla google"). Canonical addresses and `sitemap.xml` come from `scripts/prerender.mjs`; only the `workers.dev` address stays `noindex`. The founder has not yet said that he read the privacy page.
 
 ## Content and business rules (history and rules still in force)
 

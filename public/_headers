@@ -1,9 +1,12 @@
 # Cloudflare Workers static assets: nagłówki dla plików serwowanych bezpośrednio z dist/client.
 
 /*
-  X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+# Zapasowy adres workers.dev nie ma się pokazywać w wyszukiwarkach obok piotrwrotny.pl.
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
 
 # Pliki Vite mają hash w nazwie, więc mogą być cache'owane na stałe.
 /assets/*

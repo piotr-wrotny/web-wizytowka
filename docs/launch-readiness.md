@@ -1,6 +1,6 @@
-# Co zostało przed odblokowaniem Google
+# Co zostało do zrobienia
 
-Stan na 2026-12-27. Strona jest publiczna pod `piotrwrotny.pl`, ale ukryta przed wyszukiwarkami (`noindex` w `index.html` i `public/_headers`).
+Stan na 2026-12-27. Strona jest publiczna pod `piotrwrotny.pl`, od tego dnia także dla wyszukiwarek.
 
 | Kto | Zadanie | Gotowe, gdy |
 |---|---|---|
@@ -9,7 +9,8 @@ Stan na 2026-12-27. Strona jest publiczna pod `piotrwrotny.pl`, ale ukryta przed
 | Piotr | Trzy zdania o prowizjach, etacie i rozmowach z ludźmi | Piotr potwierdza każde z osobna; odpowiednie pole w `consent` włączone |
 | Piotr | Adres e-mail w domenie | Skrzynka działa; zmiana w jednym miejscu, `site.email` |
 | Piotr | Test nazwy „Audyt AI z pisemną opinią” na 5–7 właścicielach | Wiadomo, co rozumieją pod tą nazwą |
-| Wykonawca | Adresy kanoniczne, mapa strony, zdjęcie do podglądu linku na LinkedIn | Dodane razem z usunięciem `noindex` |
+| Piotr | Zgłosić stronę w Google Search Console (niekonieczne, przyspiesza) | Mapa `sitemap.xml` zgłoszona |
+| Wykonawca | Obraz do podglądu linku na LinkedIn | Link wklejony na LinkedIn pokazuje obraz |
 | Wykonawca | Sprawdzenie na prawdziwym iPhonie i Androidzie oraz z czytnikiem ekranu | Brak istotnych problemów |
 
 Nie robimy bez wyraźnej potrzeby: wersji angielskiej, newslettera, kalendarza rezerwacji, analityki.

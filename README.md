@@ -30,7 +30,7 @@ Zdania, które czekają na zgodę (historia folderu, prowizje, etat, „nie kont
 - `src/Home.jsx`: strona główna z historią; `src/scenes.js`: sceny sterowane przewijaniem; `src/film.js`, `src/film-phone.js`, `src/film-kit.js`: rysowany film.
 - `src/App.jsx`: podstrony, nagłówek, stopka, metadane i routing.
 - `src/styles.css`: tokeny na początku, części podstron na końcu. Wygląd opisuje `docs/standard-wizualny.md`.
-- `AGENTS.md`: wiążące zasady treści i decyzje. `docs/launch-readiness.md`: co zostało przed odblokowaniem Google.
+- `AGENTS.md`: wiążące zasady treści i decyzje. `docs/launch-readiness.md`: co zostało do zrobienia.
 
 ## Uruchomienie
 
@@ -38,7 +38,7 @@ Node.js 20 lub nowszy. `npm ci`, potem `npm run dev` (Vite) albo `npm run build`
 
 ## Cloudflare
 
-Worker (`worker/index.js`) serwuje statyczne pliki z `dist/client` przez binding `ASSETS`; konfiguracja w `wrangler.jsonc`, nagłówki cache i `X-Robots-Tag` w `public/_headers`. Nieznana trasa HTML dostaje dokument strony głównej, a aplikacja pokazuje „Nie znaleziono strony”.
+Worker (`worker/index.js`) serwuje statyczne pliki z `dist/client` przez binding `ASSETS`; konfiguracja w `wrangler.jsonc`, nagłówki cache w `public/_headers` (`noindex` ma tylko adres `workers.dev`), mapa strony powstaje w `scripts/prerender.mjs`. Nieznana trasa HTML dostaje dokument strony głównej, a aplikacja pokazuje „Nie znaleziono strony”.
 
 - `npm run preview`: build i lokalny podgląd przez `wrangler dev` (http://127.0.0.1:8787).
 - `npm run deploy:check`: build i `wrangler deploy --dry-run`, bez publikacji.
@@ -52,4 +52,4 @@ Zmiany płyną w jedną stronę, wyłącznie fast-forward:
 
 Produkcja jest wdrażana **tylko z `deploy/cloudflare`**. Wydanie: `git switch deploy/cloudflare && git merge --ff-only main && git push origin deploy/cloudflare`, a następnie wdrożenie: automatycznie przez Cloudflare Workers Builds, jeśli jest podłączone do tej gałęzi, albo ręcznie przez `npm run deploy`.
 
-Strona jest publikowana pod `piotrwrotny.pl` i `www.piotrwrotny.pl` (Custom Domain w `wrangler.jsonc`) oraz pod adresem `*.workers.dev`; `noindex` zostaje do publicznej wersji. Formularz niczego nie wysyła: otwiera wiadomość w poczcie odwiedzającego. Sekrety nie trafiają do repo.
+Strona jest publikowana pod `piotrwrotny.pl` i `www.piotrwrotny.pl` (Custom Domain w `wrangler.jsonc`) oraz pod adresem `*.workers.dev`; wyszukiwarki widzą tylko `piotrwrotny.pl`. Formularz niczego nie wysyła: otwiera wiadomość w poczcie odwiedzającego. Sekrety nie trafiają do repo.
