@@ -737,6 +737,7 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .opinion-page{display:block;overflow:hidden;rotate:1.2deg;box-shadow:0 1px 0 rgba(20,22,26,.05),0 40px 72px -32px rgba(8,10,20,.5);transition:rotate .5s var(--ease)}
 .opinion-page:hover{rotate:0deg}
 .opinion-page img{display:block;width:100%;height:auto}
+.sample-phone{display:none}
 
 /* Rows of a heading and a sentence */
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
@@ -863,6 +864,10 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 @media(max-width:767px){
   .page-head-tall{min-height:0}
   .page-actions .btn,.closing .btn{width:100%}
+  .sample .page-head{padding-bottom:40px}
+  .sample .page-head :is(.page-head-visual,.page-actions){display:none}
+  .sample-phone{display:block;margin-top:44px}
+  .sample-phone .btn{width:100%;margin-top:32px}
   .cells,.says,.offers{grid-template-columns:1fr}
   .says>li,.offer-sheet{display:block}
   .verdict dl>div{grid-template-columns:1fr}

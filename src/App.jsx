@@ -116,10 +116,13 @@ function SamplePage() {
   const { sample, closing } = site;
   // The full opinion opens with "Już możecie"; the assessment of one matter and the film keep the three rubrics.
   const marks = ['tick', ...verdictMarks];
-  return <main id="tresc" tabIndex="-1">
-    <PageHead title={sample.title} lead={sample.lead} visual={<a className="sheet opinion-page" href={sample.file}><img src={sample.image} alt={sample.imageAlt} width="1100" height="1556" /></a>}>
+  const page = <a className="sheet opinion-page" href={sample.file}><img src={sample.image} alt={sample.imageAlt} width="1100" height="1556" /></a>;
+  const open = <Button href={sample.file}>{sample.fileLabel}</Button>;
+  // On the phone the page of the document is too small to read, so there it and its button follow the readable verdict.
+  return <main id="tresc" tabIndex="-1" className="sample">
+    <PageHead title={sample.title} lead={sample.lead} visual={page}>
       <Note>{sample.note}</Note>
-      <div className="page-actions"><Button href={sample.file}>{sample.fileLabel}</Button></div>
+      <div className="page-actions">{open}</div>
     </PageHead>
     <Section id="werdykt" title="Werdykt" intro={sample.verdict.title} theme="desk">
       <div className="sheet verdict">
@@ -129,6 +132,7 @@ function SamplePage() {
         </div>)}</dl>
         <div className="sheet-foot"><p>Przykład fikcyjny</p></div>
       </div>
+      <div className="sample-phone">{page}{open}</div>
     </Section>
     <Section id="etykiety" title={sample.labels.title}><Sources rows={sample.labels.rows} /></Section>
     <Section id="dalej" title={sample.rest.title} theme="desk"><Cells items={sample.rest.items} /></Section>
