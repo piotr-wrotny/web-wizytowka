@@ -45,6 +45,65 @@ export function kit(svg) {
   const shade = (parent, cx, cy, rx) => { const g = sketch(parent, `M${cx - rx} ${cy}Q${cx} ${cy - 12} ${cx + rx} ${cy}Q${cx} ${cy + 12} ${cx - rx} ${cy}Z`, { fill: null, stroke: null, hatch: C.ink, gap: 4, angle: -20, weight: 1, still: true }); g.setAttribute('opacity', '.3'); return g; };
 
   const tickMark = (parent, x, y, k = 1, color = C.blue) => el('path', { d: `M${x} ${y + 1 * k}L${x + 9 * k} ${y + 11 * k}L${x + 26 * k} ${y - 12 * k}`, fill: 'none', stroke: color, 'stroke-width': 3.4 * Math.sqrt(k), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 }, parent);
+  /* The pencil's verdict beside a row of the opinion, by the order of the rows: do it now (a blue tick), put it off (a clock
+     in plain pencil), do not buy (a red cross). A tick there would say the opposite. Each mark draws itself. */
+  function verdictMark(parent, x, y, kind, k = 1) {
+    if (kind === 0) return tickMark(parent, x, y, k);
+    const cx = x + 13 * k, r = 11 * k;
+    const d = kind === 1
+      ? `${circle(cx, y, r)}M${cx} ${y - 6.5 * k}L${cx} ${y}L${cx + 5.5 * k} ${y + 3 * k}`
+      : `M${cx - 9 * k} ${y - 9 * k}L${cx + 9 * k} ${y + 9 * k}M${cx + 9 * k} ${y - 9 * k}L${cx - 9 * k} ${y + 9 * k}`;
+    return el('path', { d, fill: 'none', stroke: kind === 1 ? C.ink : C.red, 'stroke-width': (kind === 1 ? 2.8 : 3.4) * Math.sqrt(k), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 }, parent);
+  }
+  /* A pencil: its point at the origin, its body going up. */
+  function pencil(parent, k = 1) {
+    const g = group(parent);
+    const inner = group(g, { transform: `scale(${k})` });
+    sketch(inner, rrect(-3.2, -33, 6.4, 25, 1.5), { fill: C.blue, width: 1, still: true });
+    sketch(inner, poly([[-3.2, -8.5], [3.2, -8.5], [0, 0]]), { width: 1, still: true });
+    sketch(inner, poly([[-1.2, -3.2], [1.2, -3.2], [0, 0]]), { fill: C.ink, stroke: null, still: true });
+    return g;
+  }
+  /* The rings of a notebook along the top edge of a sheet w wide: it is a page of notes, not a slide. */
+  function rings(parent, w, step = 26) {
+    const count = Math.floor((w - 36) / step), x0 = (w - count * step) / 2;
+    for (let i = 0; i <= count; i++) {
+      const x = x0 + i * step;
+      sketch(parent, circle(x, 9, 2.6), { fill: C.line, stroke: null, still: true });
+      stroke(parent, `M${x - 2.5} 10Q${x - 6} -9 ${x} -9Q${x + 6} -9 ${x + 2.5} 10`, C.ink, 1.5, true);
+    }
+  }
+  /* The advisor listens: a notebook in one hand, a pencil in the other. The caller says where his arms would be without
+     them (walking, handing over, waving); listening brings both in front of him, writing moves the pencil. Each answer
+     leaves a line on the small page. When the notes have become the book, both are gone. */
+  function noter(person) {
+    const pad = el('g');
+    person.g.insertBefore(pad, person.arms[0].parentNode);
+    sketch(pad, rrect(-19, -25, 38, 50, 2), { width: 1.4 });
+    sketch(pad, rrect(-19, -25, 38, 8, 2), { hatch: C.ink, gap: 2, width: 1.2 });
+    const marks = [[-8, 9], [2, 12], [12, 6]].map(([y, to]) => stroke(pad, `M-12 ${y}L${to} ${y}`, C.ink, 1.4, true));
+    const pen = pencil(person.g, .8);
+    const rad = Math.PI / 180;
+    let at = [0, -128];
+    return {
+      at: () => at,
+      pose(a0, a1, listen, write, time, written = [1, 1, 1], gone = false) {
+        const A = lerp(a0, -24, listen), s0 = lerp(1, .85, listen);
+        const B = lerp(a1, 40 + Math.sin(time * 27) * 6 * write, listen), s1 = lerp(1, .62, listen);
+        person.arms[0].setAttribute('transform', `rotate(${n(A)}) scale(1 ${n(s0)})`);
+        person.arms[1].setAttribute('transform', `rotate(${n(B)}) scale(1 ${n(s1)})`);
+        const h0 = [-45 - 82 * s0 * Math.sin(A * rad), -180 + 82 * s0 * Math.cos(A * rad)];
+        const h1 = [45 - 82 * s1 * Math.sin(B * rad), -180 + 82 * s1 * Math.cos(B * rad)];
+        at = [h0[0] + lerp(0, 13, listen), h0[1] + lerp(10, -13, listen)];
+        pad.setAttribute('visibility', gone ? 'hidden' : 'inherit');
+        pen.setAttribute('visibility', gone ? 'hidden' : 'inherit');
+        pad.setAttribute('transform', `translate(${n(at[0])} ${n(at[1])}) rotate(${n(lerp(A, -7, listen))})`);
+        const turn = lerp(B, 38, listen) * rad;
+        pen.setAttribute('transform', `translate(${n(h1[0] - 15 * Math.sin(turn))} ${n(h1[1] + 15 * Math.cos(turn))}) rotate(${n(turn / rad)})`);
+        marks.forEach((mark, i) => mark.setAttribute('opacity', n(written[i] ?? 1)));
+      },
+    };
+  }
   /* A figure, built around its feet; arms, legs and face are separate so it can act. The hero wears a suit and a blue tie;
      the people of his team are drawn the same way and are nobody in particular either. */
   function figure(parent, { tie = false, hair = 'short', cloth = { hatch: C.ink, gap: 3.2, weight: 1.25 }, smile = false, glasses = false, beard = false, trousers = cloth } = {}) {
@@ -99,14 +158,14 @@ export function kit(svg) {
     return { g, legs, legGroup, head, face, eyes, mouth, grin, gasp, arms };
   }
 
-  /* The one green on the site: the seal on the finished compendium. A sign that it is done, not a certificate. */
+  /* The one green on the site: the seal on the finished opinion. A sign that it is done, not a certificate. */
   function seal(parent, r) {
     const g = group(parent);
     sketch(g, circle(0, 0, r), { fill: C.green, stroke: C.green, hatch: '#165c39', gap: 5, angle: 50, weight: .8, width: 1.2 });
     el('path', { d: `M${-.42 * r} ${.02 * r}L${-.1 * r} ${.36 * r}L${.46 * r} ${-.34 * r}`, fill: 'none', stroke: C.paper, 'stroke-width': Math.max(2, r * .15), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
     return g;
   }
-  /* The compendium as he holds it: a booklet with a blue ribbon and the green seal. */
+  /* The book as he holds it: a booklet with a blue ribbon and the green seal. */
   function booklet(parent) {
     sketch(parent, rrect(-20, -8, 40, 52, 3), { width: 1.4 });
     sketch(parent, poly([[-16, -8], [-9, -8], [-9, 44], [-16, 44]]), { fill: C.blue, width: 1 });
@@ -206,8 +265,9 @@ export function kit(svg) {
     sketch(g, circle(0, 33, 1.6), { fill: C.paper, stroke: null, still: true });
     return g;
   }
-  /* Closed, the plan is a book: the compendium, made to measure. A real one: a back cover, a block of pages, a spine, a ribbon.
-     The cover carries the seal only once the plan has been sealed (the caller shows it); green is kept for the ending. */
+  /* Closed, the opinion is a book (its cover wording comes with the content). A real one: a back cover, a block of pages, a
+     spine, a ribbon. The cover carries the seal only once the opinion has been sealed (the caller shows it); green is kept
+     for the ending. */
   function drawBook(cover, ending) {
     const COVER = [250, 330];
     sketch(cover, rrect(16, 13, COVER[0], COVER[1], 5), { hatch: C.ink, gap: 3, angle: 30 });
@@ -228,10 +288,10 @@ export function kit(svg) {
     const coverSeal = seal(group(cover, { transform: `translate(${COVER[0] - 58} ${COVER[1] - 78}) rotate(-12)` }), 30);
     return { COVER, coverSeal };
   }
-  return { sketch, stroke, shade, tickMark, figure, seal, booklet, measure, wrap, label, sheet, speech, drawBed, drawBlanket, drawFridge, shout, handset, drawBook };
+  return { sketch, stroke, shade, tickMark, verdictMark, pencil, rings, noter, figure, seal, booklet, measure, wrap, label, sheet, speech, drawBed, drawBlanket, drawFridge, shout, handset, drawBook };
 }
 
-/* After the green button of the story: the hero stands on the contact card with his compendium. Decoration only. */
+/* After the green button of the story: the hero stands on the contact card with his book. Decoration only. */
 export function drawGuest(container) {
   if (!container || container.firstChild) return;
   const svg = el('svg', { viewBox: '-70 -330 170 340', focusable: 'false' }, container);

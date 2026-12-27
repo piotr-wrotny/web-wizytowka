@@ -7,10 +7,11 @@
 //   lodowka    he walks to the fridge, it trembles and thumps, he opens it and "AI!" bursts out, then shouts from everywhere.
 //              The first picture is a closed fridge: nothing gives the answer away before the door opens
 //   zwrot      alone and quiet: "Muszę to uporządkować.", then the phone, the advisor and the three questions, each ticked
-//   spotkanie  the meeting in the company: the advisor asks, three people answer, each answer is written on the slide;
-//              the slide comes down as the book, handed over
-//   koniec     the compendium open on its recommendation, the green seal; it closes into the book, back in his hand, and
-//              his team celebrates around him
+//   spotkanie  the meeting in the company ("Najpierw słucham."): the advisor, with a notebook and a pencil, asks once; three
+//              people answer, he listens and writes, and each answer becomes a row on the page of his notes, shown large
+//              above them; the page folds back into the notebook, which is the book he hands over
+//   koniec     the opinion open on its verdict (a tick, a clock, a red cross), the green seal; it closes into the book,
+//              back in his hand, and his team celebrates around him
 import gsap from 'gsap';
 import { C, SERIF, SANS, seg, lerp, n, pulse, el, group, rrect, poly, circle, kit } from './film-kit.js';
 
@@ -25,7 +26,7 @@ function pose(person, S, time) {
   set(person.g, `translate(${n(mx)} ${n(my)}) rotate(${n((S.mr || 0) + panic * Math.sin(time * 9) * 2.5)}) scale(${n(S.k || 1)} ${n((S.k || 1) * (1 - panic * .05))})`);
   person.legs.forEach((leg, i) => set(leg, `rotate(${n(walking ? (i ? 1 : -1) * stride * 24 : 0)})`));
   const look = panic * Math.sin(time * 2.6) * 9;
-  set(person.face, `translate(${n((S.faceX || 0) + look)} ${n(panic * -2)})`);
+  set(person.face, `translate(${n((S.faceX || 0) + look)} ${n((S.faceY || 0) + panic * -2)})`);
   const wide = Math.max(panic, S.startle || 0);
   person.eyes.forEach(eye => {
     eye.setAttribute('ry', n(3.3 * (S.eye ?? 1) * (1 + wide * .5) * (wide > .1 ? 1 : blink(time, S.id || 0))));
@@ -36,14 +37,17 @@ function pose(person, S, time) {
   person.grin.setAttribute('opacity', n(smile));
   person.gasp.setAttribute('opacity', n(panic));
   const cheer = S.cheer || 0, reach = S.reach || 0, startle = S.startle || 0, call = S.call || 0, hold = S.hold || 0, decide = S.decide || 0;
-  person.arms.forEach((arm, i) => {
+  const turns = person.arms.map((arm, i) => {
     const side = i ? -1 : 1;
     const swing = walking ? -stride * 14 * (i ? (1 - reach) * (1 - hold) : 1) : 0;
     const acting = i
-      ? -reach * 76 - decide * 168 * (1 - call) - startle * 30 - call * 152 - hold * 150 - cheer * (1 - hold) * 128 - (S.present || 0) * (104 + Math.sin(time * 2.4) * 8) - (S.wave || 0) * (150 + Math.sin(time * 9) * 14)
+      ? -reach * 76 - decide * 168 * (1 - call) - startle * 30 - call * 152 - hold * 150 - cheer * (1 - hold) * 128 - (S.wave || 0) * (150 + Math.sin(time * 9) * 14)
       : decide * 10 + startle * 30 + cheer * (128 + Math.sin(time * 6 + 2) * 10) + (S.give || 0) * 62;
-    set(arm, `rotate(${n(side * (7 + panic * (150 + Math.sin(time * 13 + i) * 9)) + acting + swing)}) scale(1 ${n(i ? lerp(1, .58, call) : 1)})`);
+    return side * (7 + panic * (150 + Math.sin(time * 13 + i) * 9)) + acting + swing;
   });
+  // Whoever carries the notebook (the advisor) holds it and the pencil in front of him while he listens.
+  if (person.notes) person.notes.pose(turns[0], turns[1], S.listen || 0, S.write || 0, time, S.written, S.gone);
+  else person.arms.forEach((arm, i) => set(arm, `rotate(${n(turns[i])}) scale(1 ${n(i ? lerp(1, .58, call) : 1)})`));
 }
 
 /* Text on a phone frame is set larger than in the film: a frame 600 wide is about 340 px on the screen, so a 28 px font
@@ -257,82 +261,100 @@ const SCENES = {
     },
   },
 
-  // The meeting in the company. The advisor at the screen asks; three people answer about their own work, and each answer is
-  // written on the slide as a task of their own. The slide comes down as the book, the advisor hands it over and goes.
+  // The meeting in the company. The advisor, notebook in hand, asks once; three people answer about their own work, and he
+  // listens and writes: each answer becomes a row on the page of his notes, shown large above them. The page folds back
+  // into the notebook, which is the book he hands over before he goes.
   spotkanie: {
     view: [600, 750],
     build({ svg, k, content }) {
+      const defs = el('defs', {}, svg);
       const world = group(svg);
       const GROUND = 735, K = .78, HEAD = GROUND - 262 * K;
-      const SCR = [24, 22, 552, 318];
-      k.sketch(world, rrect(SCR[0] - 8, SCR[1] - 8, SCR[2] + 16, SCR[3] + 16, 6), { hatch: C.ink, gap: 2.6, angle: 35 });
-      k.sketch(world, rrect(...SCR, 3), { width: 1.4 });
-      // The slide: its title and heading, then a numbered row with a hairline for each task, written in when it is said.
+      // The page of notes: its title and heading, then a numbered row with a hairline for each answer, written in as it is said.
       const slide = group(world);
-      const SW = 520, sheet = paperSheet(k, slide, SW, content.slide.title);
+      const SW = 500, sheet = paperSheet(k, slide, SW, content.slide.title);
+      k.rings(slide, SW, 32);
       const head = k.wrap(content.slide.heading, `600 28px ${SERIF}`, SW - 44);
       head.forEach((line, j) => k.label(slide, line, 22, sheet.bar + 40 + j * 34, `font:600 28px ${SERIF};fill:${C.ink}`));
       const rowY = i => sheet.bar + 40 + head.length * 34 + 24 + i * 50;
       const rows = content.talk.tasks.map((task, i) => {
         const row = group(slide, { opacity: 0 });
+        const reveal = el('rect', { x: 56, y: rowY(i) - 22, width: 0, height: 44 }, el('clipPath', { id: `kadr-row${i}` }, defs));
+        k.measure.font = `600 26px ${SANS}`;
+        const size = Math.min(26, 26 * (SW - 58 - 22) / k.measure.measureText(task).width), width = k.measure.measureText(task).width * size / 26;
         k.stroke(row, `M22 ${rowY(i) - 24}L${SW - 22} ${rowY(i) - 24}`, C.line, 1, true);
         k.label(row, String(i + 1), 24, rowY(i), `font:500 28px ${SERIF};fill:${C.blue}`, { 'dominant-baseline': 'central' });
-        k.label(row, task, 58, rowY(i), `font:600 26px ${SANS};fill:${C.ink}`, { 'dominant-baseline': 'central' });
-        return row;
+        k.label(row, task, 58, rowY(i), `font:600 ${n(size)}px ${SANS};fill:${C.ink}`, { 'dominant-baseline': 'central', 'clip-path': `url(#kadr-row${i})` });
+        return { row, reveal, width };
       });
       const SH = rowY(2) + 30;
       sheet.close(SH);
-      const SLIDE_K = Math.min(1, (SCR[3] - 16) / SH);
-      const slideAt = [SCR[0] + SCR[2] / 2, SCR[1] + SCR[3] / 2];
-      // People: three of his team, the hero, and the advisor in blue by the screen.
+      const writer = k.pencil(slide, 3.2);
+      const slideAt = [300, 30 + SH / 2];
+      // People: three of his team, the hero, and the advisor in blue, turned to them.
       const xs = [64, 172, 280, 388, 516];
       const shades = xs.map(() => k.shade(world, 0, GROUND + 3, 46));
       const team = TEAM.map(opts => k.figure(world, opts));
       const hero = k.figure(world, { tie: true });
       const advisor = k.figure(world, { beard: true, smile: true, cloth: BLUE, trousers: { hatch: C.ink, gap: 3.2, weight: 1.25 } });
+      advisor.notes = k.noter(advisor);
       const people = [...team, hero, advisor];
-      const P = xs.map((x, i) => ({ id: i, mx: x, my: GROUND, k: K * (i < 3 ? [.95, .97, .92][i] : 1), smile: i === 3 ? 0 : 1, faceX: i === 4 ? -5 : 5, walk: 0, present: 0, give: 0, wave: 0, hold: 0 }));
+      const P = xs.map((x, i) => ({ id: i, mx: x, my: GROUND, k: K * (i < 3 ? [.95, .97, .92][i] : 1), smile: i === 3 ? 0 : 1, faceX: i === 4 ? -5 : 5, walk: 0, listen: 0, give: 0, wave: 0, hold: 0 }));
       const V = P[4], H = P[3];
       // Who speaks: the advisor asks, then the three of them answer.
       const says = [bubble(k, world, content.talk.ask, xs[4], HEAD - 8, 404), ...content.talk.answers.map((text, i) => bubble(k, world, text, xs[i], HEAD - 8, 404))];
       const cover = group(world, { visibility: 'hidden' });
       const { COVER, coverSeal } = k.drawBook(cover, content.ending);
       coverSeal.parentNode.setAttribute('visibility', 'hidden');
-      const S = { say0: 0, say1: 0, say2: 0, say3: 0, r0: 0, r1: 0, r2: 0, bind: 0, bk: 0, take: 0 };
+      const S = { say0: 0, say1: 0, say2: 0, say3: 0, r0: 0, r1: 0, r2: 0, bind: 0, bk: 0, take: 0, left: 0 };
       const tl = gsap.timeline({ paused: true, defaults: { ease: 'sine.inOut' } });
       const at = (t, d, vars, target = S) => tl.to(target, { duration: d, ...vars }, t);
-      at(.3, .4, { present: 1 }, V);
+      at(.3, .4, { listen: 1 }, V);
       at(.7, .35, { say0: 1, ease: pop });
       at(2.3, .2, { say0: 0 });
       [0, 1, 2].forEach(i => {
         const t0 = 2.6 + i * 2.1;
         at(t0, .35, { [`say${i + 1}`]: 1, ease: pop });
-        at(t0 + 1.25, .4, { [`r${i}`]: 1 });
+        at(t0 + 1.0, .65, { [`r${i}`]: 1, ease: 'none' });
         at(t0 + 1.75, .2, { [`say${i + 1}`]: 0 });
       });
-      // The finished slide is held; then it comes down over their heads and is the book the advisor hands over.
-      at(9.5, .3, { present: 0 }, V);
-      at(9.6, 1.0, { bind: 1 });
-      at(10.3, .3, { bk: 1, ease: pop });
-      at(10.3, .35, { give: 1 }, V);
+      // The finished page is held; then it folds back into the notebook, and the notebook is the book the advisor hands over.
+      at(9.6, .8, { bind: 1 });
+      at(10.2, .3, { listen: 0 }, V);
+      at(10.2, .35, { give: 1 }, V);
+      at(10.4, .3, { bk: 1, ease: pop });
       at(11.0, .5, { take: 1 });
       at(11.0, .5, { hold: 1, smile: 1 }, H);
-      at(11.1, .3, { give: 0, wave: 1, faceX: 3 }, V);
-      at(11.8, 1.2, { mx: 700, walk: 1, wave: 0, faceX: 5 }, V);
+      at(11.1, .3, { give: 0, wave: 1, left: 1 }, V);
+      at(11.8, 1.2, { mx: 700, walk: 1, wave: 0 }, V);
       at(13.4, .01, {});
       // Where the book is: in the advisor's hand, then held up in the hero's.
       const giveAt = [xs[4] - 120 * K, GROUND - 156 * K], holdAt = [xs[3] + 82 * K, GROUND - 330 * K];
       return {
         tl,
         render(time) {
+          // Everyone looks at whoever speaks; the speaker looks at the advisor. He nods while they speak and looks down to write.
+          const speaker = [0, 1, 2].find(i => S[`say${i + 1}`] > .5) ?? -1, heard = Math.max(0, S.say1, S.say2, S.say3);
+          const line = [0, 1, 2].findIndex(i => S[`r${i}`] > 0 && S[`r${i}`] < 1);
+          V.write = line < 0 ? 0 : pulse(S[`r${line}`], 0, 1);
+          V.written = [S.r0, S.r1, S.r2];
+          V.gone = S.bk > .2;
+          V.faceX = S.left ? (V.wave ? 3 : 5) : -5 - Math.min(1, heard);
+          V.faceY = V.listen * (heard * (1 - V.write) * (.5 + .5 * Math.sin(time * 5.2)) * 2.4 + V.write * 4);
+          P.forEach((p, i) => { if (i < 4) p.faceX = speaker >= 0 && speaker !== i && xs[speaker] < p.mx ? -5 : 5; });
           people.forEach((person, i) => { pose(person, P[i], time); set(shades[i], `translate(${n(P[i].mx)} 0) scale(${n(P[i].k)} 1)`); });
           says.forEach(({ g, tip }, i) => grow(g, tip, S[`say${i}`]));
-          rows.forEach((row, i) => row.setAttribute('opacity', n(S[`r${i}`])));
-          // The slide leaves the screen over their heads, small by the time it is above them, and fades into the book.
-          const u = S.bind, x = lerp(slideAt[0], giveAt[0], u), y = lerp(slideAt[1], giveAt[1], u * u) - Math.sin(u * Math.PI) * 40;
-          show(slide, S.bk < .999);
-          slide.setAttribute('opacity', n(1 - seg(S.bk, 0, .6)));
-          set(slide, `translate(${n(x)} ${n(y)}) rotate(${n(u * -5)}) scale(${n(lerp(SLIDE_K, .14, u))}) translate(${-SW / 2} ${-SH / 2})`);
+          rows.forEach(({ row, reveal, width }, i) => {
+            row.setAttribute('opacity', n(seg(S[`r${i}`], 0, .12)));
+            reveal.setAttribute('width', n(S[`r${i}`] * (width + 8)));
+          });
+          show(writer, line >= 0);
+          if (line >= 0) set(writer, `translate(${n(62 + S[`r${line}`] * rows[line].width + Math.sin(time * 27) * 2.5)} ${n(rowY(line) + 8 - Math.abs(Math.sin(time * 27)) * 4)}) rotate(140)`);
+          // The page folds back towards the notebook in his hands, small and gone before it reaches him; then the book.
+          const u = S.bind, pad = [V.mx + advisor.notes.at()[0] * K, GROUND + advisor.notes.at()[1] * K];
+          show(slide, u < .999);
+          slide.setAttribute('opacity', n(1 - seg(u, .45, .8)));
+          set(slide, `translate(${n(lerp(slideAt[0], pad[0], u))} ${n(lerp(slideAt[1], pad[1], u * u) - Math.sin(u * Math.PI) * 30)}) rotate(${n(lerp(-1.2, -7, u))}) scale(${n(lerp(1, .1, u))}) translate(${-SW / 2} ${-SH / 2})`);
           const bx = lerp(giveAt[0], holdAt[0], S.take), by = lerp(giveAt[1], holdAt[1], S.take);
           show(cover, S.bk > .001);
           set(cover, `translate(${n(bx)} ${n(by)}) rotate(${n(lerp(4, -3, S.take))}) scale(${n(Math.max(.0001, S.bk) * .26)}) translate(${-COVER[0] / 2} ${-COVER[1] / 2})`);
@@ -341,7 +363,7 @@ const SCENES = {
     },
   },
 
-  // The better world. The compendium open on its recommendation (the synthetic sample, labelled), ticked and sealed in green;
+  // The better world. The opinion open on its verdict (a labelled example), marked row by row and sealed in green;
   // it closes into the book, which comes to the hero's raised hand, and his team celebrates around him.
   koniec: {
     view: [600, 750],
@@ -350,7 +372,7 @@ const SCENES = {
       const GROUND = 735, K = .7, HEAD = GROUND - 262 * K;
       const { ending, team: lines } = content;
       const xs = [92, 196, 318, 492];
-      // The team stays off the stage while the open compendium fills it: documents never cover the figures.
+      // The team stays off the stage while the open opinion fills it: documents never cover the figures.
       const crowd = group(world, { opacity: 0 });
       const shades = xs.map(() => k.shade(crowd, 0, GROUND + 3, 46));
       const team = TEAM.map(opts => k.figure(crowd, opts));
@@ -359,7 +381,7 @@ const SCENES = {
       const P = xs.map((x, i) => ({ id: i, mx: x, my: GROUND, k: K * [.95, .97, 1, .92][i], smile: i === 2 ? 0 : 1, faceX: x < 318 ? 5 : -5, hold: 0, cheer: 0, bob: 0 }));
       const H = P[2];
       const says = [bubble(k, world, lines[0], xs[0], HEAD - 8, 180), bubble(k, world, lines[1], xs[3], HEAD - 8, 296)];
-      // The compendium, open on its last page.
+      // The opinion, open on its verdict: now (a tick), put off (a clock), do not buy (a red cross).
       const comp = group(world);
       const CW = 548, sheet = paperSheet(k, comp, CW, ending.title, ending.label);
       k.label(comp, ending.part, 22, sheet.bar + 38, `font:500 24px ${SANS};letter-spacing:.04em;fill:${C.soft}`);
@@ -370,7 +392,7 @@ const SCENES = {
         text.forEach((line, j) => k.label(comp, line, 66, from + 48 + j * 34, `font:28px ${SERIF};fill:${C.ink}`, { 'dominant-baseline': 'central' }));
         y += 48 + text.length * 34 + 16;
         if (i < ending.rows.length - 1) k.stroke(comp, `M22 ${y - 12}L${CW - 22} ${y - 12}`, C.line, 1, true);
-        return k.tickMark(comp, 22, from + 12);
+        return k.verdictMark(comp, 22, from + 12, Math.min(i, 2));
       });
       const CH = y + 58;
       sheet.close(CH);
@@ -384,7 +406,7 @@ const SCENES = {
       at(.2, .5, { comp: 1, ease: 'power2.out' });
       [0, 1, 2].forEach(i => at(1.0 + i * .6, .35, { [`c${i}`]: 1, ease: 'none' }));
       at(2.9, .35, { seal: 1, ease: 'back.out(2.6)' });
-      // The sealed recommendation is held before it closes into the book.
+      // The sealed opinion is held before it closes into the book.
       at(4.7, .5, { close: 1, ease: 'power2.in' });
       at(4.95, .4, { crowd: 1, ease: 'power1.out' });
       at(5.0, .35, { bk: 1, ease: pop });

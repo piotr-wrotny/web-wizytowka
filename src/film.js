@@ -2,8 +2,8 @@
 // on); without it the page shows its flat sheets. It is a pencil drawing on cut-out paper: every shape is sketched by rough.js
 // (twice, so the line "boils" like hand-drawn animation) and moved by one GSAP timeline. The little man in a suit stands for
 // the visitor; he is nobody in particular. The solution is the advisor, drawn after the founder (short black hair, a small
-// moustache and beard, no glasses): first on the phone, then in the room at a projector. He helps and leaves; the hero stays
-// the hero and the last frame is his.
+// moustache and beard, no glasses): first on the phone, then in the room with a notebook, listening. He helps and leaves; the
+// hero stays the hero and the last frame is his.
 //
 // Four acts. Timeline T: the index of the section whose top has passed the top of the screen, plus how far it has scrolled.
 //   I    the good world
@@ -13,18 +13,19 @@
 //        1.6 to 2.3  the papers leave and it goes quiet. He walks over to the fridge, slower and slower; it trembles, it thumps,
 //                    he flinches, looks back at us, reaches again
 //        2.3 stawka  he opens it, and "AI!" bursts out at him; then it shouts from everywhere. Now the problem has a name
-//   III  the solution (founder, 2026-11-28): quiet, a thought, a call, a meeting, something concrete for them
+//   III  the solution (founder, 2026-11-28): quiet, a thought, a call, a meeting where he listens, something concrete for them
 //        2.75 zwrot  the shouting stops, the papers are gone, the bedroom leaves. Alone, he thinks: "Muszę to uporządkować."
 //                    He picks up the phone. The advisor answers and asks his three questions; each answer is ticked
-//        4 spotkanie one scene, the meeting in the company (founder, 2026-11-27; it replaces the four steps played one after
-//                    another, with the Karta rozpoznania): the call ends;
-//                    the team comes in, the advisor stands at a projector and asks, everyone answers, and each answer is
-//                    written on the slide as a task of their own; the slide
-//                    becomes the compendium, which the advisor hands over before he goes
+//        4 spotkanie one scene, the meeting in the company (founder, 2026-11-27), under the title "Najpierw słucham."
+//                    (2026-12-27; no projector, nobody presents): the call ends; the team comes in, the advisor comes with a
+//                    notebook and a pencil, turns to them and asks one question. Then THEY speak, one after another; he
+//                    looks at whoever speaks, nods, and writes. What he writes is shown large beside him, as the page of
+//                    his notebook: each answer becomes a row of it. The notes become the opinion: the page folds back
+//                    into the notebook, which is the book he hands over before he waves and goes
 //   IV   the better world
-//        5 koniec    the compendium opens on its recommendation and gets its green seal, then closes into a book. No desk,
-//                    no advisor: the hero stands in the middle with the book in his hand, his team around him celebrating;
-//                    the camera closes in on him
+//        5 koniec    the opinion opens on its verdict (now: a blue tick; put off: a clock; do not buy: a red cross) and
+//                    gets its green seal, then closes into a book. No desk, no advisor: the hero stands in the middle
+//                    with the book in his hand, his team around him celebrating; the camera closes in on him
 //
 // The timeline tweens plain state objects; the ticker turns the state into transforms. Ambient motion (breathing, trembling,
 // wobble) runs on the clock and is gated by the state, so the scroll only ever decides what happens, not how fast a hand shakes.
@@ -34,7 +35,7 @@ import { C, SERIF, SANS, clamp01, seg, lerp, rand, n, pulse, el, group, rrect, p
 export async function startFilm({ root, sections, papers, paperLabel, say, card: cardContent, slide: slideContent, ending, team: teamSays, talk }) {
   await Promise.all([`700 19px Archivo`, `800 52px Archivo`, `500 13px Archivo`, `italic 30px "Brygada 1918"`, `17px "Brygada 1918"`].map(f => document.fonts.load(f, 'AIąż?')));
   const svg = el('svg', { viewBox: '0 0 1000 800', preserveAspectRatio: 'xMaxYMid meet', focusable: 'false' });
-  const { sketch, stroke, shade, tickMark, figure, seal, booklet, measure, wrap, label, sheet, speech, drawBed, drawBlanket, drawFridge, shout, handset, drawBook } = kit(svg);
+  const { sketch, stroke, shade, tickMark, verdictMark, pencil, rings, noter, figure, seal, booklet, measure, wrap, label, sheet, speech, drawBed, drawBlanket, drawFridge, shout, handset, drawBook } = kit(svg);
 
   const defs = el('defs', {}, svg);
   const world = group(svg);          // the room, seen by a camera (scale and shift)
@@ -55,22 +56,12 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   // The burst itself: a ring of the fridge's light that runs out through the room.
   const blast = el('circle', { cx: 830, cy: 486, r: 10, fill: 'none', stroke: C.glow, visibility: 'hidden' }, fridge);
 
-  // --- Acts III and IV. No furniture: people, what they hold, and a projector screen for the meeting.
+  // --- Acts III and IV. No furniture: people and what they hold.
   const day = group(group(world, { transform: 'translate(-110 0)' }), { visibility: 'hidden' });
   sketch(day, rrect(664, 120, 132, 132, 5));
   stroke(day, 'M730 122L730 250M666 186L794 186', C.ink, 1.5);
   sketch(day, circle(762, 154, 15), { width: 1.2, hatch: C.soft, gap: 4 });
   stroke(day, 'M762 130L762 124M782 138L787 133M738 154L732 154M743 138L738 133M786 154L792 154', C.ink, 1.3);
-  // The meeting in the company: a screen on a tripod, a projector on the floor, the slide thrown onto the screen.
-  const SCREEN = [660, 150, 380, 250];
-  const projector = group(world, { visibility: 'hidden' });
-  stroke(projector, `M850 ${SCREEN[1] + SCREEN[3]}L850 604M850 600L792 640M850 600L908 640M850 600L850 640`, C.ink, 2.4);
-  sketch(projector, poly([[718, 606], [SCREEN[0] + 8, SCREEN[1] + SCREEN[3] - 4], [SCREEN[0] + SCREEN[2] - 8, SCREEN[1] + SCREEN[3] - 4], [742, 606]]), { fill: null, stroke: null, hatch: C.line, gap: 11, angle: 80, weight: .7, still: true });
-  sketch(projector, rrect(SCREEN[0] - 8, SCREEN[1] - 8, SCREEN[2] + 16, SCREEN[3] + 16, 6), { hatch: C.ink, gap: 2.6, angle: 35 });
-  sketch(projector, rrect(...SCREEN, 3), { width: 1.4 });
-  sketch(projector, rrect(700, 606, 58, 28, 5), { hatch: C.soft, gap: 3 });
-  sketch(projector, circle(730, 606, 7), { fill: C.blueSoft, width: 1.2 });
-
   // Everyone stands on the ground: a pencil shadow under each figure, moving with them.
   const teamShades = [0, 1, 2].map(() => shade(world, 0, 643, 50));
   const advisorShade = shade(world, 0, 643, 54);
@@ -86,6 +77,8 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   // The advisor wears the site's blue: the colour that confirms and carries the offer.
   const blue = { hatch: C.blue, gap: 3.4, angle: -50, weight: 1.15 };
   const advisor = figure(world, { beard: true, smile: true, cloth: blue, trousers: { hatch: C.ink, gap: 3.2, weight: 1.25 } });
+  // At the meeting he listens: a notebook and a pencil (see the kit).
+  const notes = noter(advisor);
   // A phone, in a hand.
   const phone = handset(hero.arms[1]);
   // The other end of the call: the advisor in a round cut-out, phone at his ear.
@@ -124,27 +117,38 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
     label(g, question, 60, 0, `font:italic 23px ${SERIF};fill:${C.ink}`, { 'dominant-baseline': 'central' });
     return { g, tick: tickMark(g, 20, 0, .9) };
   });
-  // The slide on the projector screen, where it is handed over as a book, and the height of each of its rows.
-  const SLIDE = [300, 216], SLIDE_AT = [850, 275, 1.15], HANDOVER = [550, 528], rowY = i => 151 + i * 24;
+  // The page of the advisor's notebook, shown large beside him (never on a figure): what he writes while they speak. Where
+  // the book is handed over, and the height of each row of the page.
+  const SLIDE = [320, 216], SLIDE_AT = [928, 318, 1.22], HANDOVER = [560, 528], rowY = i => 134 + i * 29;
   const slide = sheet(top, ...SLIDE, slideContent.title);
+  rings(slide, SLIDE[0]);
+  // Like a speech bubble, the page has a tail: it points at the notebook in his hands, so it reads as that page seen close.
+  const tail = [(664 - SLIDE_AT[0]) / SLIDE_AT[2] + SLIDE[0] / 2, (506 - SLIDE_AT[1]) / SLIDE_AT[2] + SLIDE[1] / 2];
+  sketch(slide, poly([[14, SLIDE[1] - 4], tail, [58, SLIDE[1] - 4]]), { width: 1.6 });
+  sketch(slide, poly([[17, SLIDE[1] - 9], [lerp(36, tail[0], .86), lerp(SLIDE[1] - 9, tail[1], .86)], [54, SLIDE[1] - 9]]), { stroke: null, still: true });
   wrap(slideContent.heading, `600 22px ${SERIF}`, SLIDE[0] - 44).forEach((line, k) => label(slide, line, 22, 86 + k * 27, `font:600 22px ${SERIF};fill:${C.ink}`));
-  // The rows of the slide are the team's own tasks, in words: each is written in when its owner has spoken.
+  // The rows of the page are what the team said, in his words: each is written in, from left to right, while its owner speaks.
   const slideRows = talk.tasks.map((task, i) => {
     const row = group(slide, { opacity: 0 });
-    // A row as on the site's own sheets: a hairline above, a blue serif numeral, the task in words. No bullet points.
-    stroke(row, `M22 ${rowY(i) - 12}L${SLIDE[0] - 22} ${rowY(i) - 12}`, C.line, 1, true);
+    // A row as on the site's own sheets: a hairline above, a blue serif numeral, the note in words. No bullet points.
+    const reveal = el('rect', { x: 46, y: rowY(i) - 13, width: 0, height: 27 }, el('clipPath', { id: `film-row${i}` }, defs));
+    measure.font = `600 17px ${SANS}`;
+    const size = Math.min(17, 17 * (SLIDE[0] - 48 - 20) / measure.measureText(task).width), width = measure.measureText(task).width * size / 17;
+    stroke(row, `M22 ${rowY(i) - 15}L${SLIDE[0] - 22} ${rowY(i) - 15}`, C.line, 1, true);
     label(row, String(i + 1), 24, rowY(i), `font:500 20px ${SERIF};fill:${C.blue}`, { 'dominant-baseline': 'central' });
-    label(row, task, 48, rowY(i), `font:600 17px ${SANS};fill:${C.ink}`, { 'dominant-baseline': 'central' });
-    return row;
+    label(row, task, 48, rowY(i), `font:600 ${n(size)}px ${SANS};fill:${C.ink}`, { 'dominant-baseline': 'central', 'clip-path': `url(#film-row${i})` });
+    return { row, reveal, width };
   });
-  // The compendium, open on its last page: the recommendation of the synthetic sample.
+  // The pencil that writes on the large page: the same one he holds, seen as close as the page is.
+  const writer = pencil(slide, 2.3);
+  // The opinion, open on its verdict (a labelled example): what to do now, what to put off, what not to buy.
   const COMP = [470, 0], COMPK = 1.16;
   const comp = group(top);
   const compRows = [];
   {
     let y = 100;
     const rows = ending.rows.map(row => { const lines = wrap(row.text, `17px ${SERIF}`, COMP[0] - 96); const from = y; y += 30 + lines.length * 22 + 20; return { row, lines, from }; });
-    // Room under the last row for the seal: it never lands on the words of the recommendation.
+    // Room under the last row for the seal: it never lands on the words of the verdict.
     COMP[1] = y + 64;
     sheet(comp, ...COMP, ending.title, ending.label);
     label(comp, ending.part, 22, 72, `font:500 13px ${SANS};letter-spacing:.04em;fill:${C.soft}`);
@@ -152,15 +156,15 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
       label(comp, row.label, 66, from + 10, `font:700 17px ${SANS};fill:${C.ink}`, { 'dominant-baseline': 'central' });
       lines.forEach((line, k) => label(comp, line, 66, from + 36 + k * 22, `font:17px ${SERIF};fill:${C.ink}`, { 'dominant-baseline': 'central' }));
       if (i < rows.length - 1) stroke(comp, `M22 ${from + 36 + lines.length * 22}L${COMP[0] - 22} ${from + 36 + lines.length * 22}`, C.line, 1, true);
-      compRows.push({ y: from + 10, tick: tickMark(comp, 24, from + 10) });
+      compRows.push({ y: from + 10, tick: verdictMark(comp, 24, from + 10, Math.min(i, 2)) });
     });
   }
   const compSeal = seal(group(comp), 32);
-  // Closed, the plan is a book: the compendium, made to measure. A real one: a back cover, a block of pages, a spine, a ribbon.
+  // Closed, the opinion is a book (cover wording in `ending.book`). A real one: a back cover, a block of pages, a spine, a ribbon.
   const cover = group(top, { visibility: 'hidden' });
   const { COVER, coverSeal } = drawBook(cover, ending);
-  // The consultation is a conversation: the advisor asks from the screen, each of them answers about their own work,
-  // and what they say goes onto the shared slide as a task of their own.
+  // The meeting is a conversation in which he listens: the advisor asks once, each of them answers about their own work,
+  // and what they say flies to his notebook as a small sheet and is written down.
   const chips = team.map(() => {
     const g = group(top, { visibility: 'hidden' });
     sketch(g, rrect(-17, -22, 34, 44, 2), { width: 1.4, still: true });
@@ -209,7 +213,7 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
     zs: 1, bl: 1, puzzled: 0, panic: 0, decide: 0, hint: 0, thump: 0, storm: 0, door: 1,
     bedX: 0, fridgeX: 0, stream: 0, say: 0, shake: 0, ring: 0,
     call: 0, vig: 0, talk: 0, pills: 1, q0: 0, q1: 0, q2: 0, t0: 0, t1: 0, t2: 0,
-    proj: 0, slideS: 0, bind: 0, bk: 0, big: 0, hold: 0,
+    meet: 0, slideS: 0, bind: 0, bk: 0, big: 0, hold: 0,
     comp: 0, c0: 0, c1: 0, c2: 0, seal: 0, smile: 0, day: 0, cheer: 0, b0: 0, b1: 0,
   };
   const P = homes.map(([, y, r], i) => ({ x: -1000 - i * 130, y: y - 50, r: r - 22, q: 0 }));
@@ -218,7 +222,9 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   const M = [{ x: -700, walk: 0, aha: 0 }, { x: -820, walk: 0, aha: 0 }, { x: -940, walk: 0, aha: 0 }];
   const L = lines.map(() => ({ on: 0 }));
   // The advisor in the room, and on the phone.
-  const V = { x: 1700, walk: 0, present: 0, give: 0, wave: 0, bye: 0 };
+  const V = { x: 1700, walk: 0, listen: 0, give: 0, wave: 0, bye: 0 };
+  // How far each row of the notes is written.
+  const W = talk.tasks.map(() => ({ w: 0 }));
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'sine.inOut' } });
   const at = (t, d, vars, target = S) => tl.to(target, { duration: d, ...vars }, t);
   const pop = 'back.out(2)';
@@ -303,46 +309,47 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   at(4.0, .03, { bye: 1 }, V);
   at(4.045, .03, { vig: 0, ease: 'power2.in' });
   at(4.07, .03, { call: 0, faceX: 0 });
-  // One scene, the meeting in the company (the screen is 360vh, so 0.01 here is about 3.6vh of scroll): the team comes in while the call is still ending, the
-  // advisor sets up at a projector. It is a conversation: he asks, each of them answers about how they work, and every answer
-  // is written on the slide as a task of their own. Each bubble stays for about a quarter of a screen, and the finished slide,
-  // with all three tasks on it, is then held for over a third of a screen before it comes down (a screen finishes its own
-  // animation and is held before anything leaves).
+  // One scene, the meeting in the company (the screen is 360vh, so 0.01 here is about 3.6vh of scroll): the team comes in
+  // while the call is still ending, the advisor comes with his notebook and turns to them. He asks once; then each of them
+  // says how they work, and he listens and writes: every answer becomes a row of his notes, shown large beside him. Each
+  // bubble stays for about a quarter of a screen, and the finished page, with all three rows on it, is then held for over a
+  // third of a screen before it folds away (a screen finishes its own animation and is held before anything leaves).
   at(4.07, .08, { mx: 480, walk: 3 });
   at(4.04, .08, { x: 175, walk: 1, ease: 'sine.out' }, M[0]);
   at(4.046, .08, { x: 275, walk: 1, ease: 'sine.out' }, M[1]);
   at(4.052, .08, { x: 375, walk: 1, ease: 'sine.out' }, M[2]);
-  at(4.08, .06, { proj: 1, ease: 'power2.out' });
-  at(4.085, .08, { x: 620, walk: 1, ease: 'sine.out' }, V);
-  at(4.165, .03, { slideS: 1, ease: pop });
-  at(4.18, .025, { present: 1 }, V);
+  at(4.085, .08, { x: 640, walk: 1, ease: 'sine.out' }, V);
+  at(4.15, .02, { meet: 1, faceX: 6 });
+  at(4.165, .025, { listen: 1 }, V);
+  at(4.172, .03, { slideS: 1, ease: 'back.out(1.2)' });
   const speak = (i, from, to) => { at(from, .018, { on: 1, ease: pop }, L[i]); at(to, .012, { on: 0 }, L[i]); };
   speak(0, 4.2, 4.265);
   [0, 1, 2].forEach(i => {
     const t0 = 4.277 + i * .078;
     speak(i + 1, t0, t0 + .068);
-    at(t0 + .03, .03, { aha: 1, ease: 'sine.in' }, M[i]);
+    at(t0 + .02, .024, { aha: 1, ease: 'sine.in' }, M[i]);
+    at(t0 + .042, .022, { w: 1, ease: 'none' }, W[i]);
   });
-  at(4.585, .02, { present: 0 }, V);
-  // What they said becomes the book: the slide comes down from the screen into the advisor's hands and is the compendium he
-  // hands over. The screen folds away behind it. Then the picture is held until the screen is released (at 4.72).
-  at(4.595, .045, { bind: 1 });
-  at(4.6, .03, { give: 1 }, V);
-  at(4.63, .02, { slideS: 0, ease: 'power2.in' });
-  at(4.63, .035, { bk: 1, ease: pop });
-  at(4.635, .04, { proj: 0, ease: 'power2.in' });
+  // What they said becomes the opinion: the large page folds back into the notebook in his hands, and the notebook is the
+  // book he hands over. Then the picture is held until the screen is released (at 4.72).
+  at(4.595, .033, { bind: 1 });
+  at(4.615, .03, { give: 1 }, V);
+  at(4.62, .02, { listen: 0 }, V);
+  at(4.626, .012, { slideS: 0, ease: 'power2.in' });
+  at(4.635, .035, { bk: 1, ease: pop });
+  at(4.64, .02, { meet: 0 });
   at(4.645, .03, { smile: 1, faceX: 6 });
   // The work is theirs now: a wave, and the advisor goes.
   at(4.79, .03, { hold: 1 });
   at(4.79, .03, { give: 0, wave: 1 }, V);
   at(4.83, .11, { x: 1900, walk: 2, ease: 'power1.in' }, V);
   at(4.87, .04, { faceX: 0 });
-  // Act IV. The compendium opens on its recommendation: where to start, what to check, what to leave. It gets its seal.
+  // Act IV. The opinion opens on its verdict: what to do now, what to put off, what not to buy. It gets its seal.
   at(5.0, .05, { big: 1 });
   at(5.04, .05, { comp: 1 });
   [0, 1, 2].forEach(i => at(5.11 + i * .035, .02, { [`c${i}`]: 1, ease: 'none' }));
   at(5.215, .03, { seal: 1, ease: 'back.out(2.6)' });
-  // The sealed plan is held (over half a screen of scroll: it is the frame with the most to read). Then it closes into a book
+  // The sealed opinion is held (over half a screen of scroll: it is the frame with the most to read). Then it closes into a book
   // again and comes back to his hand. He stands in the middle, his team gathers round and they celebrate. The camera closes
   // in on him.
   at(5.39, .03, { comp: 0 });
@@ -416,6 +423,10 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
     show(day, S.day > .01);
     day.setAttribute('opacity', n(S.day));
 
+    // Who of the team is speaking (the advisor listens to them), and how far the pencil is through a row.
+    const speaker = [0, 1, 2].find(i => L[i + 1].on > .5) ?? -1, heard = Math.max(0, ...[1, 2, 3].map(i => clamp01(L[i].on)));
+    const writing = Math.max(...W.map(w => pulse(w.w, 0, 1)));
+
     // The man.
     const stride = Math.sin(S.walk * Math.PI * 8), panic = S.panic, awake = seg(S.mr, -60, 0), walking = S.walk % 1 !== 0;
     const mx = S.mx + panic * Math.sin(time * 21) * 2.5, my = S.my - Math.abs(stride) * 5 * (walking ? 1 : 0);
@@ -426,7 +437,8 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
     manShade.setAttribute('opacity', n(.3 * awake * (1 - Math.abs(S.my - 640) / 180)));
     hero.legs.forEach((leg, i) => set(leg, `rotate(${n((i ? 1 : -1) * stride * 24)})`));
     const look = S.puzzled * Math.sin(time * 1.5) * 8 + panic * Math.sin(time * 2.6) * 9;
-    set(hero.face, `translate(${n(S.faceX + look)} ${n(S.faceY + panic * -2)})`);
+    // At the meeting he listens too: he turns to whoever of his team is speaking.
+    set(hero.face, `translate(${n(S.faceX * (1 - 2 * heard) + look)} ${n(S.faceY + panic * -2)})`);
     set(hero.head, `rotate(${n(S.puzzled * Math.sin(time * 1.5 + .6) * 5)})`);
     const wide = Math.max(panic, S.startle);
     hero.eyes.forEach(eye => { eye.setAttribute('ry', n(3.3 * S.eye * (1 + wide * .5) * (wide > .1 ? 1 : blink(0)))); eye.setAttribute('rx', n(3.3 * (1 + wide * .35))); });
@@ -448,7 +460,7 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
       z.setAttribute('opacity', n(S.zs * Math.sin(u * Math.PI)));
     });
 
-    // His team: they walk in, listen, speak, and stay.
+    // His team: they walk in, speak, and stay.
     team.forEach((member, i) => {
       const m = M[i], on = m.x > -650 && m.x < 1650;
       show(member.g, on); show(teamShades[i], on);
@@ -460,10 +472,13 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
       const bob = going ? Math.abs(step) * 5 : Math.sin(time * 1.6 + i * 2) * 1.2 + S.cheer * Math.abs(Math.sin(time * 4 + i)) * 4;
       set(member.g, `translate(${n(m.x)} ${n(640 - bob)}) scale(${[.95, .97, .92][i]})`);
       member.legs.forEach((leg, k) => set(leg, `rotate(${n(going ? (k ? 1 : -1) * step * 22 : 0)})`));
-      member.arms.forEach((arm, k) => set(arm, `rotate(${n((k ? -1 : 1) * (7 + S.cheer * (146 + Math.sin(time * 6 + i * 2 + k) * 12)) + (going ? -step * 12 : 0))})`));
-      set(member.face, `translate(${m.x < (S.proj > .5 ? 850 : S.mx) ? 5 : -5} ${S.proj > .5 ? -2 : 0})`);
+      // Whoever speaks talks with a hand.
+      const says = clamp01(L[i + 1].on);
+      member.arms.forEach((arm, k) => set(arm, `rotate(${n((k ? -1 : 1) * (7 + S.cheer * (146 + Math.sin(time * 6 + i * 2 + k) * 12) + (k ? says * (26 + Math.sin(time * 7) * 9) : 0)) + (going ? -step * 12 : 0))})`));
+      // At the meeting everyone looks at whoever speaks (the speaker at the advisor); otherwise at the hero.
+      set(member.face, `translate(${m.x < (S.meet > .5 ? (speaker >= 0 && speaker !== i ? M[speaker].x : V.x) : S.mx) ? 5 : -5} 0)`);
     });
-    // The advisor in the room: he walks in, presents, hands the book over, waves and goes.
+    // The advisor in the room: he walks in with his notebook, listens and writes, hands the book over, waves and goes.
     {
       const here = V.x < 1650, step = Math.sin(V.walk * Math.PI * 6), going = V.walk % 1 !== 0;
       show(advisor.g, here); show(advisorShade, here);
@@ -472,14 +487,11 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
       caller.eyes.forEach(eye => eye.setAttribute('ry', n(3.3 * blink(5))));
       set(advisor.g, `translate(${n(V.x)} ${n(640 - (going ? Math.abs(step) * 5 : Math.sin(time * 1.4)))})`);
       advisor.legs.forEach((leg, k) => set(leg, `rotate(${n(going ? (k ? 1 : -1) * step * 22 : 0)})`));
-      set(advisor.arms[0], `rotate(${n(7 + V.give * 62 + (going ? -step * 12 : 0))})`);
-      set(advisor.arms[1], `rotate(${n(-7 - V.present * (104 + Math.sin(time * 2.4) * 8) - V.wave * (150 + Math.sin(time * 9) * 14) + (going && !V.wave ? -step * 12 : 0))})`);
-      set(advisor.face, `translate(${V.present ? 4 : V.wave ? 3 : -5} ${V.present ? -2 : 0})`);
+      notes.pose(7 + V.give * 62 + (going ? -step * 12 : 0), -7 - V.wave * (150 + Math.sin(time * 9) * 14) + (going && !V.wave ? -step * 12 : 0), V.listen, writing, time, W.map(w => w.w), S.bk > .2);
+      // He faces the team. While one of them speaks he nods; while he writes he looks down at the page.
+      const nod = heard * (1 - writing) * (.5 + .5 * Math.sin(time * 5.2)) * 2.4;
+      set(advisor.face, `translate(${V.wave ? 3 : -5 - heard} ${n(V.listen * (nod + writing * 4))})`);
     }
-    // The projector screen rises from its tripod for the meeting and folds away after it.
-    show(projector, S.proj > .001);
-    set(projector, `translate(0 ${n((1 - S.proj) * 60)})`);
-    projector.setAttribute('opacity', n(clamp01(S.proj * 1.4)));
     // The phone call: the advisor in his cut-out, the three questions stacking up between them, a tick for each answer.
     const ring = Math.max(0, S.vig);
     show(vig, ring > .001);
@@ -520,12 +532,19 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
       show(lines[i], on > .001);
       set(lines[i], `translate(${n(x)} ${y}) scale(${n(Math.max(.0001, on) * .75)})`);
     });
+    // Where the notebook is, in the room: the small sheets fly to it, and the large page folds back into it.
+    const pad = [V.x + notes.at()[0], 640 + notes.at()[1]];
     chips.forEach((chip, i) => {
-      const u = M[i].aha, to = [SLIDE_AT[0] + (60 - SLIDE[0] / 2) * SLIDE_AT[2], SLIDE_AT[1] + (rowY(i) - SLIDE[1] / 2) * SLIDE_AT[2]];
+      const u = M[i].aha, to = pad;
       show(chip, u > .001 && u < .999);
-      set(chip, `translate(${n(lerp(M[i].x, to[0], u))} ${n(lerp(360, to[1], u) - Math.sin(u * Math.PI) * 60)}) rotate(${n((1 - u) * (i - 1) * 14)}) scale(${n(lerp(.9, .3, u))})`);
-      slideRows[i].setAttribute('opacity', n(seg(u, .85, 1)));
+      set(chip, `translate(${n(lerp(M[i].x, to[0], u))} ${n(lerp(352, to[1], u) - Math.sin(u * Math.PI) * 110)}) rotate(${n((1 - u) * (i - 1) * 14)}) scale(${n(lerp(.9, .3, u))})`);
+      slideRows[i].row.setAttribute('opacity', n(seg(W[i].w, 0, .12)));
+      slideRows[i].reveal.setAttribute('width', n(W[i].w * (slideRows[i].width + 6)));
     });
+    // The pencil on the large page keeps to the end of the row being written.
+    const row = W.findIndex(w => w.w > 0 && w.w < 1);
+    show(writer, row >= 0);
+    if (row >= 0) set(writer, `translate(${n(50 + W[row].w * slideRows[row].width + Math.sin(time * 27) * 2)} ${n(rowY(row) + 5 - Math.abs(Math.sin(time * 27)) * 3)}) rotate(140)`);
     show(bubble, S.say > .001);
     set(bubble, `translate(${n(S.mx + 6)} 372) scale(${n(Math.max(0, S.say))})`);
     [[512, 386], [968, 390]].forEach(([x, y], i) => {
@@ -534,13 +553,11 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
       set(teamBubbles[i], `translate(${x} ${y}) scale(${n(Math.max(0, b) * .72)})`);
     });
 
-    // The slide is thrown onto the projector screen; when the meeting is over it comes down to where the book is handed over.
+    // The page of notes stands large beside the advisor; when the meeting is over it folds back into the notebook in his hands.
     const fold = seg(S.bind, 0, 1);
     show(slide, S.slideS > .001);
-    // It travels over their heads, small by the time it is above them, and drops between the two of them: never across a figure.
-    const across = seg(fold, 0, .6);
-    place(slide, SLIDE, lerp(SLIDE_AT[0], HANDOVER[0], across), lerp(SLIDE_AT[1], HANDOVER[1], fold * fold * fold) - Math.sin(fold * Math.PI) * 60, 0, Math.max(0, S.slideS) * lerp(SLIDE_AT[2], .3, across), fold * -5);
-    // The compendium. A book: handed over between them, then held up in his hand; in between it opens, big, on its last page.
+    place(slide, SLIDE, lerp(SLIDE_AT[0], pad[0], fold), lerp(SLIDE_AT[1], pad[1], fold), 0, Math.max(0, S.slideS) * lerp(SLIDE_AT[2], .12, seg(fold, 0, .85)), fold * -7);
+    // The opinion. A book: handed over between them, then held up in his hand; in between it opens, big, on its last page.
     const hand = [S.mx + 92 + S.cheer * 8, 322 - S.cheer * 40], bookAt = [lerp(lerp(HANDOVER[0], hand[0], S.hold), 820, S.big), lerp(lerp(HANDOVER[1], hand[1], S.hold), 330, S.big)];
     show(cover, S.bk > .001 && S.comp < .5);
     coverSeal.setAttribute('opacity', S.seal > .5 ? 1 : 0);
