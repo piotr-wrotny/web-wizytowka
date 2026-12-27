@@ -773,12 +773,13 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .source>p:last-child{margin-top:6px;line-height:1.55;color:var(--ink-soft)}
 .sources .sheet-foot{border-top:1px solid var(--line)}
 
-/* The verdict: three rubrics, each with its own pencil sign */
+/* The verdict: rubrics, each with a pencil sign; the first one ("Już możecie") in blue, as on the document */
 .verdict dl>div{display:grid;grid-template-columns:minmax(9rem,3fr) 8fr;gap:8px 20px;padding:clamp(20px,2.4vw,30px) clamp(18px,2.4vw,32px);border-bottom:1px solid var(--line)}
 .verdict dt{display:flex;align-items:baseline;gap:.45em;font-family:var(--serif);font-size:var(--t-h3);font-weight:500;line-height:1.2;letter-spacing:-.015em}
 .verdict dt .mark{width:.8em;height:.8em;transform:translateY(.06em)}
 .verdict dd p{line-height:1.6}
 .verdict dd p+p{margin-top:.8em}
+.verdict dl>div:first-child dt{color:var(--blue)}
 .verdict-tick .mark{color:var(--blue)!important}
 .verdict-wait .mark{color:var(--ink-soft)!important}
 .verdict-cross .mark{color:var(--red)!important}

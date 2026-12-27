@@ -146,7 +146,7 @@ Jedyny zestaw grafik własnych: SVG 18×18, kreska `1.7`, zaokrąglone końce, k
 
 | Znak | Znaczenie |
 |---|---|
-| `tick` ✓ | sprawdzone, jest w źródle, warunek spełniony |
+| `tick` ✓ | sprawdzone, jest w źródle, warunek spełniony; rubryki „Już możecie” i „Teraz” |
 | `bar` ⊢ | uwaga na marginesie, poprawka |
 | `query` ? | otwarte pytanie, „nie ustalono” |
 | `wait` ‖ | poczekaj: rubryka „Odłożyć” |

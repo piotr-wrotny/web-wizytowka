@@ -28,7 +28,7 @@ const marks = {
 export function Mark({ kind }) {
   return <svg className={`mark mark-${kind}`} viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d={marks[kind]} pathLength="1" /></svg>;
 }
-/* The three rubrics of the verdict, each with its own pencil sign. */
+/* The three rubrics (now, put off, do not buy), each with its own pencil sign. */
 export const verdictMarks = ['tick', 'wait', 'cross'];
 
 export function Note({ children, className = '' }) {

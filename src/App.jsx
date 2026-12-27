@@ -14,15 +14,15 @@ export function getPageMeta(path) {
   const article = articles.find(a => path === `/analizy/${a.slug}/`);
   if (article) return { title: own(article.title), description: article.lead };
   const pages = {
-    '/audyt/': { title: own('Audyt AI z pisemną opinią'), description: 'Co zrobić z AI teraz, co odłożyć i czego nie kupować. Audyt firmy: 9850 zł netto, do czterech tygodni. Ocena jednej sprawy: 3450 zł netto, dziesięć dni roboczych.' },
-    '/przykladowa-opinia/': { title: own('Przykładowa opinia po audycie AI'), description: 'Zobacz dokument, który zostaje w firmie po audycie: co zrobić teraz, co odłożyć, czego nie kupować i skąd to wiadomo. Przykład fikcyjny.' },
+    '/audyt/': { title: own('Audyt AI z pisemną opinią'), description: 'Gdzie AI może pomóc już teraz, co odłożyć i czego nie kupować. Audyt firmy: 9850 zł netto, do czterech tygodni. Ocena jednej sprawy: 3450 zł netto, dziesięć dni roboczych.' },
+    '/przykladowa-opinia/': { title: own('Przykładowa opinia po audycie AI'), description: 'Zobacz dokument, który zostaje w firmie po audycie: gdzie AI może pomóc już teraz, co zrobić, co odłożyć, czego nie kupować i skąd to wiadomo. Przykład fikcyjny.' },
     '/po-audycie/': { title: own('Szkolenie i wdrożenie po audycie'), description: 'Szkolenie i wdrożenie AI? Tak, ale najpierw sprawdzam, czy pomogą. Co może się okazać po audycie i jak wtedy pracuję.' },
     '/o-mnie/': { title: own('O mnie'), description: 'Analityk i architekt, prowadzę program techniczny kilku zespołów. Jak pracuję, czego nie robię i co powinieneś o mnie wiedzieć.' },
     '/teksty/': { title: own('Teksty'), description: site.texts.lead },
     '/rozmowa/': { title: own('Bezpłatna rozmowa'), description: 'Pierwsza rozmowa jest bezpłatna i do niczego nie zobowiązuje. Na końcu powiem Ci, czy w ogóle jestem potrzebny.' },
     '/prywatnosc/': { title: own('Prywatność'), description: 'Strona nie śledzi odwiedzin, nie używa cookies i nie wysyła tego, co wpiszesz.' },
   };
-  return pages[path] || { title: `${site.name}, doradca AI dla firm`, description: 'Musisz coś zrobić z AI, tylko co? Sprawdzę to w Twojej firmie i powiem Ci wprost, na piśmie: co zrobić teraz, co odłożyć i czego nie kupować.' };
+  return pages[path] || { title: `${site.name}, doradca AI dla firm`, description: 'Musisz coś zrobić z AI, tylko co? Sprawdzę to w Twojej firmie i powiem Ci wprost, na piśmie: gdzie AI może pomóc już teraz, co odłożyć i czego nie kupować.' };
 }
 
 function Header({ overHero, path }) {
@@ -113,6 +113,8 @@ function AuditPage() {
 /* ------------------------------------------------------------------ /przykladowa-opinia/ */
 function SamplePage() {
   const { sample, closing } = site;
+  // The full opinion opens with "Już możecie"; the assessment of one matter and the film keep the three rubrics.
+  const marks = ['tick', ...verdictMarks];
   return <main id="tresc" tabIndex="-1">
     <PageHead title={sample.title} lead={sample.lead} visual={<a className="sheet opinion-page" href={sample.file}><img src={sample.image} alt={sample.imageAlt} width="1100" height="1556" /></a>}>
       <Note>{sample.note}</Note>
@@ -121,7 +123,7 @@ function SamplePage() {
     <Section id="werdykt" title="Werdykt" intro={sample.verdict.title} theme="desk">
       <div className="sheet verdict">
         <dl>{sample.verdict.rows.map(([label, texts], i) => <div key={label}>
-          <dt className={`verdict-${verdictMarks[i]}`}><Mark kind={verdictMarks[i]} />{label}</dt>
+          <dt className={`verdict-${marks[i]}`}><Mark kind={marks[i]} />{label}</dt>
           <dd>{texts.map(t => <p key={t}>{t}</p>)}</dd>
         </div>)}</dl>
         <div className="sheet-foot"><p>Przykład fikcyjny</p></div>

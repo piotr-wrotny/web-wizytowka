@@ -173,14 +173,14 @@ export const site = {
   // ------------------------------------------------------------------ /audyt/
   audit: {
     title: 'Zanim wydasz na AI więcej, sprawdźmy, co już masz.',
-    lead: 'Audyt kończy się opinią na piśmie: co zrobić teraz, co odłożyć i czego nie kupować. Wiesz też, skąd pochodzi każdy ważny wniosek.',
+    lead: 'Audyt kończy się opinią na piśmie: gdzie AI może pomóc już teraz, czego do tego brakuje, jakie są zagrożenia, co zrobić od ręki i czego nie kupować. Wiesz też, skąd pochodzi każdy ważny wniosek.',
     price: '9850 zł netto, do czterech tygodni. Jedno pytanie ocenię za 3450 zł netto, w dziesięć dni roboczych.',
     link: { label: 'Zobacz przykładową opinię', href: '/przykladowa-opinia/' },
     questions: {
       title: 'Sześć pytań, na które odpowiada opinia',
       items: [
-        ['Co robić?', 'Co zrobić teraz, co odłożyć i na jaki warunek czekać, z czego zrezygnować i dlaczego.'],
-        ['Za co płacisz i co z tego masz?', 'Narzędzia, konta i umowy zestawione z tym, kto ich naprawdę używa.'],
+        ['Co robić?', 'Gdzie AI już może pomóc, co zrobić teraz, co odłożyć i na jaki warunek czekać, z czego zrezygnować i dlaczego.'],
+        ['Co mogą zrobić narzędzia, które już masz?', 'Wykaz procesów: co potrafi obecne narzędzie, co trzeba najpierw uporządkować i czy warto. Jeśli macie wiele licencji, zamiast tego sprawdzam, za co płacicie i kto z tego korzysta.'],
         ['Gdzie trafiają Twoje dane?', 'Co ludzie wklejają, dokąd to idzie i kto ma do tego dostęp.'],
         ['Co warto zmienić?', 'Najwyżej trzy zmiany, a czasem żadna. Przy każdej sprawdzam, czy nie wystarczy sposób bez AI.'],
         ['Kto to u Was zrobi?', 'Kto potrafi, kto go zastąpi i czego trzeba go nauczyć.'],
@@ -209,7 +209,7 @@ export const site = {
       text: 'Masz jedno pytanie? Zacznij od oceny. Jeśli okaże się, że problem jest szerszy, powiem Ci to. Cenę oceny odliczę od audytu, jeśli zamówisz go w ciągu 60 dni.',
       items: [
         { name: 'Audyt firmy', price: '9850 zł netto', rows: [['Dla kogo', 'Nie wiesz, za co płacicie, kto czego używa i gdzie są dane.'], ['Na końcu masz', 'Pełną opinię z odpowiedzią na sześć pytań.'], ['Ile to trwa', 'Do siedmiu spotkań, do czterech tygodni.']] },
-        { name: 'Ocena jednej sprawy', price: '3450 zł netto', rows: [['Dla kogo', 'Masz jedno pytanie: ofertę na stole, gotowe wdrożenie albo prośbę zespołu o szkolenie.'], ['Na końcu masz', 'Opinię na jedną lub dwie strony, z tymi samymi rubrykami: teraz, odłożyć, nie kupować.'], ['Ile to trwa', 'Do trzech spotkań, do dziesięciu dni roboczych od pierwszego spotkania i otrzymania dokumentów.']] },
+        { name: 'Ocena jednej sprawy', price: '3450 zł netto', rows: [['Dla kogo', 'Masz jedno pytanie: ofertę na stole, gotowe wdrożenie albo prośbę zespołu o szkolenie.'], ['Na końcu masz', 'Opinię na jedną lub dwie strony, z trzema rubrykami: teraz, odłożyć, nie kupować.'], ['Ile to trwa', 'Do trzech spotkań, do dziesięciu dni roboczych od pierwszego spotkania i otrzymania dokumentów.']] },
       ],
       // The section "Ile to kosztuje" of the source text; the two amounts stand on the sheets above it.
       after: [
@@ -231,15 +231,16 @@ export const site = {
   // ------------------------------------------------------------------ /przykladowa-opinia/
   sample: {
     title: 'Tak wygląda opinia po audycie.',
-    lead: 'To pierwsza strona dokumentu. Właściciel czyta ją w kilka minut i wie, co zrobić, a czego nie kupować.',
+    lead: 'To pierwsza strona dokumentu. Właściciel czyta ją w kilka minut i wie, gdzie AI już może pomóc, co zrobić, a czego nie kupować.',
     note: 'Firma, osoby i liczby są zmyślone. Układ i sposób pracy są prawdziwe.',
     file: '/przykladowa-opinia.pdf',
     fileLabel: 'Otwórz całą opinię (PDF, 4 strony)',
     image: '/przykladowa-opinia-strona-1.webp',
-    imageAlt: 'Pierwsza strona przykładowej opinii: werdykt z rubrykami Teraz, Odłożyć, Nie kupować. Tę samą treść w skrócie czytasz niżej.',
+    imageAlt: 'Pierwsza strona przykładowej opinii: werdykt w czterech grupach: Już możecie, Teraz, Odłożyć, Nie kupować albo zrezygnować. Tę samą treść w skrócie czytasz niżej.',
     verdict: {
       title: 'Splot Serwis, obsługa techniczna lokali, 60 osób',
       rows: [
+        ['Już możecie', ['Pisać z AI maile do klientów na firmowym koncie, bez danych osobowych klientów końcowych.']],
         ['Teraz', ['Od dziś notatki z wizyt trafiają do firmowego formularza, nie na prywatne konta AI.', 'Do 19 października kierowniczka serwisu porównuje dwa sposoby pisania protokołów: zwykły szablon i ten sam szablon z pomocą AI.']],
         ['Odłożyć', ['AI przy prawdziwych protokołach. Wróćcie do tematu, gdy będzie wynik próby i będzie jasne, kto ma dostęp do notatek.']],
         ['Nie kupować', ['Kolejnych miejsc w pakiecie. Płacicie za 18, a przez ostatnie 90 dni korzystało 12 osób.', 'Osobnej aplikacji do protokołów. Najpierw bezpłatna próba z szablonem.']],
@@ -261,7 +262,8 @@ export const site = {
         ['Zmiany', 'Najwyżej trzy, każda porównana ze sposobem bez AI.'],
         ['Ludzie', 'Kto umie, kto zastąpi i co warto przećwiczyć.'],
         ['Kroki', 'Kto, co, do kiedy i po czym poznać, że wyszło.'],
-        ['Załączniki', 'Źródła ustaleń, arkusz z obliczeniami, karta zlecenia dla dowolnego wykonawcy i pytania do prawnika.'],
+        // The source text still names a calculation sheet; the founder took it out on 2026-12-27 and the PDF has none.
+        ['Załączniki', 'Źródła ustaleń, karta zlecenia dla dowolnego wykonawcy i pytania do prawnika.'],
       ],
     },
     apart: { title: 'Opinia nie jest ofertą.', text: 'Nie ma w niej ceny moich usług. Jeśli poprosisz o propozycję dalszej pracy, dostaniesz ją jako osobny dokument.' },
