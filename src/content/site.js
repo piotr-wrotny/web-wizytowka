@@ -206,7 +206,7 @@ export const site = {
     },
     size: {
       title: 'Cała firma czy jedna sprawa?',
-      text: 'Masz jedno pytanie? Zacznij od oceny. Jeśli okaże się, że problem jest szerszy, powiem Ci to. Cenę oceny odliczę od audytu, jeśli zamówisz go w ciągu 60 dni.',
+      text: 'Masz jedno pytanie? Zacznij od oceny. Jeśli okaże się, że problem jest szerszy, powiem Ci to.',
       items: [
         { name: 'Audyt firmy', price: '9850 zł netto', rows: [['Dla kogo', 'Nie wiesz, za co płacicie, kto czego używa i gdzie są dane.'], ['Na końcu masz', 'Pełną opinię z odpowiedzią na sześć pytań.'], ['Ile to trwa', 'Do siedmiu spotkań, do czterech tygodni.']] },
         { name: 'Ocena jednej sprawy', price: '3450 zł netto', rows: [['Dla kogo', 'Masz jedno pytanie: ofertę na stole, gotowe wdrożenie albo prośbę zespołu o szkolenie.'], ['Na końcu masz', 'Opinię na jedną lub dwie strony, z trzema rubrykami: teraz, odłożyć, nie kupować.'], ['Ile to trwa', 'Do trzech spotkań, do dziesięciu dni roboczych od pierwszego spotkania i otrzymania dokumentów.']] },
@@ -214,7 +214,8 @@ export const site = {
       // The section "Ile to kosztuje" of the source text; the two amounts stand on the sheets above it.
       after: [
         'Cenę potwierdzam na piśmie, zanim cokolwiek zamówisz.',
-        'Oceny nie odliczam od szkolenia ani wdrożenia. Nie chcę mieć powodu, żeby je zalecać.',
+        // Both rules of the deduction stand together; in the source text the first one closes the section's introduction.
+        'Cenę oceny odliczę od audytu, jeśli zamówisz go w ciągu 60 dni. Oceny nie odliczam od szkolenia ani wdrożenia. Nie chcę mieć powodu, żeby je zalecać.',
         'W obu przypadkach płacisz za dokument i wiedzę, które mają wartość także wtedy, gdy mnie już u Was nie będzie. Opinię możesz wykonać sam, ze mną albo z kimkolwiek innym.',
       ],
     },
