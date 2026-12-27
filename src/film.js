@@ -35,7 +35,7 @@
 import gsap from 'gsap';
 import { C, SERIF, SANS, clamp01, seg, lerp, rand, n, pulse, el, group, rrect, poly, circle, kit } from './film-kit.js';
 
-export async function startFilm({ root, sections, papers, paperLabel, say, card: cardContent, slide: slideContent, ending, team: teamSays, talk }) {
+export async function startFilm({ root, name, sections, papers, paperLabel, say, card: cardContent, slide: slideContent, ending, team: teamSays, talk }) {
   await Promise.all([`700 19px Archivo`, `800 52px Archivo`, `500 13px Archivo`, `italic 30px "Brygada 1918"`, `17px "Brygada 1918"`].map(f => document.fonts.load(f, 'AIąż?')));
   const svg = el('svg', { viewBox: '0 0 1000 800', preserveAspectRatio: 'xMaxYMid meet', focusable: 'false' });
   const { sketch, stroke, shade, tickMark, verdictMark, pencil, rings, noter, figure, seal, booklet, measure, wrap, label, sheet, speech, drawBed, drawBlanket, drawFridge, shout, handset, drawBook } = kit(svg);
@@ -95,6 +95,20 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   handset(caller.arms[0]).setAttribute('visibility', 'visible');
   caller.arms[0].setAttribute('transform', 'rotate(186) scale(1 .54)');
   stroke(vig, circle(...VIG), C.ink, 2.6);
+  // Who the advisor is (founder, 2026-12-27: the one caption in the drawing, his name, where the advisor appears). Plain
+  // words in the site's sans, no frame. Under the cut-out it takes paper or ink by the ground behind it: the page turns
+  // from blue to light while the call is still on, and the tick reads which of the two it is.
+  const CAPTION = `font:600 23px ${SANS}`;
+  const callName = label(vig, name, VIG[0], VIG[1] + VIG[2] + 32, CAPTION, { 'text-anchor': 'middle', 'dominant-baseline': 'central' });
+  const ground = getComputedStyle(document.documentElement);
+  const dark = () => {
+    const raw = ground.getPropertyValue('--paper'), v = (raw.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+    if (v.length < 3) return false;
+    const [r, g, b] = v.map(x => (x /= raw.includes('srgb') ? 1 : 255, x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4));
+    return .2126 * r + .7152 * g + .0722 * b < .19;
+  };
+  // At the meeting it stands under his feet while he is in his place.
+  const roomName = label(top, name, 0, 684, `${CAPTION};fill:${C.ink}`, { 'text-anchor': 'middle', 'dominant-baseline': 'central', opacity: 0 });
     // "z" over the sleeper: only ever seen on the blue of the first screen.
   const zs = [0, 1, 2].map(() => label(world, 'z', 0, 0, `font:italic 600 44px ${SERIF};fill:${C.paper}`, { 'text-anchor': 'middle' }));
   // On the phone, a few marks beside whoever is speaking.
@@ -229,7 +243,7 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   const M = [{ x: -700, walk: 0 }, { x: -820, walk: 0 }, { x: -940, walk: 0 }];
   const L = lines.map(() => ({ on: 0 }));
   // The advisor in the room, and on the phone.
-  const V = { x: 1700, walk: 0, listen: 0, give: 0, wave: 0, bye: 0 };
+  const V = { x: 1700, walk: 0, listen: 0, give: 0, wave: 0, bye: 0, name: 0 };
   // How far each row of the notes is written.
   const W = talk.tasks.map(() => ({ w: 0 }));
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'sine.inOut' } });
@@ -332,6 +346,8 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
   at(4.085, .08, { x: 772, walk: 1, ease: 'sine.out' }, V);
   at(4.15, .02, { meet: 1, faceX: 6 });
   at(4.165, .025, { listen: 1 }, V);
+  at(4.165, .02, { name: 1 }, V);
+  at(4.775, .015, { name: 0 }, V);
   at(4.172, .03, { slideS: 1, ease: 'back.out(1.2)' });
   const speak = (i, from, to) => { at(from, .018, { on: 1, ease: pop }, L[i]); at(to, .012, { on: 0 }, L[i]); };
   speak(0, 4.2, 4.265);
@@ -514,6 +530,9 @@ export async function startFilm({ root, sections, papers, paperLabel, say, card:
     const ring = Math.max(0, S.vig);
     show(vig, ring > .001);
     set(vig, `translate(${VIG[0]} ${VIG[1]}) scale(${n(Math.max(.0001, ring))}) translate(${-VIG[0]} ${-VIG[1]})`);
+    if (ring > .001) callName.style.fill = dark() ? C.paper : C.ink;
+    roomName.setAttribute('opacity', n(V.name));
+    roomName.setAttribute('x', n(V.x));
     set(caller.arms[1], `rotate(${n(-7 - V.bye * (150 + Math.sin(time * 9) * 14))})`);
     set(caller.face, 'translate(-5 1)');
     const turn = S.talk % 1, speaking = S.talk > 0 && S.talk < 3;

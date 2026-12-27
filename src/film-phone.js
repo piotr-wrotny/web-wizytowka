@@ -216,6 +216,8 @@ const SCENES = {
       caller.arms[1].setAttribute('transform', 'rotate(-7)');
       set(caller.face, 'translate(-5 1)');
       k.stroke(vig, circle(...VIG), C.ink, 2.6);
+      // Who he is: the advisor's name under his cut-out (founder, 2026-12-27), plain, in paper on the blue screen.
+      k.label(vig, content.name, VIG[0], VIG[1] + VIG[2] + 34, `font:600 29px ${SANS};fill:${C.paper}`, { 'text-anchor': 'middle', 'dominant-baseline': 'central' });
       const thought = bubble(k, world, content.say, 170, 452, 300);
       const pills = content.questions.map((question, i) => {
         const g = group(world, { visibility: 'hidden' });
@@ -270,7 +272,8 @@ const SCENES = {
     build({ svg, k, content }) {
       const defs = el('defs', {}, svg);
       const world = group(svg);
-      const GROUND = 735, K = .78, HEAD = GROUND - 262 * K;
+      // The ground is a little higher than in the other frames: the advisor's name stands under his feet.
+      const GROUND = 705, K = .78, HEAD = GROUND - 262 * K;
       // The page of notes: its title and heading, then a numbered row with a hairline for each answer, written in as it is said.
       const slide = group(world);
       const SW = 500, sheet = paperSheet(k, slide, SW, content.slide.title);
@@ -291,9 +294,9 @@ const SCENES = {
       const SH = rowY(2) + 30;
       sheet.close(SH);
       const writer = k.pencil(slide, 3.2);
-      const slideAt = [300, 30 + SH / 2];
+      const slideAt = [300, 6 + SH / 2];
       // People: three of his team, the hero, and the advisor in blue, turned to them.
-      const xs = [64, 172, 280, 388, 516];
+      const xs = [52, 156, 260, 364, 496];
       const shades = xs.map(() => k.shade(world, 0, GROUND + 3, 46));
       const team = TEAM.map(opts => k.figure(world, opts));
       const hero = k.figure(world, { tie: true });
@@ -303,14 +306,17 @@ const SCENES = {
       const P = xs.map((x, i) => ({ id: i, mx: x, my: GROUND, k: K * (i < 3 ? [.95, .97, .92][i] : 1), smile: i === 3 ? 0 : 1, faceX: i === 4 ? -5 : 5, walk: 0, listen: 0, give: 0, wave: 0, hold: 0 }));
       const V = P[4], H = P[3];
       // Who speaks: the advisor asks, then the three of them answer.
-      const says = [bubble(k, world, content.talk.ask, xs[4], HEAD - 8, 404), ...content.talk.answers.map((text, i) => bubble(k, world, text, xs[i], HEAD - 8, 404))];
+      const says = [bubble(k, world, content.talk.ask, xs[4], HEAD - 8, 378), ...content.talk.answers.map((text, i) => bubble(k, world, text, xs[i], HEAD - 8, 378))];
+      const nameTag = k.label(world, content.name, xs[4], GROUND + 30, `font:600 29px ${SANS};fill:${C.ink}`, { 'text-anchor': 'middle', 'dominant-baseline': 'central', opacity: 0 });
       const cover = group(world, { visibility: 'hidden' });
       const { COVER, coverSeal } = k.drawBook(cover, content.ending);
       coverSeal.parentNode.setAttribute('visibility', 'hidden');
-      const S = { say0: 0, say1: 0, say2: 0, say3: 0, r0: 0, r1: 0, r2: 0, bind: 0, bk: 0, pass: 0, take: 0, left: 0 };
+      const S = { say0: 0, say1: 0, say2: 0, say3: 0, r0: 0, r1: 0, r2: 0, bind: 0, bk: 0, pass: 0, take: 0, left: 0, name: 0 };
       const tl = gsap.timeline({ paused: true, defaults: { ease: 'sine.inOut' } });
       const at = (t, d, vars, target = S) => tl.to(target, { duration: d, ...vars }, t);
       at(.3, .4, { listen: 1 }, V);
+      at(.3, .4, { name: 1 });
+      at(11.0, .25, { name: 0 });
       at(.7, .35, { say0: 1, ease: pop });
       at(2.3, .2, { say0: 0 });
       [0, 1, 2].forEach(i => {
@@ -348,6 +354,7 @@ const SCENES = {
           P.forEach((p, i) => { if (i < 4) p.faceX = speaker >= 0 && speaker !== i && xs[speaker] < p.mx ? -5 : 5; });
           people.forEach((person, i) => { pose(person, P[i], time); set(shades[i], `translate(${n(P[i].mx)} 0) scale(${n(P[i].k)} 1)`); });
           says.forEach(({ g, tip }, i) => grow(g, tip, S[`say${i}`]));
+          nameTag.setAttribute('opacity', n(S.name));
           rows.forEach(({ row, reveal, width }, i) => {
             row.setAttribute('opacity', n(seg(S[`r${i}`], 0, .12)));
             reveal.setAttribute('width', n(S[`r${i}`] * (width + 8)));

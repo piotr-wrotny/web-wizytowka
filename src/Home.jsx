@@ -122,11 +122,11 @@ export function Home() {
   // real text of the screens (founder, 2026-12-05).
   useFilm('(min-width: 901px) and (min-height: 560px)', 'film-on', { load: async () => {
     const { startFilm } = await import('./film.js');
-    return () => startFilm({ root: film.current, sections: [document.querySelector('.story-hero'), ...document.querySelectorAll('.story .slide')], papers: story.papers, paperLabel: story.paperLabel, say: story.turn.say, card: { title: story.turn.sheet.title, label: story.turn.sheetLabel, questions: story.turn.sheet.items }, slide: story.meeting.sheet, ending, team: story.ending.team, talk: story.meeting.talk });
+    return () => startFilm({ root: film.current, name: site.name, sections: [document.querySelector('.story-hero'), ...document.querySelectorAll('.story .slide')], papers: story.papers, paperLabel: story.paperLabel, say: story.turn.say, card: { title: story.turn.sheet.title, label: story.turn.sheetLabel, questions: story.turn.sheet.items }, slide: story.meeting.sheet, ending, team: story.ending.team, talk: story.meeting.talk });
   } });
   useFilm('(max-width: 900px)', 'phone-film', { load: async () => {
     const { startPhoneFilm } = await import('./film-phone.js');
-    return () => startPhoneFilm({ slots: [...document.querySelectorAll('.kadr')], content: { say: story.turn.say, questions: story.turn.sheet.items, slide: story.meeting.sheet, talk: story.meeting.talk, ending, team: story.ending.team } });
+    return () => startPhoneFilm({ slots: [...document.querySelectorAll('.kadr')], content: { name: site.name, say: story.turn.say, questions: story.turn.sheet.items, slide: story.meeting.sheet, talk: story.meeting.talk, ending, team: story.ending.team } });
   } });
   return <main id="tresc" tabIndex="-1">
     <div className="film" ref={film} aria-hidden="true" />
