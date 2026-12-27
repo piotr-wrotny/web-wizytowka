@@ -136,7 +136,10 @@ function SamplePage() {
     </Section>
     <Section id="etykiety" title={sample.labels.title}><Sources rows={sample.labels.rows} /></Section>
     <Section id="dalej" title={sample.rest.title} theme="desk"><Cells items={sample.rest.items} /></Section>
-    <Section id="oferta" title={sample.apart.title} theme="ink"><div className="prose"><p>{sample.apart.text}</p></div></Section>
+    <Section id="oferta" title={sample.apart.title} theme="ink">
+      <div className="prose"><p>{sample.apart.text}</p></div>
+      <p className="part-link"><TextLink href={sample.apart.link.href}>{sample.apart.link.label}</TextLink></p>
+    </Section>
     <Closing {...closing} />
   </main>;
 }
@@ -172,7 +175,7 @@ function AboutPage() {
     <Section id="czego-nie-robie" title={about.never.title} theme="ink"><Rows mark="cross" items={about.never.items} /></Section>
     <Section id="wprost" title={about.plain.title}>
       <div className="prose">{about.plain.text.map(p => <p key={p}>{p}</p>)}</div>
-      <p className="part-link"><TextLink href={about.plain.link.href}>{about.plain.link.label}</TextLink></p>
+      <p className="part-link part-links">{about.plain.links.map(l => <TextLink key={l.href} href={l.href}>{l.label}</TextLink>)}</p>
     </Section>
     <Closing {...closing} />
   </main>;

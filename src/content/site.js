@@ -267,7 +267,7 @@ export const site = {
         ['Załączniki', 'Źródła ustaleń, karta zlecenia dla dowolnego wykonawcy i pytania do prawnika.'],
       ],
     },
-    apart: { title: 'Opinia nie jest ofertą.', text: 'Nie ma w niej ceny moich usług. Jeśli poprosisz o propozycję dalszej pracy, dostaniesz ją jako osobny dokument.' },
+    apart: { title: 'Opinia nie jest ofertą.', text: 'Nie ma w niej ceny moich usług. Jeśli poprosisz o propozycję dalszej pracy, dostaniesz ją jako osobny dokument.', link: { label: 'Zobacz, jak przebiega audyt', href: '/audyt/' } },
   },
 
   // ------------------------------------------------------------------ /po-audycie/
@@ -351,7 +351,10 @@ export const site = {
         consent.employment ? 'Pracuję na etacie, a doradztwo prowadzę osobno. Dlatego przyjmuję jeden, najwyżej dwa audyty w miesiącu.' : 'Przyjmuję jeden, najwyżej dwa audyty w miesiącu.',
         'Audyty w tej formie dopiero zaczynam, więc nie znajdziesz tu ściany z logotypami klientów. Zamiast tego możesz przeczytać przykładową opinię i sam ocenić, jak myślę.',
       ],
-      link: { label: 'Przeczytaj przykładową opinię', href: '/przykladowa-opinia/' },
+      links: [
+        { label: 'Przeczytaj przykładową opinię', href: '/przykladowa-opinia/' },
+        { label: 'Zobacz, jak przebiega audyt', href: '/audyt/' },
+      ],
     },
   },
 

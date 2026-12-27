@@ -713,6 +713,7 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .part-wide .part-intro{grid-column:6/-1;margin-top:.3em;max-width:56ch}
 .part-wide .part-body{grid-column:1/-1;margin-top:clamp(12px,2vw,28px)}
 .part-link{margin-top:clamp(20px,2.4vw,32px)}
+.part-links{display:flex;flex-wrap:wrap;gap:4px 30px}
 .prose{font-size:var(--t-lead);line-height:1.6;max-width:58ch}
 .prose p+p{margin-top:1em}
 
