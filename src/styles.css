@@ -662,7 +662,7 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .kadr path{stroke-linecap:round;stroke-linejoin:round}
 .kadr .b1,.kadr .boil .b0{visibility:hidden}
 .kadr .boil .b1{visibility:inherit}
-.phone-film .beat:has(.kadr[data-on]) .slide-grid{display:flex;flex-direction:column}
+.phone-film .beat:has(.kadr[data-on]) .slide-grid{display:flex;flex-direction:column;align-items:stretch}
 .phone-film .beat:has(.kadr[data-on]) .slide-copy{display:contents}
 .phone-film .beat:has(.kadr[data-on]) .kadr{order:1}
 .phone-film .beat:has(.kadr[data-on]) .slide-action{order:2}
@@ -680,7 +680,7 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .phone-film .beat-koniec:has(.kadr[data-on]) .slide-grid{display:contents}
 .phone-film .beat-koniec:has(.kadr[data-on]) .slide-copy>*{margin-inline:var(--gutter)}
 .phone-film .beat-koniec:has(.kadr[data-on]) .kadr{width:min(100% - var(--gutter)*2,calc(66svh*.8))}
-.phone-film .beat-koniec:has(.kadr[data-on]) .story-go{order:2}
+.phone-film .beat-koniec:has(.kadr[data-on]) .story-go{order:2;margin-inline:var(--gutter)}
 .phone-film .beat-koniec:has(.kadr[data-on]) .slide-action{order:3;margin-top:20px}
 
 @media(max-width:1100px){.market-pile{grid-column:7/-1}}
