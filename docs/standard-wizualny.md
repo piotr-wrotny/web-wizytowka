@@ -196,7 +196,7 @@ Jedno działanie na całej stronie, zawsze tymi samymi słowami: **„Umów bezp
 
 ### 5.9 Formularz
 
-Jest jeden: **karta z trzema pytaniami** na `/rozmowa/`. Mówi wprost, że niczego nie wysyła.
+Jest jeden: **karta z trzema pytaniami** na `/rozmowa/`. Mówi wprost, że niczego nie wysyła, i mówi to przed przyciskiem. Podpowiedzi, błąd i to zdanie mają `--t-small`, a nazwa karty `--t-body`: to treść, nie metadane.
 
 - **Pole to linia do pisania**: bez ramki, sama dolna krawędź `--field-line`, hover: tusz, fokus: niebieska i pogrubiona do 2 px, błąd: czerwona. Min. 44 px.
 - Pytanie jest etykietą w kursywie szeryfowej (`.card-q`). Otwarte ma znak `query` w `--ink-soft`; po odpowiedzi rysuje się niebieski ✓. Wystarczy odpowiedź na jedno.

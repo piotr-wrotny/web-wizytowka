@@ -837,9 +837,11 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .reach a:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .reach svg{flex:none;width:26px;height:26px;color:var(--blue)}
 .reach small{display:block;font-family:var(--sans);font-size:var(--t-meta);font-weight:400;letter-spacing:0;color:var(--ink-soft)}
-.contact-sheet .sheet-bar h2{font-family:inherit;font-size:inherit;font-weight:500;letter-spacing:0;line-height:inherit;color:var(--ink)}
+.contact-sheet .sheet-bar{align-items:baseline;font-size:var(--t-small)}
+.contact-sheet .sheet-bar h2{font-family:inherit;font-size:var(--t-body);font-weight:600;letter-spacing:0;line-height:1.5;color:var(--ink)}
+.card :is(.field-hint,.field-error,.demo-notice){font-size:var(--t-small)}
 .card .mail-foot{padding-block:20px 22px}
-.card .demo-notice{margin-top:14px;max-width:52ch}
+.card .demo-notice{margin-bottom:16px;max-width:52ch}
 .article-page>.wrap>.article-body:last-child{margin-bottom:var(--section)}
 .draft-preview p>a{color:var(--blue);overflow-wrap:anywhere}
 

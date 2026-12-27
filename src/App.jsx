@@ -246,8 +246,8 @@ function ContactCard() {
           {i === 0 && empty && <p className="field-error" id="card-error" role="alert">{contact.empty}</p>}
         </div>)}
         <div className="mail-foot">
-          <Button type="submit" compact>{contact.button}</Button>
           <p className="demo-notice">{contact.how}</p>
+          <Button type="submit" compact>{contact.button}</Button>
         </div>
       </fieldset>
       <noscript><p className="demo-notice card-noscript">Ten formularz wymaga JavaScriptu. Zadzwoń albo napisz na podany adres.</p></noscript>
