@@ -547,7 +547,7 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .js-motion .plan-fix .mark path{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--r))}
 .js-motion .slide-visual .rec .mark path{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--r))}
 
-/* The ending is a dossier: two earlier sheets show under the compendium. */
+/* The ending is a dossier: two earlier sheets show under the opinion. */
 .beat-koniec .slide-visual{position:relative}
 .beat-koniec .slide-visual::before,.beat-koniec .slide-visual::after{content:'';position:absolute;inset:0;border:1px solid #c6ccc7;border-radius:3px;background:#fcfdfb}
 .beat-koniec .slide-visual::before{rotate:-2.4deg}
@@ -594,7 +594,7 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
   .js-motion .beat-zwrot .slide-visual>.sheet{opacity:1;position:relative;transform-style:preserve-3d}
   .js-motion .beat-zwrot .flow-sheet::after{content:'';position:absolute;inset:-1px;border:1px solid #c6ccc7;border-radius:3px;background:#f4f6f3;transform:rotateY(180deg) translateZ(1px);backface-visibility:hidden}
 
-  /* The ending: the earlier sheets lie deeper under the compendium and close up as the camera comes down. */
+  /* The ending: the earlier sheets lie deeper under the opinion and close up as the camera comes down. */
   .js-motion .beat-koniec .slide-visual::before{translate:0 0 calc(-6px - (1 - var(--cam))*150px)}
   .js-motion .beat-koniec .slide-visual::after{translate:0 0 calc(-3px - (1 - var(--cam))*75px)}
 }
@@ -621,10 +621,10 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .film-on .beat-stawka .slide-copy{opacity:var(--t)}
 /* The turn is held longer too (280vh): the room has to leave and the card has to arrive and be read. */
 .film-on.js-motion .beat-zwrot.slide-stage{height:280vh}
-/* The meeting in the company is one scene (360vh): the call ends, the team comes in, everyone speaks, the slide becomes the
+/* The meeting in the company is one scene (360vh): the call ends, the team comes in, everyone speaks, the notes become the
    book. The link to the service page comes after the book has been handed over, never before it. */
 .film-on.js-motion .beat-spotkanie.slide-stage{height:360vh;--v:clamp(0,calc((var(--sp,1) - .93)*16),1)}
-/* The ending is the fourth act of the film: the compendium opens as its object, then the hero stands among his team (350vh:
+/* The ending is the fourth act of the film: the opinion opens as its object, then the hero stands among his team (350vh:
    the sealed plan is held for over half a screen before it closes, and the last picture is held as long again). */
 .film-on.js-motion .beat-koniec.slide-stage{height:350vh}
 /* The way out of the happy ending: one green button under the hero, only while the film plays. It arrives after the team
@@ -634,7 +634,7 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .btn-go:hover{background:var(--green-deep)}
 .film-on.js-motion .beat-koniec{--go:clamp(0,calc((var(--sp,1) - .89)*16),1)}
 .film-on.js-motion .beat-koniec .story-go{display:block;position:absolute;left:70%;bottom:clamp(20px,6.5vh,64px);margin:0;translate:-50% calc((1 - var(--go))*14px);opacity:var(--go)}
-/* Whoever took the green button finds the hero on the contact card, compendium in hand, and a green edge on the card.
+/* Whoever took the green button finds the hero on the contact card, opinion in hand, and a green edge on the card.
    The fields keep their own language (red query, blue tick); green never marks a field. */
 .go-wipe{position:fixed;inset:0;z-index:200;background:var(--green);clip-path:circle(0 at var(--x) var(--y));animation:go-in .55s var(--ease) forwards}
 .go-wipe.out{clip-path:none;animation:go-out .7s ease forwards}

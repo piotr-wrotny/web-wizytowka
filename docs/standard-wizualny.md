@@ -254,7 +254,6 @@ Jeden język: **ołówek stawia znaki, kartki są kładzione na biurku, tusz wyp
 | `strike` | czerwone skreślenie przeciąga się w poprzek | szkic w `Proof` |
 | `rule` | linia tuszu rysuje się od lewej | mapa etapów w hero |
 | `appear` | samo krycie | panel sytuacji, uwagi |
-| `mail-in` | kartka komentarza wsuwa się z −10 px | strona przewodnika, po odhaczeniu narzędzia |
 | `mail-lift` | kartka unosi się o 10 px z obrotem −0.5° i wraca | list przewodnika, po sprawdzeniu adresu |
 
 ### 7.4 Sceny sterowane przewijaniem
