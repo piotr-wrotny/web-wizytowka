@@ -793,7 +793,9 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 
 /* The two sizes of the service */
 .offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
-.offer-sheet{display:grid;grid-row:span 2;grid-template-rows:subgrid;gap:0}
+/* The heading and each of the three rows stand on one line in both sheets. */
+.offer-sheet{display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:0}
+.offer-sheet .fs-card{display:grid;grid-row:span 3;grid-template-rows:subgrid;gap:0}
 .offer-sheet header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding:clamp(20px,2.4vw,30px) clamp(18px,2.4vw,32px) 16px;border-bottom:1px solid var(--line)}
 .offer-sheet h3{font-size:var(--t-h3);line-height:1.15}
 .offer-price{font-family:var(--serif);font-size:var(--t-h3);line-height:1.15;color:var(--blue);font-variant-numeric:lining-nums;white-space:nowrap}
@@ -852,8 +854,7 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .closing{padding-block:clamp(88px,12vw,176px)}
 .closing h2{font-size:var(--t-display);line-height:.99;letter-spacing:-.032em;max-width:13ch}
 .closing p{margin-block:clamp(22px,2.6vw,36px);font-size:clamp(1.1875rem,1.7vw,1.5rem);line-height:1.48;max-width:36ch}
-.footer-side p+p{margin-top:4px}
-.footer-side a{display:inline-block;padding-block:8px;margin-block:-4px;color:var(--paper);overflow-wrap:anywhere}
+.footer-side a{display:inline-flex;align-items:center;min-height:44px;color:var(--paper);overflow-wrap:anywhere}
 
 @media(max-width:1180px){.header-role{visibility:hidden}.page-role{display:block}}
 @media(max-width:1000px){.site-nav{gap:16px}.header-role{display:none}.wordmark{margin-right:auto}}
