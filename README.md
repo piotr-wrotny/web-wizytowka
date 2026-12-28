@@ -9,6 +9,7 @@ Strona `piotrwrotny.pl`. Prowadzi odwiedzającego do bezpłatnej rozmowy, a z ni
 | `/` | Historia odwiedzającego (film), sytuacje, dlaczego nie zaczynam od szkolenia, skąd to wiadomo, pytania do mnie |
 | `/audyt/` | Usługa: sześć pytań, przebieg, czas, dwie wielkości z ceną, kiedy audytu nie trzeba |
 | `/przykladowa-opinia/` | Co zostaje w firmie: pierwsza strona, trzy etykiety, cały dokument w PDF (przykład fikcyjny) |
+| `/branze/oprogramowanie/` | Podstrona dla dostawców oprogramowania, wysyłana linkiem; nie ma jej w menu |
 | `/po-audycie/` | Co może się okazać; szkolenie i wdrożenie |
 | `/o-mnie/` | Kim jestem, jak pracuję, czego nie robię |
 | `/teksty/` | Lista tekstów; teksty są pod `/analizy/…/` |
