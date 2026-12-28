@@ -202,6 +202,12 @@ export function Home() {
       </div>
     </section>
 
+    {/* The one real case stands right after the story, before anything else is asked of the reader. */}
+    {consent.story && <Section id="historia" title={caseStory.title} theme="ink">
+      <div className="prose"><p>{caseStory.short}</p></div>
+      <p className="part-link"><TextLink href={caseStory.link.href}>{caseStory.link.label}</TextLink></p>
+    </Section>}
+
     <Section id="sytuacje" title={cases.title} intro={cases.intro} theme="desk" wide>
       <ul className="says">{cases.items.map(item => <li key={item.q}>
         <h3>„{item.q}”</h3>
@@ -224,11 +230,6 @@ export function Home() {
     <Section id="pytania" title={askMe.title} theme="desk">
       <Rows mark="query" className="asked" items={askMe.items.map(item => [`„${item.q}”`, item.a])} />
     </Section>
-
-    {consent.story && <Section id="historia" title={caseStory.title} theme="ink">
-      <div className="prose"><p>{caseStory.short}</p></div>
-      <p className="part-link"><TextLink href={caseStory.link.href}>{caseStory.link.label}</TextLink></p>
-    </Section>}
 
     <section className="section about wrap" id="o-mnie" aria-labelledby="about-title">
       <div className="about-grid about-card">

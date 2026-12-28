@@ -6,7 +6,7 @@ Strona `piotrwrotny.pl`. Prowadzi odwiedzającego do bezpłatnej rozmowy, a z ni
 
 | Adres | Po co jest |
 |---|---|
-| `/` | Historia odwiedzającego (film), sytuacje, dlaczego nie zaczynam od szkolenia, skąd to wiadomo, pytania do mnie |
+| `/` | Historia odwiedzającego (film), prawdziwy przypadek (folder), sytuacje, dlaczego nie zaczynam od szkolenia, skąd to wiadomo, pytania do mnie |
 | `/audyt/` | Usługa: plansza pięciu pytań, przebieg, czas, plansza ceny, kiedy audytu nie trzeba |
 | `/przykladowa-opinia/` | Co zostaje w firmie: pierwsza strona, trzy etykiety, cały dokument w PDF (przykład fikcyjny) |
 | `/branze/oprogramowanie/` | Podstrona dla dostawców oprogramowania, wysyłana linkiem; nie ma jej w menu |
@@ -22,7 +22,7 @@ Dawne adresy (`/konsultacja/`, `/przewodnik/`, `/czego-nie-robie/`, `/materialy/
 
 Źródłem prawdy jest baza wiedzy `ekspert-folder-assety`, folder `wiedza/komunikacja/strona/`. Najpierw popraw tekst tam, potem w `src/content/site.js`. Wzór opinii (`public/przykladowa-opinia.pdf` i obraz pierwszej strony) też powstaje w bazie wiedzy.
 
-Zdania, które czekają na zgodę (historia folderu, prowizje, etat, „nie kontrola pracowników”), włącza obiekt `consent` na początku `src/content/site.js`. Wyłączone nie trafiają na stronę.
+Zdania, które czekają na zgodę (prowizje, etat, „nie kontrola pracowników”), włącza obiekt `consent` na początku `src/content/site.js`. Wyłączone nie trafiają na stronę.
 
 ## Kod
 
