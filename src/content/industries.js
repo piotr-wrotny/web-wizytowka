@@ -23,6 +23,7 @@ export const industryPages = [
       ],
     },
     questions: {
+      drawing: '/branze/rys-opinia.svg',
       title: 'Cztery pytania, na które odpowiem na piśmie',
       items: [
         ['Gdzie już teraz możecie używać AI?', 'Biorę z Wami kilka dawnych zapytań i ofert i patrzę, przy którym kroku AI by pomogło, a przy którym nie.'],
@@ -42,7 +43,7 @@ export const industryPages = [
       ],
       price: 'Jak przebiega audyt i ile kosztuje',
     },
-    developers: { title: 'A programiści?', text: 'Chętnie siadam i z nimi. Sami najlepiej wiedzą, czym pisać kod, więc pytam o co innego: co wolno wysłać do AI, kto sprawdza wynik i za co firma płaci.' },
+    developers: { drawing: '/branze/rys-rozmowa.svg', title: 'A programiści?', text: 'Chętnie siadam i z nimi. Sami najlepiej wiedzą, czym pisać kod, więc pytam o co innego: co wolno wysłać do AI, kto sprawdza wynik i za co firma płaci.' },
     notNeeded: {
       title: 'Kiedy mnie nie potrzebujecie',
       items: [

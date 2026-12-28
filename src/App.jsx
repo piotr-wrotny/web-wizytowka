@@ -150,6 +150,11 @@ function SamplePage() {
 /* ------------------------------------------------------------------ /branze/…/
    One industry: its situations, the four questions of the opinion, a sample verdict and when he is
    not needed. No animation; one drawing from the brand's set. */
+/* A drawing from the brand's set, without its caption. Decoration beside text that says the same, so no alternative text. */
+function Drawing({ src }) {
+  return <img className="page-drawing" src={src} alt="" width="880" height="528" />;
+}
+
 function IndustryPage({ page }) {
   const { ending } = storyFor(site.story, page.slug);
   const marks = ['tick', ...verdictMarks];
@@ -157,8 +162,10 @@ function IndustryPage({ page }) {
     <PageHead title={page.title} lead={page.lead} visual={<img className="page-drawing" src={page.drawing} alt="" width="880" height="528" />}>
       <div className="page-actions"><Talk /></div>
     </PageHead>
-    <Section id="sytuacje" title={page.situations.title} intro={page.situations.intro} theme="desk"><Rows items={page.situations.items} /></Section>
-    <Section id="pytania" title={page.questions.title}><Rows numbered items={page.questions.items} /></Section>
+    <Section id="sytuacje" title={page.situations.title} intro={page.situations.intro} theme="desk" wide>
+      <ul className="voices">{page.situations.items.map(([said, then]) => <li key={said}><h3>{said}</h3><p>{then}</p></li>)}</ul>
+    </Section>
+    <Section id="pytania" title={page.questions.title} aside={<Drawing src={page.questions.drawing} />}><Rows numbered items={page.questions.items} /></Section>
     <Section id="opinia" title={page.opinion.title} theme="desk">
       <div className="sheet verdict">
         <div className="sheet-bar"><p>{page.opinion.sheet}</p><p>{ending.sheet.label}</p></div>
@@ -169,7 +176,7 @@ function IndustryPage({ page }) {
       </div>
       <p className="part-link part-links"><TextLink href={ending.action.href}>{ending.action.label}</TextLink><TextLink href="/audyt/">{page.opinion.price}</TextLink></p>
     </Section>
-    <Section id="programisci" title={page.developers.title}><div className="prose"><p>{page.developers.text}</p></div></Section>
+    <Section id="programisci" title={page.developers.title} aside={<Drawing src={page.developers.drawing} />}><div className="prose"><p>{page.developers.text}</p></div></Section>
     <Section id="kiedy-nie" title={page.notNeeded.title} theme="ink"><Rows mark="cross" items={page.notNeeded.items} /></Section>
     <Closing {...site.closing} />
   </main>;
