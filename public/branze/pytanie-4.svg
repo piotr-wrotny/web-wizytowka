@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 128">
+  <defs>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M1 0v4" fill="none" stroke="var(--blue,#2340c8)" stroke-width="0.9"/>
+    </pattern>
+  </defs>
+  <polygon points="80,47.75 142.79,84 80,120.25 17.21,84" fill="none" stroke="var(--muted,#4d5359)" stroke-width="0.8" stroke-linejoin="round"/>
+  <polygon points="74.98,41.95 120.18,68.05 64.93,99.95 19.72,73.85" fill="var(--sheet,#fcfdfb)"/>
+  <polygon points="19.72,73.85 64.93,99.95 64.93,107.2 19.72,81.1" fill="var(--sheet,#fcfdfb)"/>
+  <polygon points="64.93,99.95 120.18,68.05 120.18,75.3 64.93,107.2" fill="var(--desk,#e2e6e2)"/>
+  <polyline points="64.93,99.95 19.72,73.85" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="64.93,99.95 120.18,68.05" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="64.93,99.95 64.93,107.2" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="74.98,41.95 120.18,68.05 120.18,75.3 64.93,107.2 19.72,81.1 19.72,73.85" fill="none" stroke="var(--ink,#14161a)" stroke-width="1.4" stroke-linejoin="round"/>
+  <polyline points="19.72,78.68 64.93,104.78 120.18,72.88" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="19.72,76.27 64.93,102.37 120.18,70.47" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="74.98,41.95 120.18,68.05 113.9,71.67 68.7,45.58" fill="var(--desk,#e2e6e2)" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linejoin="round"/>
+  <polygon points="68.07,51.74 78.74,57.9 68.07,64.06 57.4,57.9" fill="var(--blueLight,#e7ebff)"/>
+  <polygon points="68.07,51.74 78.74,57.9 68.07,64.06 57.4,57.9" fill="url(#hatch)" stroke="var(--blue,#2340c8)" stroke-width="1.1" stroke-linejoin="round"/>
+  <polyline points="79.06,64.24 97.89,75.12" fill="none" stroke="var(--ink,#14161a)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="54.26,59.71 64.93,65.88 54.26,72.04 43.58,65.88" fill="var(--sheet,#fcfdfb)" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linejoin="round"/>
+  <polyline points="65.25,72.22 84.08,83.09" fill="none" stroke="var(--muted,#4d5359)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="40.44,67.69 51.12,73.85 40.44,80.01 29.77,73.85" fill="var(--sheet,#fcfdfb)" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linejoin="round"/>
+  <polyline points="51.43,80.19 61.48,85.99" fill="none" stroke="var(--muted,#4d5359)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="65.31,55.36 64.3,60 84.52,57.47" fill="none" stroke="var(--ink,#14161a)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="112.02,83.64 115.79,85.81 81.88,105.39 78.12,103.21" fill="var(--sheet,#fcfdfb)"/>
+  <polygon points="78.12,103.21 81.88,105.39 81.88,109.74 78.12,107.56" fill="var(--sheet,#fcfdfb)"/>
+  <polygon points="81.88,105.39 115.79,85.81 115.79,90.16 81.88,109.74" fill="var(--desk,#e2e6e2)"/>
+  <polyline points="81.88,105.39 78.12,103.21" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="81.88,105.39 115.79,85.81" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="81.88,105.39 81.88,109.74" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="112.02,83.64 115.79,85.81 115.79,90.16 81.88,109.74 78.12,107.56 78.12,103.21" fill="none" stroke="var(--ink,#14161a)" stroke-width="1.4" stroke-linejoin="round"/>
+  <polyline points="83.14,100.31 86.91,102.49 86.91,106.84" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="112.02,83.64 115.79,85.81 115.79,90.16 120.81,82.91" fill="var(--sheet,#fcfdfb)" stroke="var(--ink,#14161a)" stroke-width="1.4" stroke-linejoin="round"/>
+  <polyline points="115.79,85.81 120.81,82.91" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="117.3,83.2 118.8,84.07 118.8,85.81 120.81,82.91" fill="var(--ink,#14161a)" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linejoin="round"/>
+</svg>

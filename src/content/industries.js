@@ -23,7 +23,6 @@ export const industryPages = [
       ],
     },
     questions: {
-      drawing: '/branze/rys-opinia.svg',
       title: 'Cztery pytania, na które odpowiem na piśmie',
       items: [
         ['Gdzie już teraz możecie używać AI?', 'Biorę z Wami kilka dawnych zapytań i ofert i patrzę, przy którym kroku AI by pomogło, a przy którym nie.'],

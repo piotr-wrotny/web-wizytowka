@@ -165,7 +165,13 @@ function IndustryPage({ page }) {
     <Section id="sytuacje" title={page.situations.title} intro={page.situations.intro} theme="desk" wide>
       <ul className="voices">{page.situations.items.map(([said, then]) => <li key={said}><h3>{said}</h3><p>{then}</p></li>)}</ul>
     </Section>
-    <Section id="pytania" title={page.questions.title} aside={<Drawing src={page.questions.drawing} />}><Rows numbered items={page.questions.items} /></Section>
+    <Section id="pytania" title={page.questions.title} wide>
+      <ol className="panels">{page.questions.items.map(([question, how], i) => <li key={question}>
+        <span className="panel-number" aria-hidden="true">{i + 1}</span>
+        <img className="panel-drawing" src={`/branze/pytanie-${i + 1}.svg`} alt="" width="320" height="256" />
+        <div className="panel-text"><h3>{question}</h3><p>{how}</p></div>
+      </li>)}</ol>
+    </Section>
     <Section id="opinia" title={page.opinion.title} theme="desk">
       <div className="sheet verdict">
         <div className="sheet-bar"><p>{page.opinion.sheet}</p><p>{ending.sheet.label}</p></div>
