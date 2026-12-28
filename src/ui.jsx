@@ -1,5 +1,6 @@
 import { ArrowRight } from '@phosphor-icons/react';
 import { site as rawSite, sourceLabels } from './content/site';
+import { industryPages as rawIndustryPages } from './content/industries';
 import { articles as rawArticles } from './content/articles';
 import { glossary as rawGlossary } from './content/glossary';
 
@@ -14,6 +15,7 @@ const plDeep = v => typeof v === 'string' ? pl(v) : Array.isArray(v) ? v.map(plD
 // Addresses and the phone number are used in links, so they stay as written.
 export const site = { ...plDeep(rawSite), email: rawSite.email, phone: rawSite.phone };
 export const articles = plDeep(rawArticles);
+export const industryPages = plDeep(rawIndustryPages);
 export const glossary = plDeep(rawGlossary);
 
 /* The reviewer's pencil. Blue confirms, red corrects. These marks are the site's one graphic device: they appear where

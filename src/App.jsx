@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowLeft, CaretDown, Copy, Check, Phone, EnvelopeSimple } from '@phosphor-icons/react';
 import { formatDate, readingMinutes } from './content/articles';
 import { consent } from './content/site';
-import { pl, site, articles, glossary, Mark, Note, TextLink, Button, Talk, PageHead, Section, Rows, Cells, Sources, Closing, verdictMarks } from './ui';
+import { pl, site, articles, industryPages, glossary, Mark, Note, TextLink, Button, Talk, PageHead, Section, Rows, Cells, Sources, Closing, verdictMarks } from './ui';
 import { isPinnedScene, sceneEnd } from './scenes';
 import { Home } from './Home';
+import { storyFor } from './industry';
 
 const phoneHref = `tel:${site.phone.replace(/\s/g, '')}`;
 const mailHref = `mailto:${site.email}`;
@@ -13,6 +14,8 @@ export function getPageMeta(path) {
   const own = title => `${title} | ${site.name}`;
   const article = articles.find(a => path === `/analizy/${a.slug}/`);
   if (article) return { title: own(article.title), description: article.lead };
+  const industry = industryPages.find(page => page.path === path);
+  if (industry) return { title: own(industry.meta.title), description: industry.meta.description };
   const pages = {
     '/audyt/': { title: own('Audyt AI z pisemną opinią'), description: 'Gdzie AI może pomóc już teraz, co odłożyć i czego nie kupować. Audyt firmy: 9850 zł netto, do czterech tygodni. Ocena jednej sprawy: 3450 zł netto, dziesięć dni roboczych.' },
     '/przykladowa-opinia/': { title: own('Przykładowa opinia po audycie AI'), description: 'Zobacz dokument, który zostaje w firmie po audycie: gdzie AI może pomóc już teraz, co zrobić, co odłożyć, czego nie kupować i skąd to wiadomo. Przykład fikcyjny.' },
@@ -141,6 +144,34 @@ function SamplePage() {
       <p className="part-link"><TextLink href={sample.apart.link.href}>{sample.apart.link.label}</TextLink></p>
     </Section>
     <Closing {...closing} />
+  </main>;
+}
+
+/* ------------------------------------------------------------------ /branze/…/
+   One industry: its situations, the four questions of the opinion, a sample verdict and when he is
+   not needed. No animation; one drawing from the brand's set. */
+function IndustryPage({ page }) {
+  const { ending } = storyFor(site.story, page.slug);
+  const marks = ['tick', ...verdictMarks];
+  return <main id="tresc" tabIndex="-1" className="industry-page">
+    <PageHead title={page.title} lead={page.lead} visual={<img className="page-drawing" src={page.drawing} alt="" width="880" height="528" />}>
+      <div className="page-actions"><Talk /></div>
+    </PageHead>
+    <Section id="sytuacje" title={page.situations.title} intro={page.situations.intro} theme="desk"><Rows items={page.situations.items} /></Section>
+    <Section id="pytania" title={page.questions.title}><Rows numbered items={page.questions.items} /></Section>
+    <Section id="opinia" title={page.opinion.title} theme="desk">
+      <div className="sheet verdict">
+        <div className="sheet-bar"><p>{page.opinion.sheet}</p><p>{ending.sheet.label}</p></div>
+        <dl>{ending.rows.map((row, i) => <div key={row.label}>
+          <dt className={`verdict-${marks[i]}`}><Mark kind={marks[i]} />{row.label}</dt>
+          <dd><p>{page.opinion.verdict[i]}</p></dd>
+        </div>)}</dl>
+      </div>
+      <p className="part-link part-links"><TextLink href={ending.action.href}>{ending.action.label}</TextLink><TextLink href="/audyt/">{page.opinion.price}</TextLink></p>
+    </Section>
+    <Section id="programisci" title={page.developers.title}><div className="prose"><p>{page.developers.text}</p></div></Section>
+    <Section id="kiedy-nie" title={page.notNeeded.title} theme="ink"><Rows mark="cross" items={page.notNeeded.items} /></Section>
+    <Closing {...site.closing} />
   </main>;
 }
 
@@ -376,6 +407,7 @@ export function App({ path: suppliedPath }) {
     });
   }, [path]);
   const article = articles.find(a => path === `/analizy/${a.slug}/`);
+  const industry = industryPages.find(page => page.path === path);
   const Page = pages[path] || NotFound;
-  return <><Header overHero={path === '/'} path={path} />{article ? <ArticlePage article={article} /> : <Page />}<Footer /></>;
+  return <><Header overHero={path === '/'} path={path} />{article ? <ArticlePage article={article} /> : industry ? <IndustryPage page={industry} /> : <Page />}<Footer /></>;
 }

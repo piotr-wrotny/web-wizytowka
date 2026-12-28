@@ -1,3 +1,5 @@
+import { industryPages } from './industries.js';
+
 // Public content. The source of truth is the knowledge base (wiedza/komunikacja/strona/*.md in ekspert-folder-assety);
 // this file holds the published copy. Change the text there first, then here.
 // Founder, 2026-12-27: the site leads to an audit (or the assessment of one matter); trainings and implementations only follow
@@ -431,4 +433,4 @@ export const site = {
 // The three labels of the opinion, with the word that stands on the sheet.
 export const sourceLabels = { spr: 'Sprawdzone w dokumencie', roz: 'Wiemy z rozmowy', nie: 'Nie ustalono' };
 
-export const pageRoutes = ['/', '/audyt/', '/przykladowa-opinia/', '/po-audycie/', '/o-mnie/', '/teksty/', '/rozmowa/', '/analizy/od-odpowiedzi-do-wyniku/', '/analizy/kiedy-obecne-narzedzie-wystarczy/', '/prywatnosc/'];
+export const pageRoutes = ['/', '/audyt/', '/przykladowa-opinia/', '/po-audycie/', '/o-mnie/', '/teksty/', '/rozmowa/', '/analizy/od-odpowiedzi-do-wyniku/', '/analizy/kiedy-obecne-narzedzie-wystarczy/', '/prywatnosc/', ...industryPages.map(page => page.path)];

@@ -744,6 +744,9 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .has-visual .page-head-visual{grid-column:9/-1}
 .page-portrait{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
 .page-head-visual:has(.opinion-page){grid-column:8/-1!important}
+.industry-page .page-head-copy{grid-column:1/span 6}
+.industry-page .page-head-visual{grid-column:7/-1}
+.page-drawing{display:block;width:100%;height:auto}
 .opinion-page{display:block;overflow:hidden;rotate:1.2deg;box-shadow:0 1px 0 rgba(20,22,26,.05),0 40px 72px -32px rgba(8,10,20,.5);transition:rotate .5s var(--ease)}
 .opinion-page:hover{rotate:0deg}
 .opinion-page img{display:block;width:100%;height:auto}
