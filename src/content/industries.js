@@ -1,5 +1,5 @@
 // Pages for one industry each (founder, 2026-12-28): its situations in its own words, calm, without animation. The text comes
-// from wiedza/komunikacja/strona/branze/ in the knowledge base. DRAFT until the founder approves it: do not release before that.
+// from wiedza/komunikacja/strona/branze/ in the knowledge base. Approved by the founder on 2026-12-28.
 // The soft departments come first, sales above all, also in companies that write software (founder, 2026-12-28). `slug` is the
 // same as in `story.industry.options`; the film's example (service) is separate, approved text.
 export const industryPages = [
