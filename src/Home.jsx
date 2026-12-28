@@ -5,7 +5,7 @@ import { site, Mark, Note, TextLink, Talk, Words, Underline, Section, Rows, Sour
 import { useScenes } from './scenes';
 import { industryFromHash, industryHash, storyFor } from './industry';
 
-// The opinion of the story opens with "Już możecie", as the sample opinion does: a tick, like "Teraz".
+// The opinion of the story opens with "Największa szansa", as the sample opinion does: a tick, like "Najbliższe kroki".
 const endingMarks = ['tick', ...verdictMarks];
 
 /* A paper from the market: an offer, a newsletter, an invitation, a note. Illustrative, written for this page. In the story

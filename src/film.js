@@ -160,7 +160,7 @@ export async function startFilm({ root, name, sections, papers, paperLabel, say,
   // The pencil that writes on the large page: the same one he holds, seen as close as the page is.
   const writer = pencil(slide, 2.3);
   // The opinion, open on its verdict (a labelled example): what to do now, what to put off, what not to buy.
-  // Since 2026-12-27 it opens with a fourth group, "Już możecie", as the sample opinion does: a blue tick and a blue label.
+  // It opens with "Największa szansa", as the sample opinion does: a blue tick and a blue label.
   const COMP = [470, 0], COMPK = 1.44, COMP_AT = [1042, 235];
   const comp = group(top);
   const compRows = [];

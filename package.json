@@ -13,7 +13,7 @@
     "preview": "npm run build && wrangler dev",
     "deploy": "node scripts/check-deploy-branch.mjs && npm run build && wrangler deploy",
     "deploy:check": "npm run build && wrangler deploy --dry-run",
-    "test": "node --test tests/worker.test.mjs tests/industry.test.mjs"
+    "test": "node --test tests/worker.test.mjs tests/audit.test.mjs tests/industry.test.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",

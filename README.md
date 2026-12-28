@@ -7,7 +7,7 @@ Strona `piotrwrotny.pl`. Prowadzi odwiedzającego do bezpłatnej rozmowy, a z ni
 | Adres | Po co jest |
 |---|---|
 | `/` | Historia odwiedzającego (film), sytuacje, dlaczego nie zaczynam od szkolenia, skąd to wiadomo, pytania do mnie |
-| `/audyt/` | Usługa: sześć pytań, przebieg, czas, dwie wielkości z ceną, kiedy audytu nie trzeba |
+| `/audyt/` | Usługa: plansza pięciu pytań, przebieg, czas, plansza ceny, kiedy audytu nie trzeba |
 | `/przykladowa-opinia/` | Co zostaje w firmie: pierwsza strona, trzy etykiety, cały dokument w PDF (przykład fikcyjny) |
 | `/branze/oprogramowanie/` | Podstrona dla dostawców oprogramowania, wysyłana linkiem; nie ma jej w menu |
 | `/po-audycie/` | Co może się okazać; szkolenie i wdrożenie |
@@ -27,7 +27,7 @@ Zdania, które czekają na zgodę (historia folderu, prowizje, etat, „nie kont
 ## Kod
 
 - `src/content/site.js`: cała treść; `articles.js` i `glossary.js`: teksty i słownik na marginesie.
-- `src/ui.jsx`: wspólne części (`PageHead`, `Section`, `Rows`, `Cells`, `Sources`, `Closing`, znaki ołówka).
+- `src/ui.jsx`: wspólne części (`PageHead`, `Section`, `Rows`, `Cells`, `Panels`, `Sources`, `Closing`, znaki ołówka).
 - `src/Home.jsx`: strona główna z historią; `src/scenes.js`: sceny sterowane przewijaniem; `src/film.js`, `src/film-phone.js`, `src/film-kit.js`: rysowany film.
 - `src/App.jsx`: podstrony, nagłówek, stopka, metadane i routing.
 - `src/styles.css`: tokeny na początku, części podstron na końcu. Wygląd opisuje `docs/standard-wizualny.md`.

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowLeft, CaretDown, Copy, Check, Phone, EnvelopeSimple } from '@phosphor-icons/react';
 import { formatDate, readingMinutes } from './content/articles';
 import { consent } from './content/site';
-import { pl, site, articles, industryPages, glossary, Mark, Note, TextLink, Button, Talk, PageHead, Section, Rows, Cells, Sources, Closing, verdictMarks } from './ui';
+import { pl, site, articles, industryPages, glossary, Mark, Note, TextLink, Button, Talk, PageHead, Section, Panels, Rows, Cells, Sources, Closing, opinionMarks } from './ui';
 import { isPinnedScene, sceneEnd } from './scenes';
 import { Home } from './Home';
 import { storyFor } from './industry';
@@ -17,8 +17,8 @@ export function getPageMeta(path) {
   const industry = industryPages.find(page => page.path === path);
   if (industry) return { title: own(industry.meta.title), description: industry.meta.description };
   const pages = {
-    '/audyt/': { title: own('Audyt AI z pisemną opinią'), description: 'Gdzie AI może pomóc już teraz, co odłożyć i czego nie kupować. Audyt firmy: 9850 zł netto, do czterech tygodni. Ocena jednej sprawy: 3450 zł netto, dziesięć dni roboczych.' },
-    '/przykladowa-opinia/': { title: own('Przykładowa opinia po audycie AI'), description: 'Zobacz dokument, który zostaje w firmie po audycie: gdzie AI może pomóc już teraz, co zrobić, co odłożyć, czego nie kupować i skąd to wiadomo. Przykład fikcyjny.' },
+    '/audyt/': { title: own('Audyt AI z pisemną opinią'), description: 'Czy i gdzie AI pozwoli firmie zrobić więcej, czego do tego brakuje i czego nie kupować. Audyt firmy: 15 000 zł netto, płatne w dwóch częściach, do czterech tygodni.' },
+    '/przykladowa-opinia/': { title: own('Przykładowa opinia po audycie AI'), description: 'Zobacz dokument, który zostaje w firmie po audycie: gdzie firma może zrobić więcej, ile to jest warte, czego nie kupować i skąd to wiadomo. Przykład fikcyjny.' },
     '/po-audycie/': { title: own('Szkolenie i wdrożenie po audycie'), description: 'Szkolenie i wdrożenie AI? Tak, ale najpierw sprawdzam, czy pomogą. Co może się okazać po audycie i jak wtedy pracuję.' },
     '/o-mnie/': { title: own('O mnie'), description: 'Analityk i architekt, prowadzę program techniczny kilku zespołów. Jak pracuję, czego nie robię i co powinieneś o mnie wiedzieć.' },
     '/teksty/': { title: own('Teksty'), description: site.texts.lead },
@@ -91,22 +91,47 @@ function Footer() {
 }
 
 /* ------------------------------------------------------------------ /audyt/ */
+/* The price board: one large amount, then the way it is paid. Four fields under one drawing: the start, the card after the second
+   meeting, and the two ways on, equal in form, because stopping is a normal outcome. Below it the smaller service, on a sheet of its own. */
+function PriceBoard({ name, amount, unit, drawing, path, facts, one, after }) {
+  const list = rows => <dl className="price-facts">{rows.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>;
+  return <>
+    <article className="sheet price-board">
+      <header className="price-top">
+        <div><h3>{name}</h3><p className="price-amount">{amount} <small>{unit}</small></p></div>
+        <img src={drawing} alt="" width="640" height="320" />
+      </header>
+      <ol className="price-path">{path.map(step => <li key={step.name} className={`price-${step.kind}`}>
+        <h4>{step.name}</h4><p className="price-part">{step.amount}</p><p>{step.text}</p>
+      </li>)}</ol>
+      {list(facts)}
+    </article>
+    <p className="price-ask">{one.ask}</p>
+    <article className="sheet price-one">
+      <header><h3>{one.name}</h3><p className="price-amount">{one.amount} <small>{unit}</small></p></header>
+      {list(one.facts)}
+    </article>
+    <div className="prose price-after">{after.map(p => <p key={p}>{p}</p>)}</div>
+    <p className="part-link"><Talk /></p>
+  </>;
+}
+
 function AuditPage() {
-  const { audit, closing } = site;
+  const { audit, closing, sample } = site;
+  // The product itself: the first page of the document the firm gets.
+  const page = <a className="sheet opinion-page" href={audit.link.href} aria-label={audit.link.label}><img src={sample.image} alt="" width="1100" height="1556" /></a>;
   return <main id="tresc" tabIndex="-1">
-    <PageHead title={audit.title} lead={audit.lead} theme="blue" className="page-head-tall">
+    <PageHead title={audit.title} lead={audit.lead} theme="blue" className="page-head-tall audit-head" visual={page}>
       <div className="page-price">{audit.price.map(p => <p key={p}>{p}</p>)}</div>
       <div className="page-actions"><Talk /><TextLink href={audit.link.href}>{audit.link.label}</TextLink></div>
     </PageHead>
-    <Section id="pytania" title={audit.questions.title}><Rows numbered items={audit.questions.items} /></Section>
-    <Section id="rozmiar" title={audit.size.title} intro={audit.size.text} theme="desk" wide>
-      <div className="offers">{audit.size.items.map(item => <article className="sheet offer-sheet" key={item.name}>
-        <header><h3>{item.name}</h3><p className="offer-price">{item.price}</p></header>
-        <dl className="fs-card">{item.rows.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
-      </article>)}</div>
-      <div className="prose offers-after">{audit.size.after.map(p => <p key={p}>{p}</p>)}</div>
-      <p className="part-link"><TextLink href={site.talk.href}>{site.talk.label}</TextLink></p>
+    <Section id="pytania" title={audit.questions.title} wide>
+      <Panels items={audit.questions.items}>
+        <div className="panels-foot"><h3>{audit.questions.attachedTitle}</h3><dl>{audit.questions.attached.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl></div>
+      </Panels>
+      <p className="part-link"><TextLink href={audit.link.href}>{audit.link.label}</TextLink></p>
     </Section>
+    <Section id="rozmiar" title={audit.cost.title} intro={audit.cost.intro} theme="desk" wide><PriceBoard {...audit.cost} /></Section>
     <Section id="przebieg" title={audit.steps.title}><Rows numbered items={audit.steps.items} /></Section>
     <Section id="czas" title={audit.time.title} theme="desk"><Rows items={audit.time.items} /></Section>
     <Section id="kiedy-nie" title={audit.notNeeded.title} theme="ink"><Rows mark="cross" items={audit.notNeeded.items} /></Section>
@@ -117,8 +142,6 @@ function AuditPage() {
 /* ------------------------------------------------------------------ /przykladowa-opinia/ */
 function SamplePage() {
   const { sample, closing } = site;
-  // The full opinion opens with "Już możecie" (so does the one in the film); the assessment of one matter keeps three rubrics.
-  const marks = ['tick', ...verdictMarks];
   const page = alt => <a className="sheet opinion-page" href={sample.file}><img src={sample.image} alt={alt} width="1100" height="1556" /></a>;
   const open = <Button href={sample.file}>{sample.fileLabel}</Button>;
   // On the phone the page of the document is too small to read, so there it and its button follow the readable verdict.
@@ -130,7 +153,7 @@ function SamplePage() {
     <Section id="werdykt" title="Werdykt" intro={sample.verdict.title} theme="desk">
       <div className="sheet verdict">
         <dl>{sample.verdict.rows.map(([label, texts], i) => <div key={label}>
-          <dt className={`verdict-${marks[i]}`}><Mark kind={marks[i]} />{label}</dt>
+          <dt className={`verdict-${opinionMarks[i]}`}><Mark kind={opinionMarks[i]} />{label}</dt>
           <dd>{texts.map(t => <p key={t}>{t}</p>)}</dd>
         </div>)}</dl>
         <div className="sheet-foot"><p>Przykład fikcyjny</p></div>
@@ -152,7 +175,6 @@ function SamplePage() {
    not needed. No animation; the industry's drawing at the top and four small ones, the same for every industry, by the questions. */
 function IndustryPage({ page }) {
   const { ending } = storyFor(site.story, page.slug);
-  const marks = ['tick', ...verdictMarks];
   return <main id="tresc" tabIndex="-1" className="industry-page">
     <PageHead title={page.title} lead={page.lead} visual={<img className="page-drawing" src={page.drawing} alt="" width="880" height="528" />}>
       <div className="page-actions"><Talk /></div>
@@ -161,18 +183,14 @@ function IndustryPage({ page }) {
       <ul className="voices">{page.situations.items.map(([said, then]) => <li key={said}><h3>{said}</h3><p>{then}</p></li>)}</ul>
     </Section>
     <Section id="pytania" title={page.questions.title} wide>
-      <ol className="panels">{page.questions.items.map(([question, how], i) => <li key={question}>
-        <span className="panel-number" aria-hidden="true">{i + 1}</span>
-        <img className="panel-drawing" src={`/branze/pytanie-${i + 1}.svg`} alt="" width="320" height="256" />
-        <div className="panel-text"><h3>{question}</h3><p>{how}</p></div>
-      </li>)}</ol>
+      <Panels items={page.questions.items} />
     </Section>
     <Section id="opinia" title={page.opinion.title} theme="desk">
       <div className="sheet verdict">
         <div className="sheet-bar"><p>{page.opinion.sheet}</p><p>{ending.sheet.label}</p></div>
-        <dl>{ending.rows.map((row, i) => <div key={row.label}>
-          <dt className={`verdict-${marks[i]}`}><Mark kind={marks[i]} />{row.label}</dt>
-          <dd><p>{page.opinion.verdict[i]}</p></dd>
+        <dl>{page.opinion.verdict.map(([label, text], i) => <div key={label}>
+          <dt className={`verdict-${opinionMarks[i]}`}><Mark kind={opinionMarks[i]} />{label}</dt>
+          <dd><p>{text}</p></dd>
         </div>)}</dl>
       </div>
       <p className="part-link part-links"><TextLink href={ending.action.href}>{ending.action.label}</TextLink><TextLink href="/audyt/">{page.opinion.price}</TextLink></p>

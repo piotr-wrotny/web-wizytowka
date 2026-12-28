@@ -32,6 +32,9 @@ export function Mark({ kind }) {
 }
 /* The three rubrics (now, put off, do not buy), each with its own pencil sign. */
 export const verdictMarks = ['tick', 'wait', 'cross'];
+/* The five blocks of the first page of the opinion: the largest chance, what is missing, what threatens, what not to buy, the
+   nearest steps. The film shows four of them and keeps its own signs. */
+export const opinionMarks = ['tick', 'query', 'bar', 'cross', 'tick'];
 
 export function Note({ children, className = '' }) {
   return <p className={`note ${className}`}><Mark kind="bar" /><span>{children}</span></p>;
@@ -105,6 +108,18 @@ export function Rows({ items, numbered = false, mark, className = '' }) {
       <div><h3>{title}</h3><p>{text}</p></div>
     </li>)}
   </Tag>;
+}
+
+/* The questions of the opinion as one drawn sheet, a fine frame with a field for each. The drawings are the same on every page. */
+export function Panels({ items, children }) {
+  return <div className="panels-sheet">
+    <ol className={`panels panels-${items.length}`}>{items.map(([question, text, drawing], i) => <li key={question}>
+      <span className="panel-number" aria-hidden="true">{i + 1}</span>
+      <img className="panel-drawing" src={`/uslugi/${drawing}.svg`} alt="" width="320" height="256" />
+      <div className="panel-text"><h3>{question}</h3><p>{text}</p></div>
+    </li>)}</ol>
+    {children}
+  </div>;
 }
 
 /* Short facts side by side. */

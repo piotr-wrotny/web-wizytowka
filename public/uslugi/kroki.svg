@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 128">
+  <defs>
+    <pattern id="kreski-kroki" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M1 0v4" fill="none" stroke="var(--blue,#2340c8)" stroke-width="0.9"/>
+    </pattern>
+  </defs>
+  <polygon points="80,47.75 142.79,84 80,120.25 17.21,84" fill="none" stroke="var(--muted,#4d5359)" stroke-width="0.8" stroke-linejoin="round"/>
+  <polygon points="87.53,27.45 125.21,49.2 107.63,59.35 69.95,37.6" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="2.6 2.2"/>
+  <polyline points="69.95,37.6 69.95,47.75" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.6 2.2"/>
+  <polyline points="107.63,59.35 107.63,69.5" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.6 2.2"/>
+  <polyline points="125.21,49.2 125.21,79.65 107.63,89.8" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.6 2.2"/>
+  <polygon points="69.95,47.75 107.63,69.5 90.05,79.65 52.37,57.9" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linejoin="round" stroke-dasharray="2.6 2.2"/>
+  <polyline points="52.37,57.9 52.37,68.05" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.6 2.2"/>
+  <polyline points="90.05,79.65 90.05,89.8" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.6 2.2"/>
+  <polyline points="107.63,69.5 107.63,89.8 90.05,99.95" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.6 2.2"/>
+  <polygon points="52.37,68.05 90.05,89.8 72.47,99.95 34.79,78.2" fill="var(--sheet,#fcfdfb)"/>
+  <polygon points="34.79,78.2 72.47,99.95 72.47,110.1 34.79,88.35" fill="var(--sheet,#fcfdfb)"/>
+  <polygon points="72.47,99.95 90.05,89.8 90.05,99.95 72.47,110.1" fill="var(--desk,#e2e6e2)"/>
+  <polyline points="72.47,99.95 34.79,78.2" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="72.47,99.95 90.05,89.8" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="72.47,99.95 72.47,110.1" fill="none" stroke="var(--ink,#14161a)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="52.37,68.05 90.05,89.8 90.05,99.95 72.47,110.1 34.79,88.35 34.79,78.2" fill="none" stroke="var(--ink,#14161a)" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="52.37,68.05 90.05,89.8 72.47,99.95 34.79,78.2" fill="var(--blueLight,#e7ebff)"/>
+  <polygon points="52.37,68.05 90.05,89.8 72.47,99.95 34.79,78.2" fill="url(#kreski-kroki)" stroke="var(--blue,#2340c8)" stroke-width="1.4" stroke-linejoin="round"/>
+</svg>
