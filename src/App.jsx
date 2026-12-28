@@ -149,12 +149,7 @@ function SamplePage() {
 
 /* ------------------------------------------------------------------ /branze/…/
    One industry: its situations, the four questions of the opinion, a sample verdict and when he is
-   not needed. No animation; two drawings from the brand's set. */
-/* A drawing from the brand's set, without its caption. Decoration beside text that says the same, so no alternative text. */
-function Drawing({ src }) {
-  return <img className="page-drawing" src={src} alt="" width="880" height="528" />;
-}
-
+   not needed. No animation; the industry's drawing at the top and four small ones, the same for every industry, by the questions. */
 function IndustryPage({ page }) {
   const { ending } = storyFor(site.story, page.slug);
   const marks = ['tick', ...verdictMarks];

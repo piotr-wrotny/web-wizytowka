@@ -747,13 +747,13 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .industry-page .page-head-copy{grid-column:1/span 6}
 .industry-page .page-head-visual{grid-column:7/-1}
 .page-drawing{display:block;width:100%;height:auto}
-/* The industry page as a story in two drawings: their desk (head), then the written opinion (questions).
+/* The industry page as a story: their desk (head), their situations, the four questions.
    The situations stand side by side, so the visitor sees all six at once and finds their own. */
 .industry-page .voices{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.4vw,48px) var(--gap)}
 .industry-page .voices>li{padding-top:16px;border-top:1px solid var(--ink)}
 .industry-page .voices h3{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
 .industry-page .voices p{margin-top:10px;font-size:var(--t-body);line-height:1.6;color:var(--ink-soft);max-width:38ch}
-/* Trial: the four questions as one drawn sheet, a fine frame with four fields. The questions are the same for every industry. */
+/* The four questions as one drawn sheet, a fine frame with four fields. The questions are the same for every industry. */
 .industry-page .panels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line)}
 .industry-page .panels>li{position:relative;display:flex;flex-direction:column}
 .industry-page .panels>li+li{border-left:1px solid var(--line)}
@@ -764,10 +764,7 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .industry-page .panel-text p{margin-top:10px;font-size:var(--t-body);line-height:1.6;color:var(--ink-soft)}
 @media(max-width:1100px){.industry-page .panels{grid-template-columns:repeat(2,minmax(0,1fr))}.industry-page .panels>li:nth-child(odd){border-left:0}.industry-page .panel-drawing{padding:28px 20% 20px}.industry-page .panels>li:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:767px){.industry-page .panels{grid-template-columns:1fr}.industry-page .panels>li{display:grid;grid-template-columns:minmax(0,1fr) 128px;align-items:start}.industry-page .panels>li+li{border-left:0;border-top:1px solid var(--line)}.industry-page .panel-number{position:static;grid-column:1;padding:16px 0 0 16px}.industry-page .panel-drawing{grid-column:2;grid-row:1/span 2;padding:16px 12px 0 0;border:0}.industry-page .panel-text{grid-column:1;padding:8px 12px 20px 16px}}
-.industry-page .part-aside{grid-column:1/span 4;grid-row:2;align-self:end}
-.industry-page .part-grid:has(.part-aside) .part-body{grid-row:1/span 2}
 @media(max-width:1100px){.industry-page .voices{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.industry-page .part-aside{margin-top:36px;max-width:22rem}}
 @media(max-width:767px){.industry-page .voices{grid-template-columns:1fr;gap:0;border-top:1px solid var(--ink)}.industry-page .voices>li{padding-block:18px;border-top:0;border-bottom:1px solid var(--line)}}
 .opinion-page{display:block;overflow:hidden;rotate:1.2deg;box-shadow:0 1px 0 rgba(20,22,26,.05),0 40px 72px -32px rgba(8,10,20,.5);transition:rotate .5s var(--ease)}
 .opinion-page:hover{rotate:0deg}

@@ -85,14 +85,12 @@ export function PageHead({ title, role, lead, children, visual, theme, className
   </section>;
 }
 
-/* `aside` is an optional drawing: after the body in the source (so last on the phone), under the heading on wide screens. */
-export function Section({ id, title, intro, theme, wide = false, aside, children }) {
+export function Section({ id, title, intro, theme, wide = false, children }) {
   const head = id ? `${id}-title` : undefined;
   return <section className={`part${theme ? ` band theme-${theme}` : ''}${wide ? ' part-wide' : ''}`} id={id} aria-labelledby={head}>
     <div className="wrap part-grid">
       <div className="part-head"><h2 id={head}>{title}</h2>{intro && <p className="part-intro">{intro}</p>}</div>
       <div className="part-body">{children}</div>
-      {aside && <div className="part-aside">{aside}</div>}
     </div>
   </section>;
 }
