@@ -8,7 +8,7 @@ import { industryPages } from './industries.js';
 /* Sentences that wait for the founder's (or a client's) word. Nothing here is rendered until it is switched on, so what is seen
    on the preview is exactly what goes live. */
 export const consent = {
-  story: false,      // the client's written consent to the story of the folder (no name)
+  story: true,       // given in writing, for exactly this text and without the name (founder, 2026-12-28); new words need a new consent
   commission: false, // "Nie biorę prowizji od dostawców."
   employment: false, // "Pracuję na etacie, a doradztwo prowadzę osobno."
   control: false,    // "To rozmowy o pracy, nie kontrola pracowników."
