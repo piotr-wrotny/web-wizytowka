@@ -1,8 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from '@phosphor-icons/react';
 import { consent } from './content/site';
 import { site, Mark, Note, TextLink, Talk, Words, Underline, Section, Rows, Sources, Closing, verdictMarks } from './ui';
 import { useScenes } from './scenes';
+import { industryFromHash, industryHash, storyFor } from './industry';
 
 // The opinion of the story opens with "Już możecie", as the sample opinion does: a tick, like "Teraz".
 const endingMarks = ['tick', ...verdictMarks];
@@ -17,10 +18,37 @@ function Paper({ paper, index, query = false }) {
   </div>;
 }
 
+/* Whose work the example shows. A plain choice, never a guess about the visitor. */
+function Industry({ label, options, value, onChange }) {
+  return <fieldset className="industry">
+    <legend>{label}</legend>
+    <div className="industry-options">{options.map(option => <label key={option.slug}>
+      <input type="radio" name="branza" value={option.slug} checked={option.slug === value} onChange={() => onChange(option.slug)} />
+      <span>{option.name}</span>
+    </label>)}</div>
+  </fieldset>;
+}
+
+/* The industry named in the link, or chosen on the page. The first render is always the general one, as in the prerendered page. */
+function useIndustry(options) {
+  const [industry, setIndustry] = useState('');
+  useEffect(() => {
+    const read = () => { const named = industryFromHash(window.location.hash, options); if (named !== null) setIndustry(named); };
+    read();
+    window.addEventListener('hashchange', read);
+    return () => window.removeEventListener('hashchange', read);
+  }, []);
+  const choose = slug => {
+    setIndustry(slug);
+    // The address follows the choice, so it can be copied; nothing is stored and the page does not move.
+    window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}${industryHash(slug)}`);
+  };
+  return [industry, choose];
+}
+
 /* The story the home page tells, one message per screen: the market's noise, the pressure, the turn (start from your own
    work), listening, and the verdict in writing. The visitor is the hero. Without the film every screen shows its flat sheet. */
-function Story() {
-  const { story } = site;
+function Story({ story, industry, onIndustry }) {
   const deck = useRef(null);
   useScenes(deck);
   // On a phone the screens carry an upright frame of the film (see film-phone.js); elsewhere the slot is empty.
@@ -34,6 +62,7 @@ function Story() {
           <Underline />
           <p className="slide-text"><Words text={beat.text} /></p>
           {beat.query && <p className="note note-query slide-value"><Mark kind="query" /><span>{beat.query}</span></p>}
+          {id === 'spotkanie' && <Industry {...story.industry} value={industry} onChange={onIndustry} />}
           {beat.action && <p className="slide-action"><TextLink href={beat.action.href}>{beat.action.label}</TextLink></p>}
         </div>
         <div className="slide-visual">{visual}</div>
@@ -75,7 +104,7 @@ function Story() {
     </div>)}
     {scene('spotkanie', 'paper', 3, story.meeting, <div className="sheet flow-sheet">
       <div className="sheet-bar"><p>{story.meeting.sheet.title}</p><p>{story.paperLabel}</p></div>
-      <div className="fs-slide"><p className="fs-slide-title">{story.meeting.sheet.heading}</p><ol>{story.meeting.talk.tasks.map(item => <li key={item}>{item}</li>)}</ol></div>
+      <div className="fs-slide"><p className="fs-slide-title">{story.meeting.sheet.heading}</p><ol>{story.meeting.talk.tasks.map((item, i) => <li key={i}>{item}</li>)}</ol></div>
     </div>)}
     {scene('koniec', 'desk', 4, story.ending, <div className="sheet flow-sheet">
       <div className="sheet-bar"><p>{story.ending.sheet.title}</p><p>{story.ending.sheet.label}</p></div>
@@ -86,45 +115,55 @@ function Story() {
 }
 
 /* Loads a player of the film while `query` matches and stops it when it no longer does; if anything is missing the page simply
-   stays flat. A run that was cleaned up while the module loaded must not start: it would take the stage from the live one. */
-function useFilm(query, className, start) {
+   stays flat. A run that was cleaned up while the module loaded must not start: it would take the stage from the live one.
+   When `version` changes, a film with the new captions takes over from the running one; the class stays on meanwhile, because the
+   height of the screens depends on it and the page must not jump. */
+function useFilm(query, className, version, start) {
+  const latest = useRef(start), refresh = useRef(null);
+  latest.current = start;
+  useEffect(() => { refresh.current?.(); }, [version]);
   useEffect(() => {
     const html = document.documentElement;
     if (!html.classList.contains('js-motion')) return;
     const media = window.matchMedia(query);
-    let stop = null, starting = false, cancelled = false;
+    let stop = null, starting = false, stale = false, cancelled = false;
     const off = () => { stop?.(); stop = null; html.classList.remove(className); };
     const on = async () => {
-      if (stop || starting) return;
+      if ((stop && !stale) || starting) return;
       starting = true;
+      stale = false;
       try {
-        const run = await start.load();
+        const run = await latest.current.load();
         if (!cancelled) {
           const dispose = await run();
           if (cancelled || !media.matches) dispose();
-          else { stop = dispose; html.classList.add(className); }
+          else { stop?.(); stop = dispose; html.classList.add(className); }
         }
-      } catch { /* the flat page stays */ }
+      } catch { off(); /* the flat page stays */ }
       starting = false;
+      if (stale && !cancelled && media.matches) on();
     };
     const sync = () => { if (media.matches) on(); else off(); };
+    refresh.current = () => { if (stop || starting) { stale = true; on(); } };
     sync();
     media.addEventListener('change', sync);
-    return () => { cancelled = true; media.removeEventListener('change', sync); off(); };
+    return () => { cancelled = true; refresh.current = null; media.removeEventListener('change', sync); off(); };
   }, []);
 }
 
 export function Home() {
-  const { story, learn, cases, noTraining, sources, askMe, caseStory, aboutHome, closing } = site;
+  const { learn, cases, noTraining, sources, askMe, caseStory, aboutHome, closing } = site;
+  const [industry, setIndustry] = useIndustry(site.story.industry.options);
+  const story = storyFor(site.story, industry);
   const film = useRef(null);
   const ending = { ...story.ending.sheet, rows: story.ending.rows, book: story.ending.book };
   // On a wide screen the film plays behind the text, scrubbed by the scroll; on a phone it is five upright frames between the
   // real text of the screens (founder, 2026-12-05).
-  useFilm('(min-width: 901px) and (min-height: 560px)', 'film-on', { load: async () => {
+  useFilm('(min-width: 901px) and (min-height: 560px)', 'film-on', industry, { load: async () => {
     const { startFilm } = await import('./film.js');
     return () => startFilm({ root: film.current, name: site.name, sections: [document.querySelector('.story-hero'), ...document.querySelectorAll('.story .slide')], papers: story.papers, paperLabel: story.paperLabel, say: story.turn.say, card: { title: story.turn.sheet.title, label: story.turn.sheetLabel, questions: story.turn.sheet.items }, slide: story.meeting.sheet, ending, team: story.ending.team, talk: story.meeting.talk });
   } });
-  useFilm('(max-width: 900px)', 'phone-film', { load: async () => {
+  useFilm('(max-width: 900px)', 'phone-film', industry, { load: async () => {
     const { startPhoneFilm } = await import('./film-phone.js');
     return () => startPhoneFilm({ slots: [...document.querySelectorAll('.kadr')], content: { name: site.name, say: story.turn.say, questions: story.turn.sheet.items, slide: story.meeting.sheet, talk: story.meeting.talk, ending, team: story.ending.team } });
   } });
@@ -145,7 +184,7 @@ export function Home() {
       </div>
     </section>
 
-    <Story />
+    <Story story={story} industry={industry} onIndustry={setIndustry} />
 
     {/* The invitation from the beginning of the story comes back, corrected: now it is known whom to teach. */}
     <section className="part learn" aria-labelledby="nauka-title">

@@ -100,6 +100,29 @@ export const site = {
       team: ['Wreszcie możemy działać.', 'Nareszcie wiem, o co chodzi.'],
       book: ['Opinia', 'po audycie'],
     },
+    // The example of the story by industry (founder, 2026-12-28): only these captions of `meeting` and `ending` change (see
+    // src/industry.js). Texts come from the knowledge base, wiedza/komunikacja/strona/branze/, approved ones only. Never a
+    // company's name, here or in the link. The full sample opinion is of another fictional company, so its link says which.
+    industry: {
+      label: 'Przykład z branży:',
+      options: [
+        { slug: '', name: 'ogólnie' },
+        {
+          slug: 'oprogramowanie',
+          name: 'dostawca oprogramowania',
+          answers: ['Szukam w starych zgłoszeniach.', 'Licencje AI mają wszyscy.', 'Logi od klienta można dać AI?'],
+          tasks: ['Jak odpowiada serwis', 'Za co płacicie, co działa', 'Dokąd trafiają dane'],
+          opinionTitle: 'Opinia: dostawca oprogramowania',
+          opinionLink: 'Zobacz pełną opinię: firma serwisowa',
+          verdict: [
+            'Streszczać z AI zamknięte zgłoszenia na firmowym koncie, bez danych klientów.',
+            'Ustalić, gdzie wolno wkleić logi klienta. Do tego czasu: nigdzie.',
+            'Asystenta dla klientów, do czasu próby na starych zgłoszeniach.',
+            'Kolejnych licencji i osobnej platformy do bazy wiedzy.',
+          ],
+        },
+      ],
+    },
   },
   learn: {
     title: 'Dopiero teraz wiadomo, czego uczyć.',
