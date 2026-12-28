@@ -747,7 +747,7 @@ html:not(.js-motion) .slide{background:var(--paper);color:var(--ink)}
 .industry-page .page-head-copy{grid-column:1/span 6}
 .industry-page .page-head-visual{grid-column:7/-1}
 .page-drawing{display:block;width:100%;height:auto}
-/* The industry page as a story in three drawings: their desk (head), the written opinion (questions), the table (developers).
+/* The industry page as a story in two drawings: their desk (head), then the written opinion (questions).
    The situations stand side by side, so the visitor sees all six at once and finds their own. */
 .industry-page .voices{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.4vw,48px) var(--gap)}
 .industry-page .voices>li{padding-top:16px;border-top:1px solid var(--ink)}

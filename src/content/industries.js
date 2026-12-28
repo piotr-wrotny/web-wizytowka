@@ -43,7 +43,14 @@ export const industryPages = [
       ],
       price: 'Jak przebiega audyt i ile kosztuje',
     },
-    developers: { drawing: '/branze/rys-rozmowa.svg', title: 'A programiści?', text: 'Chętnie siadam i z nimi. Sami najlepiej wiedzą, czym pisać kod, więc pytam o co innego: co wolno wysłać do AI, kto sprawdza wynik i za co firma płaci.' },
+    developers: {
+      title: 'A programiści?',
+      text: [
+        'Na co dzień pracuję w dużej firmie informatycznej, wśród wielu programistów i product ownerów. Prowadzę program techniczny, nad którym pracuje kilka zespołów, i stoję między nimi a biznesem.',
+        'Dlatego do Waszych programistów też chętnie siadam. Sami najlepiej wiedzą, czym pisać kod, więc pytam o co innego: co wolno wysłać do AI, kto sprawdza wynik i za co firma płaci.',
+      ],
+      more: 'Więcej o mnie',
+    },
     notNeeded: {
       title: 'Kiedy mnie nie potrzebujecie',
       items: [

@@ -149,7 +149,7 @@ function SamplePage() {
 
 /* ------------------------------------------------------------------ /branze/…/
    One industry: its situations, the four questions of the opinion, a sample verdict and when he is
-   not needed. No animation; one drawing from the brand's set. */
+   not needed. No animation; two drawings from the brand's set. */
 /* A drawing from the brand's set, without its caption. Decoration beside text that says the same, so no alternative text. */
 function Drawing({ src }) {
   return <img className="page-drawing" src={src} alt="" width="880" height="528" />;
@@ -176,7 +176,10 @@ function IndustryPage({ page }) {
       </div>
       <p className="part-link part-links"><TextLink href={ending.action.href}>{ending.action.label}</TextLink><TextLink href="/audyt/">{page.opinion.price}</TextLink></p>
     </Section>
-    <Section id="programisci" title={page.developers.title} aside={<Drawing src={page.developers.drawing} />}><div className="prose"><p>{page.developers.text}</p></div></Section>
+    <Section id="programisci" title={page.developers.title}>
+      <div className="prose">{page.developers.text.map((text) => <p key={text}>{text}</p>)}</div>
+      <p className="part-link"><TextLink href="/o-mnie/">{page.developers.more}</TextLink></p>
+    </Section>
     <Section id="kiedy-nie" title={page.notNeeded.title} theme="ink"><Rows mark="cross" items={page.notNeeded.items} /></Section>
     <Closing {...site.closing} />
   </main>;
